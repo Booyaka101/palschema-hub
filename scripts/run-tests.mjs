@@ -411,20 +411,20 @@ run('structs/upstream-constraints.json pins tag 0.6.5, the blob sha and PR #145'
     readFileSync(schemaPath, 'utf8') === before);
 }
 
-run('versions.json records every PalSchema release 0.6.3-0.6.71 with its published date',
+run('versions.json records every PalSchema release 0.6.3-0.6.72 with its published date',
   ['-e', `const v=require('./versions.json').upstream.palSchema;` +
     `const r=Object.fromEntries((v.releases||[]).map(x=>[x.version,x.date]));` +
-    `const want={'0.6.3':'2026-08-15','0.6.4':'2026-08-18','0.6.5':'2026-08-28','0.6.6':'2026-09-03','0.6.7':'2026-09-04','0.6.71':'2026-09-09'};` +
+    `const want={'0.6.3':'2026-08-15','0.6.4':'2026-08-18','0.6.5':'2026-08-28','0.6.6':'2026-09-03','0.6.7':'2026-09-04','0.6.71':'2026-09-09','0.6.72':'2026-12-03'};` +
     `for(const [k,d] of Object.entries(want)) if(r[k]!==d) process.exit(1);` +
     `console.log('palSchema releases OK');`], 0, 'palSchema releases OK');
 // The declared record is what the README and the compatibility badge quote, and
 // PalSchema 0.6.6 moved nothing but its UE4SS pin, so the pin is asserted here
 // alongside the version rather than left to the README.
-run('versions.json declares the newest recorded PalSchema release and its UE4SS commit',
+run('versions.json declares the newest recorded PalSchema release and its UE4SS build',
   ['-e', `const v=require('./versions.json').upstream.palSchema;` +
     `const last=v.releases[v.releases.length-1];` +
     `if(v.version!==last.version||v.date!==last.date||v.ue4ssCommit!==last.ue4ss)process.exit(1);` +
-    `if(v.version!=='0.6.71'||v.ue4ssCommit!=='2281fa31')process.exit(1);` +
+    `if(v.version!=='0.6.72'||v.ue4ssCommit!=='4.0.0')process.exit(1);` +
     `const dates=v.releases.map(r=>r.date);` +
     `if(dates.some((d,i)=>i&&d<dates[i-1]))process.exit(1);` +
     `console.log('palSchema pin OK');`], 0, 'palSchema pin OK');
@@ -719,7 +719,7 @@ for (const doc of ['README.md', 'cli/README.md', 'nexus/REGISTRY_README.txt', 'n
   assert(
     `README compatibility line reads PalSchema ${ps.version} with UE4SS ${ps.ue4ssCommit}`,
     readme.includes(`Compatible with PalSchema ${ps.version}`) &&
-      readme.includes(`UE4SS commit \`${ps.ue4ssCommit}\``),
+      (readme.includes(`UE4SS ${ps.ue4ssCommit}`) || readme.includes(`UE4SS commit \`${ps.ue4ssCommit}\``)),
   );
 }
 

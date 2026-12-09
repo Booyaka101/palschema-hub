@@ -1,8 +1,8 @@
 # 🧩 palschema-hub
 
 [![registry 0.13.0](https://img.shields.io/badge/registry-0.13.0-blue)](CHANGELOG.md)
-[![PalSchema 0.6.71](https://img.shields.io/badge/PalSchema-0.6.71-green)](https://github.com/Okaetsu/PalSchema/releases/tag/0.6.71)
-[![UE4SS 2281fa31](https://img.shields.io/badge/UE4SS-2281fa31-green)](https://github.com/Okaetsu/RE-UE4SS/releases/tag/2281fa31)
+[![PalSchema 0.6.72](https://img.shields.io/badge/PalSchema-0.6.72-green)](https://github.com/Okaetsu/PalSchema/releases/tag/0.6.72)
+[![UE4SS 4.0.0](https://img.shields.io/badge/UE4SS-4.0.0-green)](https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0)
 [![Palworld 1.0.5](https://img.shields.io/badge/Palworld-1.0.5-orange)](versions.json)
 [![license MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
@@ -25,9 +25,9 @@ open since Aug 2025). `palschema-hub` fills that gap:
 - **`/cli/`** — `palschema-validate`, a CLI (ajv) that validates mod JSON/JSONC in CI or locally.
 - **`/.github/workflows/palschema-ci.yml.example`** — drop-in CI for mod repos.
 
-**Compatible with PalSchema 0.6.71 + the [UE4SS build it requires](https://github.com/Okaetsu/RE-UE4SS/releases/tag/2281fa31)
-(UE4SS commit `2281fa31`, released September 3 2026).** No
-DataTable field, path, or row-validation behavior changed in 0.6.1 → 0.6.71 (checked
+**Compatible with PalSchema 0.6.72 + the [UE4SS build it requires](https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0)
+(UE4SS 4.0.0, tag `palworld-4.0.0`, released December 3 2026).** No
+DataTable field, path, or row-validation behavior changed in 0.6.1 → 0.6.72 (checked
 against the diffs, not just the release notes). What did change: 0.6.4's
 **loader** lets new pals carry ranch suitability through `RanchActionData` in
 pals json ([#143](https://github.com/Okaetsu/PalSchema/pull/143)) — a key that
@@ -39,12 +39,13 @@ source with per-entry provenance. 0.6.5 rewrote the constraints in PalSchema's o
 those are now **ported into this registry's item-loader schema** (see
 [`structs/upstream-constraints.json`](structs/upstream-constraints.json)), so the
 validator catches bad icon paths, out-of-range values and missing new-item fields
-it used to wave through. 0.6.6, 0.6.7 and 0.6.71 touch nothing this registry derives
+it used to wave through. 0.6.6, 0.6.7, 0.6.71 and 0.6.72 touch nothing this registry derives
 from: 0.6.6 is only the UE4SS bump to `2281fa31`, 0.6.7 fixes an `FSoftObjectPtr` crash
-in the appearance loader ([#149](https://github.com/Okaetsu/PalSchema/pull/149)), and
+in the appearance loader ([#149](https://github.com/Okaetsu/PalSchema/pull/149)),
 0.6.71 is a signature refresh (`include/SDK/PalSignatures.h`, two lines) on the same
-UE4SS build. That is a finding, not an assumption: the upstream `0.6.4...0.6.71` compare
-leaves `assets/schemas/items.schema.json` at blob `b41a965` for all four tags, and adds no
+UE4SS build, and 0.6.72 bumps the `deps/RE-UE4SS` submodule to UE4SS `4.0.0` alongside
+`version.h`. That is a finding, not an assumption: the upstream `0.6.4...0.6.72` compare
+leaves `assets/schemas/items.schema.json` at blob `b41a965` for all five tags, and adds no
 loader key to any of `PalItemModLoader`, `PalMonsterModLoader` or `PalHumanModLoader`.
 0.6.3 also fixed `.jsonc` schema application
 ([#139](https://github.com/Okaetsu/PalSchema/pull/139)) and added unknown-property
