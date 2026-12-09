@@ -75,16 +75,19 @@ export function patchEntries(steam) {
 }
 
 /**
- * The UE4SS commit a PalSchema release says it must be run with, read from the
- * release body. Two wordings appear: 0.6.6/0.6.7 use "must be used with
- * [UE4SS <sha>]", 0.6.5 only has "Updated UE4SS to commit [<sha>]". Releases
- * older than 0.6.5 name no commit at all (they link the moving
- * experimental-palworld tag), so null means "this release does not pin one",
- * never "mismatch".
+ * The UE4SS build a PalSchema release says it must be run with, read from the
+ * release body. Three wordings appear: 0.6.72 uses "must be used with
+ * [UE4SS 4.0.0]", 0.6.6/0.6.7/0.6.71 use "must be used with [UE4SS <sha>]",
+ * and 0.6.5 only has "Updated UE4SS to commit [<sha>]". Releases older than
+ * 0.6.5 name no build at all (they link the moving experimental-palworld tag),
+ * so null means "this release does not pin one", never "mismatch".
  */
 export function ue4ssCommitFromRelease(release) {
   const body = String(release?.body ?? '');
-  for (const re of [/must be used with \[UE4SS\s+([0-9a-f]{7,40})\]/i, /Updated UE4SS to commit \[([0-9a-f]{7,40})\]/i]) {
+  for (const re of [
+    /must be used with \[UE4SS\s+([0-9a-f]{7,40}|\d+(?:\.\d+)+)\]/i,
+    /Updated UE4SS to commit \[([0-9a-f]{7,40})\]/i,
+  ]) {
     const m = body.match(re);
     if (m) return m[1];
   }

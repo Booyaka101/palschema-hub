@@ -351,8 +351,8 @@ LINKS
   CLI on npm     :  https://www.npmjs.com/package/palschema-validate
   Pal Schema     :  https://www.nexusmods.com/palworld/mods/2361  (by Okaetsu)
 
-Compatible with PalSchema 0.6.71 and the UE4SS build it requires
-(commit 2281fa31): https://github.com/Okaetsu/RE-UE4SS/releases/tag/2281fa31
+Compatible with PalSchema 0.6.72 and the UE4SS build it requires
+(4.0.0): https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0
 
 This archive contains no game assets. Schema data derived from the public
 paldex game-data dump (blaynem) and PalworldModdingKit SDK headers (localcc),
