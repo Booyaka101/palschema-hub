@@ -14,6 +14,7 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { latestSchemaDir } from './lib/version-sources.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FILE = process.argv[2] ?? join(ROOT, 'buildings.json');
@@ -37,8 +38,9 @@ try {
 const TABLES = ['DT_MapObjectMasterDataTable', 'DT_BuildObjectDataTable'];
 const validators = {};
 const schemaFields = {};
+const SCHEMA_DIR = latestSchemaDir(ROOT);
 for (const t of TABLES) {
-  const schema = JSON.parse(readFileSync(join(ROOT, 'schemas', 'v1.0', `${t}.schema.json`), 'utf8'));
+  const schema = JSON.parse(readFileSync(join(SCHEMA_DIR, `${t}.schema.json`), 'utf8'));
   schemaFields[t] = new Set(Object.keys(schema.properties));
   validators[t] = ajv.compile(schema);
 }

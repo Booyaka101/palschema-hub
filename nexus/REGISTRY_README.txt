@@ -13,7 +13,21 @@ Plus the CURRENT ROW VALUES for 28 of those tables, a per-item and
 per-building VALUE reference, and a VERSION DIFF showing what changed in
 the game's row structs between Palworld versions.
 
-NEW IN THIS VERSION (registry 0.13.0, 2026-10-05)
+NEW IN THIS VERSION (registry 0.14.0, 2026-12-13)
+  * FIXED OFFLINE ARCHIVE CLI PACKAGING. The offline archive now bundles all
+    compiled CLI modules under cli/dist/ (including cli/dist/package.js),
+    so `node cli/dist/index.js check-package` and `--migrate` run cleanly
+    straight out of the extracted zip with zero npm install.
+  * UE4SS COMPATIBILITY IN THE CLI. Passing `--palschema-version <v>` now
+    prints the required UE4SS build (for example PalSchema 0.6.72 requires
+    UE4SS 4.0.0), and `--check-ue4ss` prints the recorded PalSchema-to-UE4SS
+    matrix from versions.json.
+  * PALWORLD v1.1 READINESS. Steam patch detection handles official major
+    release titles while ignoring third-party press posts, registry scripts
+    resolve the newest pinned schema directory dynamically, and check-package
+    / package.html validate MinRevision and Dependencies parity.
+
+PREVIOUSLY (registry 0.13.0, 2026-10-05)
   * OFFICIAL WORKSHOP PACKAGES NOW VALIDATE TOO. Palworld's first-party mod
     system (Mods/Workshop/<folder>/Info.json, deployed through InstallRule
     at restart) is a second format alongside the UE4SS-era PalSchema JSON,

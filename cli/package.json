@@ -1,6 +1,6 @@
 {
   "name": "palschema-validate",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Validate Palworld PalSchema mod JSON/JSONC files against the palschema-hub schema registry, scan them for fields removed/renamed between game versions (--migrate), and check official Workshop packages (check-package: Info.json / InstallRule / ConfigOverrides).",
   "keywords": [
     "palworld",

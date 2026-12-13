@@ -7,6 +7,7 @@
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cmpVersions } from './lib/version-sources.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCHEMAS = join(ROOT, 'schemas');
@@ -15,7 +16,7 @@ const versions = existsSync(SCHEMAS)
   ? readdirSync(SCHEMAS, { withFileTypes: true })
       .filter((d) => d.isDirectory() && /^v/.test(d.name))
       .map((d) => d.name.replace(/^v/, ''))
-      .sort()
+      .sort(cmpVersions)
   : [];
 
 // Hand-written per-table notes ride along inside index.json: the browser already

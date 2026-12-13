@@ -1,6 +1,6 @@
 # 🧩 palschema-hub
 
-[![registry 0.13.0](https://img.shields.io/badge/registry-0.13.0-blue)](CHANGELOG.md)
+[![registry 0.14.0](https://img.shields.io/badge/registry-0.14.0-blue)](CHANGELOG.md)
 [![PalSchema 0.6.72](https://img.shields.io/badge/PalSchema-0.6.72-green)](https://github.com/Okaetsu/PalSchema/releases/tag/0.6.72)
 [![UE4SS 4.0.0](https://img.shields.io/badge/UE4SS-4.0.0-green)](https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0)
 [![Palworld 1.0.5](https://img.shields.io/badge/Palworld-1.0.5-orange)](versions.json)
@@ -211,7 +211,8 @@ node cli/dist/index.js --registry . tests/invalid-mod.json  # exit 1
 | flag | meaning |
 |---|---|
 | `--version <v>` | Palworld version to validate against (default: the newest the registry knows) |
-| `--palschema-version <v>` | PalSchema release to target (e.g. `0.6.3`); loader keys newer than it are flagged. Unknown values fail loudly |
+| `--palschema-version <v>` | PalSchema release to target (e.g. `0.6.72`); flags newer loader keys and prints the required UE4SS build. Unknown values fail loudly |
+| `--check-ue4ss` | show the recorded PalSchema-to-UE4SS compatibility matrix (or check one release with `--palschema-version`) and exit |
 | `--migrate <a>..<b>` | scan mods for fields removed/retyped between two game versions (e.g. `0.7.2..1.0`) — mutually exclusive with `--version` |
 | `--registry <r>` | schema source: a base URL, **or** a local repo-root path (`.`). Default: `https://raw.githubusercontent.com/<owner>/palschema-hub/main` |
 | `--owner <o>` | GitHub owner for the default registry URL (default `Booyaka101`, or `$PALSCHEMA_OWNER`) |

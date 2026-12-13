@@ -147,9 +147,15 @@ function checkInfo(info) {
   if (typeof info.Version !== 'string') {
     issues.push(['note', '"Version" is absent — the loader detects updates by comparing Version strings (04-Tech.md).']);
   }
-  if (Array.isArray(info.Dependencies) && info.Dependencies.length &&
-      info.Dependencies.every(d => typeof d === 'string' && d.length)) {
-    issues.push(['note', `Depends on: ${info.Dependencies.join(', ')} — those packages must be installed and enabled too.`]);
+  if (info.MinRevision !== undefined && (typeof info.MinRevision !== 'number' || !Number.isInteger(info.MinRevision))) {
+    issues.push(['error', '"MinRevision" must be an integer.']);
+  }
+  if (info.Dependencies !== undefined && info.Dependencies !== null) {
+    if (!Array.isArray(info.Dependencies) || !info.Dependencies.every(d => typeof d === 'string' && d.length)) {
+      issues.push(['warning', '"Dependencies" should be an array of non-empty PackageName strings.']);
+    } else if (info.Dependencies.length) {
+      issues.push(['note', `Depends on: ${info.Dependencies.join(', ')} — those packages must be installed and enabled too.`]);
+    }
   }
   const { rules, key, issues: ruleIssues } = ruleList(info);
   issues.push(...ruleIssues);

@@ -201,9 +201,16 @@ function checkPackageDir(dir, infoPath = (0, node_path_1.join)(dir, 'Info.json')
     if (info.DebugMode === true) {
         report.notes.push(note('DebugMode is true — the mod reinstalls from the Workshop folder on every launch (04-Tech.md)'));
     }
-    if (Array.isArray(info.Dependencies) && info.Dependencies.length &&
-        info.Dependencies.every((d) => typeof d === 'string' && d.length)) {
-        report.notes.push(note(`depends on: ${info.Dependencies.join(', ')} — those packages must be installed and enabled too`));
+    if (info.MinRevision !== undefined && (typeof info.MinRevision !== 'number' || !Number.isInteger(info.MinRevision))) {
+        report.errors.push(err('"MinRevision" must be an integer'));
+    }
+    if (info.Dependencies !== undefined && info.Dependencies !== null) {
+        if (!Array.isArray(info.Dependencies) || !info.Dependencies.every((d) => typeof d === 'string' && d.length)) {
+            report.warnings.push(warn('"Dependencies" should be an array of non-empty PackageName strings'));
+        }
+        else if (info.Dependencies.length) {
+            report.notes.push(note(`depends on: ${info.Dependencies.join(', ')} — those packages must be installed and enabled too`));
+        }
     }
     if (typeof info.Thumbnail === 'string' && info.Thumbnail.length) {
         const segments = targetSegments(info.Thumbnail);

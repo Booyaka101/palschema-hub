@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { openPak } from './lib/pak.mjs';
 import { parseUsmap, structSchema } from './lib/usmap.mjs';
 import { readDataTable } from './lib/uasset.mjs';
+import { latestSchemaDir } from './lib/version-sources.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -110,7 +111,7 @@ if (!steam) {
 
 // Every published schema records the UE row struct it was derived from, so the
 // registry itself says which struct to read each table with.
-const schemaDir = join(ROOT, 'schemas', 'v1.0');
+const schemaDir = latestSchemaDir(ROOT);
 const tables = [];
 for (const file of readdirSync(schemaDir)) {
   if (!file.startsWith('DT_') || !file.endsWith('.schema.json')) continue;

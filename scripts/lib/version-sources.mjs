@@ -7,7 +7,8 @@
  * check-currency.mjs reports on them; bump-version.mjs acts on them. Keeping the
  * parsing here means the two can never disagree about what "newest" means.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 export const STEAM_URL =
   'https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=1623730&count=20&format=json';
@@ -41,9 +42,15 @@ export async function loadJson(url, fixturePath, what) {
   }
 }
 
-/** "v1.0.2.101103:Bug fixes" -> "1.0.2" (drop >=5-digit build-number components). */
+/**
+ * Extract a patch version from an official Steam announcement title:
+ *   "v1.0.2.101103:Bug fixes" -> "1.0.2" (drop >=5-digit build-number components)
+ *   "Palworld v1.0 - Official Release Changelog" -> "1.0"
+ *   "Palworld: Side by Side (v1.1) - Official Release Changelog" -> "1.1"
+ * Bare numbers without a "v" prefix (trailers, promos) return null.
+ */
 export function versionFromTitle(title) {
-  const m = String(title).match(/^v(\d+(?:\.\d+){1,3})\b/i);
+  const m = String(title).match(/^(?:Palworld(?:\s*:\s*[^()\n]+?)?\s+\(?)?v(\d+(?:\.\d+){1,3})\b/i);
   if (!m) return null;
   const parts = m[1].split('.');
   while (parts.length > 1 && parts[parts.length - 1].length >= 5) parts.pop();
@@ -63,12 +70,16 @@ export function cmpVersions(a, b) {
 /**
  * Patch entries from a Steam news payload, newest first. Items arrive out of
  * order and `date` is a unix timestamp, so we sort locally and never trust the
- * feed's own ordering. Throws SourceError if the payload isn't a news response.
+ * feed's own ordering. Third-party press items (non-empty feedlabel other than
+ * "Community Announcements") are ignored so external previews mentioning a
+ * future version cannot trigger false positives. Throws SourceError if the
+ * payload isn't a news response.
  */
 export function patchEntries(steam) {
   const newsItems = steam?.appnews?.newsitems;
   if (!Array.isArray(newsItems)) throw new SourceError('Steam news response has no appnews.newsitems');
   return newsItems
+    .filter((n) => !n.feedlabel || n.feedlabel === 'Community Announcements')
     .map((n) => ({ version: versionFromTitle(n.title), title: String(n.title), date: Number(n.date) || 0 }))
     .filter((p) => p.version)
     .sort((a, b) => b.date - a.date);
@@ -130,4 +141,15 @@ export function registryNewest(versionsInfo) {
   return [...versionsInfo.order, ...Object.keys(versionsInfo.aliases)].reduce((a, b) =>
     cmpVersions(a, b) >= 0 ? a : b,
   );
+}
+
+/** Newest pinned schema directory under schemas/v<ver>, falling back to v1.0. */
+export function latestSchemaDir(root, versionsInfo) {
+  const info = versionsInfo ?? JSON.parse(readFileSync(join(root, 'versions.json'), 'utf8'));
+  const order = [...(info.order ?? [])].reverse();
+  for (const v of order) {
+    const dir = join(root, 'schemas', `v${v}`);
+    if (existsSync(dir)) return dir;
+  }
+  return join(root, 'schemas', 'v1.0');
 }

@@ -14,6 +14,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, write
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inflateRawSync } from 'node:zlib';
 import { cmpVersions, registryNewest } from './lib/version-sources.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -136,6 +137,27 @@ run('ranch mod: --palschema-version 0.6.3 --strict promotes the gate to exit 1',
 run('unknown --palschema-version fails loudly instead of silently defaulting',
   noVersion('tests/fixtures/ranch-new-pal.json', '--palschema-version', '0.9.9'), 1,
   'unknown PalSchema version "0.9.9"');
+run('--palschema-version 0.6.72 surfaces its UE4SS 4.0.0 requirement',
+  noVersion('tests/fixtures/ranch-new-pal.json', '--palschema-version', '0.6.72'), 0,
+  'targeting PalSchema 0.6.72 (requires UE4SS 4.0.0)');
+run('--palschema-version 0.6.71 surfaces UE4SS commit 2281fa31',
+  noVersion('tests/fixtures/ranch-new-pal.json', '--palschema-version', '0.6.71'), 0,
+  'targeting PalSchema 0.6.71 (requires UE4SS commit 2281fa31)');
+run('--check-ue4ss prints the recorded PalSchema -> UE4SS matrix',
+  ['cli/dist/index.js', '--registry', '.', '--check-ue4ss'], 0,
+  'current target: PalSchema 0.6.72');
+run('--check-ue4ss --palschema-version 0.6.72 reports UE4SS 4.0.0',
+  ['cli/dist/index.js', '--registry', '.', '--check-ue4ss', '--palschema-version', '0.6.72'], 0,
+  'PalSchema 0.6.72 (2026-12-03): requires UE4SS 4.0.0');
+run('--check-ue4ss with unknown --palschema-version exits 1',
+  ['cli/dist/index.js', '--registry', '.', '--check-ue4ss', '--palschema-version', '0.9.9'], 1,
+  'unknown PalSchema version "0.9.9"');
+run('--check-ue4ss rejects --version as mutually exclusive',
+  ['cli/dist/index.js', '--registry', '.', '--check-ue4ss', '--version', '1.0'], 1,
+  'mutually exclusive');
+run('--check-ue4ss rejects file/dir path arguments',
+  ['cli/dist/index.js', '--registry', '.', '--check-ue4ss', 'tests/valid-mod.json'], 1,
+  'does not accept file or directory paths');
 
 const palsTypo = run('pals-loader typo: warning + did-you-mean, exit 0',
   validate('tests/fixtures/pals/typo.json'), 0, 'unknown field "Tirbe" — did you mean "Tribe"?');
@@ -218,6 +240,24 @@ run('check-package: ConfigOverrides matching is case-insensitive on PackageName'
     `console.log('case-insensitive override match OK');`], 0, 'case-insensitive override match OK');
 run('check-package: Dependencies are surfaced as a note naming the packages',
   pkg('tests/fixtures/packages/install-rules-alias'), 0, 'depends on: DependencyMod');
+{
+  const mrDir = mkdtempSync(join(tmpdir(), 'psv-minrev-'));
+  try {
+    mkdirSync(join(mrDir, 'Scripts'));
+    writeFileSync(join(mrDir, 'Info.json'), JSON.stringify({
+      PackageName: 'BadMetaMod',
+      MinRevision: '123',
+      Dependencies: [123],
+      InstallRule: [{ Type: 'Lua', Targets: ['./Scripts'] }],
+    }));
+    const mr = run('check-package: non-integer MinRevision fails with an error',
+      pkg(mrDir), 1, '"MinRevision" must be an integer');
+    assert('check-package: malformed Dependencies emits a warning',
+      (mr.stdout + mr.stderr).includes('WARN "Dependencies" should be an array of non-empty PackageName strings'));
+  } finally {
+    rmSync(mrDir, { recursive: true, force: true });
+  }
+}
 {
   const good = run('check-package --json: valid package exits 0 with JSON only on stdout',
     [...pkg('tests/fixtures/packages/valid-two-rules'), '--json'], 0);
@@ -536,6 +576,27 @@ try {
   const commitsWith = (sha) => [{ ...commitsTpl[0], sha }];
   const steamInsync = write('steam-insync.json', feedWith(newestLabel));
   const steamStale = write('steam-stale.json', feedWith(nextLabel));
+  const steamMajorTitle = write('steam-major-title.json', {
+    ...steamTpl,
+    appnews: {
+      ...steamTpl.appnews,
+      newsitems: [
+        ...steamTpl.appnews.newsitems,
+        { gid: 'maj', title: 'Palworld v1.1 - Official Release Changelog', date: 1797300000, feedlabel: 'Community Announcements' },
+      ],
+    },
+  });
+  const steamThirdPartyV11 = write('steam-thirdparty-v11.json', {
+    ...steamTpl,
+    appnews: {
+      ...steamTpl.appnews,
+      newsitems: [
+        { gid: 'in', title: `v${newestLabel}: Bug fixes`, date: 1790000000, feedlabel: 'Community Announcements' },
+        { gid: 'ext', title: 'Palworld becomes free until Dec 15 for update v1.1', date: 1797000000, feedlabel: 'PlayGround.ru' },
+        { gid: 'trl', title: 'Palworld 1.1 Official Launch Trailer is OUT!', date: 1797100000, feedlabel: 'Community Announcements' },
+      ],
+    },
+  });
   const commitsHead = write('commits-head.json', commitsWith(headSha));
   const publicInsync = write('public-insync.json', commitsWith(pinnedSha));
   const publicRegen = write('public-regen.json', commitsWith('deadbee'));
@@ -587,6 +648,12 @@ try {
   run('check-currency: stale fixture -> exit 1 naming the new game version',
     currency(['--steam-json', steamStale]),
     1, `game ${nextLabel} released, registry newest is ${newestLabel}`);
+  run('check-currency: "Palworld v1.1 - Official Release Changelog" detects 1.1',
+    currency(['--steam-json', steamMajorTitle]),
+    1, `game 1.1 released, registry newest is ${newestLabel}`);
+  run('check-currency: third-party press v1.1 news & bare-number trailers do NOT false-trigger',
+    currency(['--steam-json', steamThirdPartyV11]),
+    0, 'registry current');
   // A balance patch: structs and shas are untouched, only the VALUES moved.
   run('check-currency: item values behind the game -> exit 1 (the 1.0.3 case)',
     currency(['--items-json', itemsBehind]),
@@ -895,6 +962,43 @@ try {
       'tests/valid-mod.json'], 1, "'ajv' package is required");
 } finally {
   rmSync(isolated, { recursive: true, force: true });
+}
+
+// Actually extract the committed Nexus offline archive (pure Node, portable across
+// Windows and Linux) and run both zero-dep CLI modes from it.
+const extractedZip = mkdtempSync(join(tmpdir(), 'psv-nexus-extract-'));
+try {
+  const buf = readFileSync(join(ROOT, 'nexus', 'palschema-hub-registry.zip'));
+  const eocd = buf.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  assert('nexus archive has valid zip end-of-central-directory', eocd >= 0);
+  if (eocd >= 0) {
+    let pos = buf.readUInt32LE(eocd + 16);
+    const total = buf.readUInt16LE(eocd + 10);
+    for (let i = 0; i < total; i++) {
+      if (buf.readUInt32LE(pos) !== 0x02014b50) break;
+      const method = buf.readUInt16LE(pos + 10);
+      const compSize = buf.readUInt32LE(pos + 20);
+      const nameLen = buf.readUInt16LE(pos + 28);
+      const extraLen = buf.readUInt16LE(pos + 30);
+      const cmtLen = buf.readUInt16LE(pos + 32);
+      const locOff = buf.readUInt32LE(pos + 42);
+      const name = buf.subarray(pos + 46, pos + 46 + nameLen).toString('utf8');
+      const dataOff = locOff + 30 + buf.readUInt16LE(locOff + 26) + buf.readUInt16LE(locOff + 28);
+      const raw = buf.subarray(dataOff, dataOff + compSize);
+      const outPath = join(extractedZip, ...name.split('/'));
+      mkdirSync(dirname(outPath), { recursive: true });
+      writeFileSync(outPath, method === 8 ? inflateRawSync(raw) : raw);
+      pos += 46 + nameLen + extraLen + cmtLen;
+    }
+  }
+  const zipCli = join(extractedZip, 'palschema-hub-registry', 'cli', 'dist', 'index.js');
+  const zipReg = join(extractedZip, 'palschema-hub-registry');
+  run('extracted nexus archive: check-package runs with zero deps',
+    [zipCli, 'check-package', join(zipReg, 'examples', 'official-mod')], 0, 'official package OK: 2 rules validated');
+  run('extracted nexus archive: --migrate runs with zero deps',
+    [zipCli, '--migrate', '0.7.2..1.0', '--registry', zipReg, 'tests/migrate-fixtures/partner-skill.json'], 1, 'OverridePartnerSkillTextID');
+} finally {
+  rmSync(extractedZip, { recursive: true, force: true });
 }
 
 // A registry that answers "no such table" and a registry that cannot be read at
