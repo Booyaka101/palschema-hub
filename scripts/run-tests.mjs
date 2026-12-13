@@ -14,6 +14,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, write
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inflateRawSync } from 'node:zlib';
 import { cmpVersions, registryNewest } from './lib/version-sources.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -963,12 +964,33 @@ try {
   rmSync(isolated, { recursive: true, force: true });
 }
 
-// Actually extract the committed Nexus offline archive and run both zero-dep CLI modes from it
-// (catches missing dist modules in scripts/build-nexus-zip.mjs, like cli/dist/package.js).
+// Actually extract the committed Nexus offline archive (pure Node, portable across
+// Windows and Linux) and run both zero-dep CLI modes from it.
 const extractedZip = mkdtempSync(join(tmpdir(), 'psv-nexus-extract-'));
 try {
-  const unzip = spawnSync('tar', ['-xf', join(ROOT, 'nexus', 'palschema-hub-registry.zip'), '-C', extractedZip], { encoding: 'utf8' });
-  assert('nexus archive extracts cleanly with tar', unzip.status === 0, unzip.stderr);
+  const buf = readFileSync(join(ROOT, 'nexus', 'palschema-hub-registry.zip'));
+  const eocd = buf.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  assert('nexus archive has valid zip end-of-central-directory', eocd >= 0);
+  if (eocd >= 0) {
+    let pos = buf.readUInt32LE(eocd + 16);
+    const total = buf.readUInt16LE(eocd + 10);
+    for (let i = 0; i < total; i++) {
+      if (buf.readUInt32LE(pos) !== 0x02014b50) break;
+      const method = buf.readUInt16LE(pos + 10);
+      const compSize = buf.readUInt32LE(pos + 20);
+      const nameLen = buf.readUInt16LE(pos + 28);
+      const extraLen = buf.readUInt16LE(pos + 30);
+      const cmtLen = buf.readUInt16LE(pos + 32);
+      const locOff = buf.readUInt32LE(pos + 42);
+      const name = buf.subarray(pos + 46, pos + 46 + nameLen).toString('utf8');
+      const dataOff = locOff + 30 + buf.readUInt16LE(locOff + 26) + buf.readUInt16LE(locOff + 28);
+      const raw = buf.subarray(dataOff, dataOff + compSize);
+      const outPath = join(extractedZip, ...name.split('/'));
+      mkdirSync(dirname(outPath), { recursive: true });
+      writeFileSync(outPath, method === 8 ? inflateRawSync(raw) : raw);
+      pos += 46 + nameLen + extraLen + cmtLen;
+    }
+  }
   const zipCli = join(extractedZip, 'palschema-hub-registry', 'cli', 'dist', 'index.js');
   const zipReg = join(extractedZip, 'palschema-hub-registry');
   run('extracted nexus archive: check-package runs with zero deps',
