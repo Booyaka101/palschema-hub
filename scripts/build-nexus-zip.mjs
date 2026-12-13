@@ -30,12 +30,7 @@ const PREFIX = 'palschema-hub-registry';
 
 const FILES = ['index.html', 'items.html', 'buildings.html', 'values.html', 'diff.html', 'package.html', 'index.json', 'items.json', 'buildings.json', 'versions.json', 'LICENSE'];
 const DIRS = ['schemas', 'structs', 'diffs', 'values', 'examples'];
-const CLI_FILES = [
-  ['cli/package.json', 'cli/package.json'],
-  ['cli/README.md', 'cli/README.md'],
-  ['cli/dist/index.js', 'cli/dist/index.js'],
-  ['cli/dist/core.js', 'cli/dist/core.js'],
-];
+const CLI_DOCS = ['cli/package.json', 'cli/README.md'];
 
 function walk(dir) {
   const out = [];
@@ -66,7 +61,7 @@ const add = (repoPath, archivePath = repoPath) => {
 add('nexus/REGISTRY_README.txt', 'README.txt');
 for (const f of FILES) add(f);
 for (const d of DIRS) for (const f of walk(d)) add(f);
-for (const [src, dst] of CLI_FILES) add(src, dst);
+for (const f of [...CLI_DOCS, ...walk('cli/dist').filter((p) => p.endsWith('.js'))]) add(f);
 
 // ---- minimal zip writer (deflate, fixed timestamp so builds are comparable) --
 const DOS_TIME = 0x0000; // 00:00:00

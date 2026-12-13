@@ -23,8 +23,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
+import { latestSchemaDir } from './lib/version-sources.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SCHEMA_DIR = latestSchemaDir(ROOT);
 const valuesDir = process.argv[2] ?? join(ROOT, 'values');
 
 const requireFromCli = createRequire(pathToFileURL(join(ROOT, 'cli', 'package.json')));
@@ -62,7 +64,7 @@ function validatorFor(table) {
   if (validators.has(table)) return validators.get(table);
   let v = null;
   try {
-    const schema = JSON.parse(readFileSync(join(ROOT, 'schemas', 'v1.0', `${table}.schema.json`), 'utf8'));
+    const schema = JSON.parse(readFileSync(join(SCHEMA_DIR, `${table}.schema.json`), 'utf8'));
     delete schema.$id; // avoid ajv's duplicate-id complaint across runs
     v = ajv.compile(schema);
   } catch (e) {

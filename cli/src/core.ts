@@ -925,11 +925,27 @@ export async function validateFile(file: string, opts: Options): Promise<FileRes
 
 /* ---------------- --migrate: version-diff breaking-change scan ---------------- */
 
+export interface PalSchemaRelease {
+  version: string;
+  date?: string;
+  ue4ss?: string;
+}
+
 export interface VersionsInfo {
   repo: string;
   /** Branch head of the SDK repo at last verification (may be newer than any
    *  version's header-regenerating sdkCommit — e.g. config-only commits). */
   sdkHead?: { commit: string; date: string };
+  upstream?: {
+    palSchema?: {
+      repo?: string;
+      version: string;
+      date?: string;
+      ue4ssRepo?: string;
+      ue4ssCommit?: string;
+      releases?: PalSchemaRelease[];
+    };
+  };
   order: string[];
   versions: Record<string, { sdkCommit: string; sdkDate: string }>;
   aliases: Record<string, { of: string; note: string; aliasReason?: string }>;

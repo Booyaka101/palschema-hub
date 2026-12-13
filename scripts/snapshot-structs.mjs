@@ -25,6 +25,7 @@ import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSdkParser } from './lib/sdk-parse.mjs';
+import { latestSchemaDir } from './lib/version-sources.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -114,7 +115,11 @@ async function snapshot(version) {
     const m = txt.match(/struct\s+F(\w+)\s*:\s*public\s+FTableRowBase/);
     if (m) structNames.add(m[1]);
   }
-  const manifest = JSON.parse(readFileSync(join(ROOT, 'schemas', 'v1.0', '_manifest.json'), 'utf8'));
+  const versionManifest = join(ROOT, 'schemas', `v${version}`, '_manifest.json');
+  const manifestPath = existsSync(versionManifest)
+    ? versionManifest
+    : join(latestSchemaDir(ROOT, versionsInfo), '_manifest.json');
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
   for (const { rowStruct } of manifest.generatedTables) {
     if (headerFor(rowStruct)) structNames.add(rowStruct.replace(/^F/, ''));
   }

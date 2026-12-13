@@ -16,6 +16,7 @@ import {
   type Finding,
   type MigrateHit,
   type Options,
+  type PalSchemaRelease,
   type VersionDiff,
   type VersionsInfo,
 } from './core';
@@ -61,11 +62,14 @@ Modes:
                         "check-package --help" for its full check list.
 
 Options:
-  --palschema-version <v>  Target a specific PalSchema release (e.g. 0.6.3).
+  --palschema-version <v>  Target a specific PalSchema release (e.g. 0.6.72).
                        Loader keys newer than the target are flagged, e.g.
                        RanchActionData on a new pal needs PalSchema >= 0.6.4
-                       (PR #143). Unknown values fail loudly; the registry's
-                       versions.json records which releases are known.
+                       (PR #143). Also prints the required UE4SS build. Unknown
+                       values fail loudly; versions.json records known releases.
+  --check-ue4ss        Show the recorded PalSchema -> UE4SS compatibility
+                       matrix from versions.json (or check one release when
+                       paired with --palschema-version) and exit.
   --registry <r>   Schema/diff source: a base URL, or a local repo-root path
                    (default: https://raw.githubusercontent.com/<owner>/palschema-hub/main)
   --owner <o>      GitHub owner for the default registry URL          (default: Booyaka101)
@@ -128,6 +132,7 @@ interface Parsed {
   opts: Options;
   paths: string[];
   strict: boolean;
+  checkUe4ss: boolean;
   migrate?: { from: string; to: string };
   /** Raw --palschema-version value; resolved against the registry in main(). */
   palschemaVersion?: string;
@@ -139,6 +144,7 @@ function parseArgs(argv: string[]): Parsed | null {
   let registry: string | undefined;
   let owner = process.env.PALSCHEMA_OWNER || 'Booyaka101';
   let strict = false;
+  let checkUe4ss = false;
   let palschemaVersion = '';
   const paths: string[] = [];
   for (let i = 0; i < argv.length; i++) {
@@ -149,6 +155,7 @@ function parseArgs(argv: string[]): Parsed | null {
     else if (a === '--registry') registry = argv[++i];
     else if (a === '--owner') owner = argv[++i] ?? owner;
     else if (a === '--strict') strict = true;
+    else if (a === '--check-ue4ss') checkUe4ss = true;
     else if (a === '--palschema-version') palschemaVersion = argv[++i] ?? '';
     else if (a.startsWith('--version=')) version = a.slice('--version='.length);
     else if (a.startsWith('--migrate=')) migrate = a.slice('--migrate='.length);
@@ -165,10 +172,14 @@ function parseArgs(argv: string[]): Parsed | null {
     return null;
   }
   if (migrate && palschemaVersion) {
-    console.error('Error: --palschema-version applies to validate mode, not --migrate.\n');
+    console.error('Error: --palschema-version applies to validate/--check-ue4ss mode, not --migrate.\n');
     return null;
   }
-  if (!version && !migrate && !paths.length) {
+  if (migrate && checkUe4ss) {
+    console.error('Error: --check-ue4ss and --migrate are mutually exclusive — pick one mode.\n');
+    return null;
+  }
+  if (!version && !migrate && !checkUe4ss && !paths.length) {
     console.error('Error: provide mod files/directories to validate, or --migrate <from>..<to> for a breaking-change scan.\n');
     return null;
   }
@@ -178,13 +189,22 @@ function parseArgs(argv: string[]): Parsed | null {
       console.error(`Error: --migrate expects <from>..<to> (e.g. 0.7.2..1.0), got "${migrate}".\n`);
       return null;
     }
-    return { opts: { version: m[2], registry, owner }, paths, strict, migrate: { from: m[1], to: m[2] } };
+    return { opts: { version: m[2], registry, owner }, paths, strict, checkUe4ss: false, migrate: { from: m[1], to: m[2] } };
+  }
+  if (checkUe4ss) {
+    return {
+      opts: { version, registry, owner },
+      paths,
+      strict,
+      checkUe4ss: true,
+      palschemaVersion: palschemaVersion || undefined,
+    };
   }
   if (!paths.length) {
     console.error('Error: provide at least one file or directory to validate.\n');
     return null;
   }
-  return { opts: { version, registry, owner }, paths, strict, palschemaVersion: palschemaVersion || undefined };
+  return { opts: { version, registry, owner }, paths, strict, checkUe4ss: false, palschemaVersion: palschemaVersion || undefined };
 }
 
 async function runMigrate(parsed: Parsed): Promise<never> {
@@ -550,6 +570,74 @@ async function runCheckPackage(argv: string[]): Promise<never> {
   process.exit(errorCount || (strict && warnCount > 0) ? 1 : 0);
 }
 
+function formatUe4ssReq(ue4ss?: string): string {
+  if (!ue4ss) return 'no pinned UE4SS build (experimental-palworld)';
+  return /^[0-9a-f]{7,40}$/i.test(ue4ss) ? `UE4SS commit ${ue4ss}` : `UE4SS ${ue4ss}`;
+}
+
+function resolvePalSchemaRelease(info: VersionsInfo, target: string): {
+  releases: PalSchemaRelease[];
+  matched: PalSchemaRelease;
+  ue4ss?: string;
+} {
+  const ps = info.upstream?.palSchema;
+  const releases: PalSchemaRelease[] = ps?.releases?.length
+    ? ps.releases
+    : ps?.version
+      ? [{ version: ps.version, date: ps.date, ue4ss: ps.ue4ssCommit }]
+      : [];
+  if (!releases.length) {
+    console.error('Error: this registry does not record PalSchema releases (versions.json upstream.palSchema.releases) — cannot honor --palschema-version.');
+    process.exit(1);
+  }
+  const matched = releases.find((r) => r.version === target);
+  if (!matched) {
+    const known = releases.map((r) => r.version);
+    const newest = known.reduce((a, b) => (cmpVersions(a, b) >= 0 ? a : b));
+    console.error(`Error: unknown PalSchema version "${target}".`);
+    console.error(`This registry records PalSchema releases: ${known.join(', ')} (newest: ${newest}).`);
+    console.error('Pass one of those, or omit --palschema-version to target the newest.');
+    process.exit(1);
+  }
+  const ue4ss = matched.ue4ss ?? (matched.version === ps?.version ? ps.ue4ssCommit : undefined);
+  return { releases, matched, ue4ss };
+}
+
+async function runCheckUe4ss(parsed: Parsed): Promise<never> {
+  let info: VersionsInfo;
+  try {
+    info = await loadRegistryJson('versions.json', parsed.opts);
+  } catch (e: any) {
+    console.error(`Error: ${e.message}`);
+    process.exit(1);
+  }
+  const ps = info.upstream?.palSchema;
+  if (!ps || (!(ps.releases?.length) && !ps.version)) {
+    console.error('Error: this registry does not record PalSchema / UE4SS compatibility in versions.json.');
+    process.exit(1);
+  }
+  const ue4ssUrl = ps.ue4ssRepo ? `https://github.com/${ps.ue4ssRepo}/releases` : '';
+  if (parsed.palschemaVersion) {
+    const { matched, ue4ss } = resolvePalSchemaRelease(info, parsed.palschemaVersion);
+    const datePart = matched.date ? ` (${matched.date})` : '';
+    console.log(`PalSchema ${matched.version}${datePart}: requires ${formatUe4ssReq(ue4ss)}`);
+    if (ue4ssUrl) console.log(`UE4SS builds: ${ue4ssUrl}`);
+    process.exit(0);
+  }
+  const releases = ps.releases?.length
+    ? ps.releases
+    : [{ version: ps.version, date: ps.date, ue4ss: ps.ue4ssCommit }];
+  const currentReq = formatUe4ssReq(ps.ue4ssCommit ?? releases[releases.length - 1]?.ue4ss);
+  console.log(`current target: PalSchema ${ps.version}${ps.date ? ` (${ps.date})` : ''} -> requires ${currentReq}`);
+  console.log('recorded PalSchema -> UE4SS matrix:');
+  for (const r of [...releases].reverse()) {
+    const mark = r.version === ps.version ? '*' : ' ';
+    console.log(`  ${mark} ${r.version.padEnd(7)} (${r.date ?? 'unknown'}) -> ${formatUe4ssReq(r.ue4ss)}`);
+  }
+  if (ue4ssUrl) console.log(`UE4SS builds: ${ue4ssUrl}`);
+  process.exit(0);
+}
+
 async function main() {
   const argv = process.argv.slice(2);
   if (argv[0] === 'check-package') await runCheckPackage(argv.slice(1));
@@ -559,14 +647,22 @@ async function main() {
     process.exit(process.argv.slice(2).some((a) => a === '-h' || a === '--help') ? 0 : 1);
   }
   if (parsed.migrate) await runMigrate(parsed);
+  if (parsed.checkUe4ss) await runCheckUe4ss(parsed);
   const { opts, paths } = parsed;
 
   // No --version: validate against the newest Palworld version the registry
   // knows (aliases resolve to their pinned version's schemas).
+  let cachedVersionsInfo: VersionsInfo | undefined;
+  const getVersionsInfo = async (): Promise<VersionsInfo> => {
+    if (cachedVersionsInfo) return cachedVersionsInfo;
+    const loaded: VersionsInfo = await loadRegistryJson('versions.json', opts);
+    cachedVersionsInfo = loaded;
+    return loaded;
+  };
   if (!opts.version) {
     let info: VersionsInfo;
     try {
-      info = await loadRegistryJson('versions.json', opts);
+      info = await getVersionsInfo();
     } catch (e: any) {
       console.error(`Error: ${e.message}`);
       console.error('Pass --version <palworld_version> to skip the versions.json lookup.');
@@ -585,29 +681,16 @@ async function main() {
   // --palschema-version: only recorded releases are accepted — an unknown value
   // fails loudly instead of silently defaulting to the newest behavior.
   if (parsed.palschemaVersion) {
-    let info: VersionsInfo & { upstream?: { palSchema?: { version?: string; releases?: Array<{ version: string }> } } };
+    let info: VersionsInfo;
     try {
-      info = await loadRegistryJson('versions.json', opts);
+      info = await getVersionsInfo();
     } catch (e: any) {
       console.error(`Error: ${e.message}`);
       process.exit(1);
     }
-    const ps = info.upstream?.palSchema;
-    const known = (ps?.releases ?? []).map((r) => r.version);
-    if (!known.length && ps?.version) known.push(ps.version);
-    if (!known.length) {
-      console.error('Error: this registry does not record PalSchema releases (versions.json upstream.palSchema.releases) — cannot honor --palschema-version.');
-      process.exit(1);
-    }
-    if (!known.includes(parsed.palschemaVersion)) {
-      const newest = known.reduce((a, b) => (cmpVersions(a, b) >= 0 ? a : b));
-      console.error(`Error: unknown PalSchema version "${parsed.palschemaVersion}".`);
-      console.error(`This registry records PalSchema releases: ${known.join(', ')} (newest: ${newest}).`);
-      console.error('Pass one of those, or omit --palschema-version to target the newest.');
-      process.exit(1);
-    }
+    const { ue4ss } = resolvePalSchemaRelease(info, parsed.palschemaVersion);
     opts.palschemaVersion = parsed.palschemaVersion;
-    console.log(`targeting PalSchema ${opts.palschemaVersion}`);
+    console.log(`targeting PalSchema ${opts.palschemaVersion}${ue4ss ? ` (requires ${formatUe4ssReq(ue4ss)})` : ''}`);
   }
 
   const files: string[] = [];

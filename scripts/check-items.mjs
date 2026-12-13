@@ -23,6 +23,7 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
+import { latestSchemaDir } from './lib/version-sources.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const target = process.argv[2] ?? join(ROOT, 'items.json');
@@ -50,7 +51,7 @@ if (!data.items || typeof data.items !== 'object') {
   process.exit(1);
 }
 
-const schema = JSON.parse(readFileSync(join(ROOT, 'schemas', 'v1.0', 'DT_ItemDataTable.schema.json'), 'utf8'));
+const schema = JSON.parse(readFileSync(join(latestSchemaDir(ROOT), 'DT_ItemDataTable.schema.json'), 'utf8'));
 const ajv = new Ajv({ strict: true, allErrors: true, allowUnionTypes: true, strictTypes: false });
 const validate = ajv.compile(schema);
 
