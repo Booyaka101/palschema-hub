@@ -152,6 +152,14 @@ function parseArgs(argv) {
         console.error('Error: --check-ue4ss and --migrate are mutually exclusive — pick one mode.\n');
         return null;
     }
+    if (version && checkUe4ss) {
+        console.error('Error: --version and --check-ue4ss are mutually exclusive — pick one mode.\n');
+        return null;
+    }
+    if (checkUe4ss && paths.length) {
+        console.error('Error: --check-ue4ss does not accept file or directory paths.\n');
+        return null;
+    }
     if (!version && !migrate && !checkUe4ss && !paths.length) {
         console.error('Error: provide mod files/directories to validate, or --migrate <from>..<to> for a breaking-change scan.\n');
         return null;
@@ -319,7 +327,7 @@ async function runCheckPackage(argv) {
             json = true;
         }
         else if (a === '--registry' || a === '--owner' || a === '--version' ||
-            a === '--palschema-version' || a === '--migrate') {
+            a === '--palschema-version' || a === '--migrate' || a === '--check-ue4ss') {
             console.error(`Error: check-package reads only the package folder — "${a}" is not needed here.`);
             process.exit(1);
         }

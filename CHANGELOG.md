@@ -1,5 +1,15 @@
 # Changelog — palschema-hub / palschema-validate
 
+## 0.14.0 / palschema-validate 0.8.0 — 2026-12-13
+
+**Offline archive fix, UE4SS compatibility surfacing, and Palworld v1.1 readiness.**
+
+- **Fixed broken CLI inside `nexus/palschema-hub-registry.zip`**: `scripts/build-nexus-zip.mjs` previously hardcoded only `cli/dist/index.js` and `cli/dist/core.js`, omitting `cli/dist/package.js` added in 0.13.0 and causing `Cannot find module './package'` when running the CLI from the extracted archive. Now all compiled `.js` files under `cli/dist/` are bundled automatically, and `scripts/run-tests.mjs` extracts and executes both `check-package` and `--migrate` directly from the zip.
+- **Palworld v1.1 Steam news and script readiness**: `versionFromTitle()` and `patchEntries()` in `scripts/lib/version-sources.mjs` now match official major-release titles (`Palworld v1.1 - Official Release Changelog`) alongside `vX.Y.Z:` patch posts, while filtering `Community Announcements` so third-party press articles mentioning `v1.1` cannot false-trigger. Schema validation and extraction scripts (`check-values`, `check-items`, `check-buildings`, `extract-tables`, `snapshot-structs`) now resolve the newest pinned schema directory via `latestSchemaDir()` instead of hardcoding `schemas/v1.0`, and `build-index.mjs` sorts schema versions numerically.
+- **UE4SS pairing in `palschema-validate`**: `--palschema-version <v>` now prints the required UE4SS build recorded in `versions.json` (for example `targeting PalSchema 0.6.72 (requires UE4SS 4.0.0)`), and the new `--check-ue4ss` option prints the recorded PalSchema-to-UE4SS matrix (or checks a single `--palschema-version`).
+- **Official package parity (`check-package` and `package.html`)**: validates that `MinRevision` is an integer when present and warns on malformed `Dependencies` arrays, matching `schemas/info-json.schema.json`.
+- Versions: registry 0.13.0 -> **0.14.0**, CLI 0.7.0 -> **0.8.0**.
+
 ## 0.13.0 / palschema-validate 0.7.0 — 2026-10-05
 
 **Official Workshop package validation (Info.json / InstallRules / ConfigOverrides).**

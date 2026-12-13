@@ -30,10 +30,9 @@ never breaks your build. Each warning notes whether the game would catch it too 
 item loader warns in game since PalSchema 0.6.3, the pal loader silently drops unknown
 keys (#134, still open), which makes this scan the only thing that catches a pals typo.
 
-**`--palschema-version <v>`** targets a specific PalSchema release. Loader keys newer
-than the target are flagged with the release they need — e.g. `RanchActionData` on a
+**`--palschema-version <v>`** targets a specific PalSchema release and prints its required UE4SS build from `versions.json` (for example `0.6.72` requires `UE4SS 4.0.0`). Loader keys newer than the target are flagged with the release they need — e.g. `RanchActionData` on a
 new pal against 0.6.3 reports `requires PalSchema >= 0.6.4`
-([PR #143](https://github.com/Okaetsu/PalSchema/pull/143)). Unknown values fail loudly.
+([PR #143](https://github.com/Okaetsu/PalSchema/pull/143)). Unknown values fail loudly. Pass `--check-ue4ss` to print the recorded PalSchema-to-UE4SS compatibility matrix and exit.
 
 **Integer columns are enforced** since registry 0.7.0. 158 fields the game declares
 `int32` (`DT_PalDropItem.Level`, `DT_PalHumanParameter.MeleeAttack`, …) used to accept
@@ -142,7 +141,7 @@ from `dist/` with nothing installed. Version pins come from the
 registry's `versions.json` — each Palworld version maps to the
 [localcc/PalworldModdingKit](https://github.com/localcc/PalworldModdingKit) commit that
 regenerated its SDK headers. Versions that shipped no header change (0.7.3, 1.0.1, the
-whole 1.0.2 patch line, 1.0.3 and 1.0.4) are aliases: `--migrate 1.0.1..1.0.2` reports
+whole 1.0.2 patch line, 1.0.3, 1.0.4 and 1.0.5) are aliases: `--migrate 1.0.1..1.0.2` reports
 "no row-struct changes between 1.0.1 and 1.0.2 (both alias Palworld 1.0, SDK e663245)"
 and exits 0 instead of pretending a diff exists. Every alias note is printed with the verdict,
 which is how `--migrate` reports the one thing the SDK cannot see: 1.0.4 added a property to
@@ -154,7 +153,8 @@ can write was removed or retyped, but something was added. Rename notes are heur
 | flag | meaning |
 |---|---|
 | `--version <v>` | validate against Palworld version `<v>` (default: the newest the registry knows) |
-| `--palschema-version <v>` | PalSchema release to target; loader keys newer than it are flagged. Unknown values fail loudly |
+| `--palschema-version <v>` | PalSchema release to target; flags newer loader keys and prints the required UE4SS build. Unknown values fail loudly |
+| `--check-ue4ss` | show the recorded PalSchema-to-UE4SS compatibility matrix (or check one release with `--palschema-version`) and exit |
 | `--migrate <a>..<b>` | scan for fields removed/retyped between versions `<a>` and `<b>` (mutually exclusive with `--version`) |
 | `--registry <r>` | schema/diff source: base URL or local repo-root path (default: the GitHub registry) |
 | `--owner <o>` | GitHub owner for the default registry URL (default `Booyaka101`) |

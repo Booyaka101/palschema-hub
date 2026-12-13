@@ -151,6 +151,12 @@ run('--check-ue4ss --palschema-version 0.6.72 reports UE4SS 4.0.0',
 run('--check-ue4ss with unknown --palschema-version exits 1',
   ['cli/dist/index.js', '--registry', '.', '--check-ue4ss', '--palschema-version', '0.9.9'], 1,
   'unknown PalSchema version "0.9.9"');
+run('--check-ue4ss rejects --version as mutually exclusive',
+  ['cli/dist/index.js', '--registry', '.', '--check-ue4ss', '--version', '1.0'], 1,
+  'mutually exclusive');
+run('--check-ue4ss rejects file/dir path arguments',
+  ['cli/dist/index.js', '--registry', '.', '--check-ue4ss', 'tests/valid-mod.json'], 1,
+  'does not accept file or directory paths');
 
 const palsTypo = run('pals-loader typo: warning + did-you-mean, exit 0',
   validate('tests/fixtures/pals/typo.json'), 0, 'unknown field "Tirbe" — did you mean "Tribe"?');
