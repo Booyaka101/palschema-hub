@@ -1,6 +1,6 @@
 # 🧩 palschema-hub
 
-[![registry 0.14.0](https://img.shields.io/badge/registry-0.14.0-blue)](CHANGELOG.md)
+[![registry 0.15.0](https://img.shields.io/badge/registry-0.15.0-blue)](CHANGELOG.md)
 [![PalSchema 0.6.72](https://img.shields.io/badge/PalSchema-0.6.72-green)](https://github.com/Okaetsu/PalSchema/releases/tag/0.6.72)
 [![UE4SS 4.0.0](https://img.shields.io/badge/UE4SS-4.0.0-green)](https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0)
 [![Palworld 1.0.5](https://img.shields.io/badge/Palworld-1.0.5-orange)](versions.json)

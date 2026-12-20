@@ -1,5 +1,14 @@
 # Changelog — palschema-hub / palschema-validate
 
+## 0.15.0 / palschema-validate 0.9.0 - 2026-12-20
+
+**Multi-mod stack conflict solver (`check-stack`) and provisional binary `.pak` unmapped-property inference.**
+
+- **`palschema-validate check-stack`**: added a zero-dependency offline multi-mod conflict and load-order solver (`cli/src/core.ts`, `cli/src/package.ts`, `cli/src/index.ts`, bundled into `nexus/palschema-hub-registry.zip`). Detects field-level write-write collisions while permitting disjoint-field row merges, flags array replace vs `{"Items": [...]}` append ordering bugs and row-delete vs edit conflicts, solves `DT_ItemLotteryDataTable` numeric key collisions, shared `(FieldName, SlotNo)` duplicate `StaticItemId` entries, `WeightInSlot` pool dilution (against optional vanilla `values/`), and cross-table dead-slot conflicts against `DT_FieldLotteryNameDataTable`. Also checks official Workshop `InstallRule` destination overlaps, `Dependencies` ordering from `PalModSettings.ini`, and load-order cycles via Kahn topological sort.
+- **Differential binary `.pak` unmapped-property inference**: upgraded `scripts/lib/uasset.mjs`, `scripts/extract-tables.mjs`, and `scripts/check-values.mjs` to close `.usmap` lag with bounded backtracking across 1+ unmapped slots (`1/2/4/8/16/24B` and length-prefixed `FString`) while preserving the strict exact-landing proof on the trailing package tag, plus `diffTableExtraction` baseline stability and row-prefix clustering. Every inferred binary slot and report is strictly marked `provisional: true`, `authoritative: false`, `reconciliationStatus: "unreconciled-binary-inference"` until reconciled against UE4SS 4.0.0 reflection headers.
+- **Tests**: added 27 acceptance and unit tests in `scripts/run-tests.mjs` covering `check-stack` (including zero-dep and extracted Nexus archive runs) and synthetic cooked `.uasset`/`.uexp` provisional inference fixtures (219/219 passing).
+- Versions: registry 0.14.0 -> **0.15.0**, CLI 0.8.0 -> **0.9.0**.
+
 ## 0.14.0 / palschema-validate 0.8.0 — 2026-12-13
 
 **Offline archive fix, UE4SS compatibility surfacing, and Palworld v1.1 readiness.**
