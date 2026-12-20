@@ -513,3 +513,376 @@ export function folderHint(dir: string): string {
   }
   return '';
 }
+
+/* ---------------- multi-mod stack discovery & package conflicts (`check-stack`) ---------------- */
+
+export interface InstallDestination {
+  ruleIndex: number;
+  type: string;
+  target: string;
+  destination: string;
+}
+
+export interface StackModEntry {
+  name: string;
+  rootPath: string;
+  kind: 'official' | 'palschema' | 'file';
+  infoPath?: string;
+  dependencies: string[];
+  installDestinations: InstallDestination[];
+  jsonFiles: string[];
+  configOverrideFiles: string[];
+}
+
+export interface PackageStackConflict {
+  severity: 'error' | 'warning';
+  kind: 'package-destination' | 'dependency-order' | 'duplicate-package';
+  mods: string[];
+  destination?: string;
+  message: string;
+  remediation: string;
+  constraint?: { before: string; after: string; reason: string };
+}
+
+function collectModJsonFiles(dir: string, skipInfoJson = true): string[] {
+  const out: string[] = [];
+  let names: string[];
+  try {
+    names = readdirSync(dir).sort();
+  } catch {
+    return out;
+  }
+  for (const name of names) {
+    if (name === 'node_modules' || name.startsWith('.')) continue;
+    const full = join(dir, name);
+    let st;
+    try {
+      st = statSync(full);
+    } catch {
+      continue;
+    }
+    if (st.isDirectory()) {
+      if (name.toLowerCase() === 'configoverrides') continue;
+      out.push(...collectModJsonFiles(full, false));
+    } else {
+      const lower = name.toLowerCase();
+      if (skipInfoJson && lower === 'info.json') continue;
+      if (lower.endsWith('.json') || lower.endsWith('.jsonc')) out.push(full);
+    }
+  }
+  return out;
+}
+
+function extractPackageDestinations(dir: string, infoPath: string): {
+  packageName: string;
+  dependencies: string[];
+  destinations: InstallDestination[];
+} {
+  let info: any = {};
+  try {
+    const { text } = decodeInfoJson(readFileSync(infoPath), 'Info.json');
+    info = parseJsonc(text, infoPath);
+  } catch {
+    info = {};
+  }
+  const packageName =
+    typeof info?.PackageName === 'string' && info.PackageName.length ? info.PackageName : basename(dir);
+  const dependencies = Array.isArray(info?.Dependencies)
+    ? info.Dependencies.filter((d: unknown): d is string => typeof d === 'string' && d.length > 0)
+    : [];
+  const { rules } = ruleListOf(info);
+  const destinations: InstallDestination[] = [];
+  for (let i = 0; i < rules.length; i++) {
+    const rule = rules[i];
+    const type = typeof rule?.Type === 'string' ? rule.Type : '';
+    const root = (INSTALL_TYPES[type] ?? type).replaceAll('{PackageName}', packageName);
+    if (!Array.isArray(rule?.Targets)) continue;
+    for (const target of rule.Targets) {
+      if (typeof target !== 'string' || !target.length) continue;
+      const segs = targetSegments(target);
+      if (!segs || isAbsoluteTarget(target)) continue;
+      const normalizedTarget = segs.join('/');
+      destinations.push({
+        ruleIndex: i + 1,
+        type,
+        target: normalizedTarget,
+        destination: root ? `${root}/${normalizedTarget}` : normalizedTarget,
+      });
+    }
+  }
+  return { packageName, dependencies, destinations };
+}
+
+function attachConfigOverrides(mods: StackModEntry[]): void {
+  const seenDirs = new Set<string>();
+  const byKey = new Map<string, StackModEntry>();
+  for (const mod of mods) {
+    byKey.set(mod.name.toLowerCase(), mod);
+    byKey.set(basename(mod.rootPath).toLowerCase(), mod);
+  }
+  for (const mod of mods) {
+    const dir = findOverridesDir(mod.rootPath);
+    if (!dir || seenDirs.has(dir)) continue;
+    seenDirs.add(dir);
+    for (const child of subdirs(dir)) {
+      const targetMod = byKey.get(basename(child).toLowerCase());
+      if (!targetMod) continue;
+      targetMod.configOverrideFiles.push(...collectModJsonFiles(child, false));
+    }
+  }
+}
+
+/**
+ * Discover distinct mod entries from CLI paths: individual files, single mod
+ * folders, Workshop roots, game directories, or PalSchema mods directories.
+ */
+export function discoverStackMods(inputs: string[]): StackModEntry[] {
+  const mods: StackModEntry[] = [];
+  for (const input of inputs) {
+    const st = statSync(input);
+    if (st.isFile()) {
+      const lower = basename(input).toLowerCase();
+      if (lower === 'info.json') {
+        const dir = dirname(input);
+        const meta = extractPackageDestinations(dir, input);
+        mods.push({
+          name: meta.packageName,
+          rootPath: dir,
+          kind: 'official',
+          infoPath: input,
+          dependencies: meta.dependencies,
+          installDestinations: meta.destinations,
+          jsonFiles: collectModJsonFiles(dir, true),
+          configOverrideFiles: [],
+        });
+      } else {
+        const name = basename(input).replace(/\.jsonc?$/i, '');
+        mods.push({
+          name,
+          rootPath: input,
+          kind: 'file',
+          dependencies: [],
+          installDestinations: [],
+          jsonFiles: [input],
+          configOverrideFiles: [],
+        });
+      }
+      continue;
+    }
+
+    const pkgDirs = collectPackageDirs(input);
+    if (pkgDirs.length) {
+      for (const dir of pkgDirs) {
+        const infoPath = join(dir, 'Info.json');
+        const meta = extractPackageDestinations(dir, infoPath);
+        mods.push({
+          name: meta.packageName,
+          rootPath: dir,
+          kind: 'official',
+          infoPath,
+          dependencies: meta.dependencies,
+          installDestinations: meta.destinations,
+          jsonFiles: collectModJsonFiles(dir, true),
+          configOverrideFiles: [],
+        });
+      }
+      continue;
+    }
+
+    // PalSchema mod directory: if immediate subdirectories hold mod JSONs and
+    // this folder has no direct JSON files of its own (and is not a single mod
+    // with raw/pals/items loader subfolders), treat each child as a mod.
+    const directJson = readdirSync(input).filter((n) => /\.(json|jsonc)$/i.test(n));
+    const children = subdirs(input);
+    const loaderFolders = new Set(['raw', 'pals', 'items', 'blueprints', 'translations']);
+    const looksLikeSingleMod =
+      directJson.length > 0 ||
+      (children.length > 0 && children.every((c) => loaderFolders.has(basename(c).toLowerCase())));
+
+    if (!looksLikeSingleMod && children.length > 0) {
+      for (const child of children) {
+        const files = collectModJsonFiles(child, true);
+        if (!files.length) continue;
+        mods.push({
+          name: basename(child),
+          rootPath: child,
+          kind: 'palschema',
+          dependencies: [],
+          installDestinations: [],
+          jsonFiles: files,
+          configOverrideFiles: [],
+        });
+      }
+    } else {
+      mods.push({
+        name: basename(input),
+        rootPath: input,
+        kind: 'palschema',
+        dependencies: [],
+        installDestinations: [],
+        jsonFiles: collectModJsonFiles(input, true),
+        configOverrideFiles: [],
+      });
+    }
+  }
+  attachConfigOverrides(mods);
+  return mods;
+}
+
+/** Resolve effective load order from --order, PalModSettings.ini, or alphabetical order. */
+export function resolveStackOrder(
+  mods: StackModEntry[],
+  explicitOrder?: string[]
+): {
+  ordered: StackModEntry[];
+  source: 'explicit' | 'palModSettings' | 'alphabetical';
+  iniPath: string | null;
+  notes: string[];
+} {
+  const notes: string[] = [];
+  let iniPath: string | null = null;
+  let desired: string[] = [];
+  let source: 'explicit' | 'palModSettings' | 'alphabetical' = 'alphabetical';
+
+  if (explicitOrder && explicitOrder.length) {
+    desired = explicitOrder;
+    source = 'explicit';
+  } else if (mods.length) {
+    for (const m of mods) {
+      const found = findPalModSettings(m.rootPath);
+      if (found) {
+        iniPath = found;
+        break;
+      }
+    }
+    if (iniPath) {
+      const { text } = decodeInfoJson(readFileSync(iniPath), 'PalModSettings.ini');
+      const parsed = parsePalModSettings(text);
+      if (parsed.globalEnabled === false) {
+        notes.push('PalModSettings.ini sets bGlobalEnableMod=false; mods will not load in game.');
+      }
+      if (parsed.activeMods.length) {
+        desired = parsed.activeMods;
+        source = 'palModSettings';
+      }
+    }
+  }
+
+  if (!desired.length) {
+    const ordered = [...mods].sort((a, b) =>
+      a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
+    );
+    return { ordered, source: 'alphabetical', iniPath, notes };
+  }
+
+  const remaining = [...mods];
+  const ordered: StackModEntry[] = [];
+  for (const name of desired) {
+    const idx = remaining.findIndex((m) => m.name.toLowerCase() === name.toLowerCase());
+    if (idx >= 0) {
+      ordered.push(remaining.splice(idx, 1)[0]);
+    } else {
+      notes.push(`load-order entry "${name}" did not match any scanned mod`);
+    }
+  }
+  if (remaining.length) {
+    remaining.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+    for (const m of remaining) {
+      notes.push(`"${m.name}" is not listed in ${source === 'explicit' ? '--order' : 'ActiveModList'}; appended after listed mods`);
+      ordered.push(m);
+    }
+  }
+  return { ordered, source, iniPath, notes };
+}
+
+/** Detect official package InstallRule destination collisions and Dependencies order violations. */
+export function detectPackageStackConflicts(orderedMods: StackModEntry[]): {
+  conflicts: PackageStackConflict[];
+  constraints: Array<{ before: string; after: string; reason: string }>;
+} {
+  const conflicts: PackageStackConflict[] = [];
+  const constraints: Array<{ before: string; after: string; reason: string }> = [];
+  const orderIndex = new Map<string, number>();
+  const byName = new Map<string, StackModEntry[]>();
+  for (let i = 0; i < orderedMods.length; i++) {
+    const mod = orderedMods[i];
+    const key = mod.name.toLowerCase();
+    if (!orderIndex.has(key)) orderIndex.set(key, i);
+    const group = byName.get(key) ?? [];
+    group.push(mod);
+    byName.set(key, group);
+  }
+
+  for (const [, group] of byName) {
+    if (group.length < 2) continue;
+    conflicts.push({
+      severity: 'error',
+      kind: 'duplicate-package',
+      mods: group.map((g) => g.name),
+      message: `duplicate mod/package name "${group[0].name}" across ${group.map((g) => g.rootPath).join(', ')}`,
+      remediation: 'Give each mod a unique PackageName/folder name or remove the duplicate.',
+    });
+  }
+
+  // InstallRule destination write-write overlaps (e.g. shared UE4SS or LogicMods files)
+  const byDest = new Map<string, Array<{ mod: string; dest: InstallDestination }>>();
+  for (const mod of orderedMods) {
+    for (const dest of mod.installDestinations) {
+      const k = dest.destination.toLowerCase();
+      const list = byDest.get(k) ?? [];
+      list.push({ mod: mod.name, dest });
+      byDest.set(k, list);
+    }
+  }
+  for (const [, writers] of byDest) {
+    const distinctMods = [...new Set(writers.map((w) => w.mod))];
+    if (distinctMods.length < 2) continue;
+    const winner = distinctMods[distinctMods.length - 1];
+    const losers = distinctMods.slice(0, -1);
+    const destination = writers[0].dest.destination;
+    conflicts.push({
+      severity: 'error',
+      kind: 'package-destination',
+      mods: distinctMods,
+      destination,
+      message: `InstallRule destination "${destination}" is written by ${distinctMods.join(', ')} ("${winner}" overwrites ${losers.join(', ')})`,
+      remediation: 'Keep only one mod writing that shared game path, or merge the deployed files into a compatibility package.',
+    });
+  }
+
+  // Dependencies ordering checks (every present dependency constrains the solver)
+  for (let i = 0; i < orderedMods.length; i++) {
+    const mod = orderedMods[i];
+    for (const dep of mod.dependencies) {
+      const depIdx = orderIndex.get(dep.toLowerCase());
+      if (depIdx === undefined) {
+        conflicts.push({
+          severity: 'warning',
+          kind: 'dependency-order',
+          mods: [mod.name, dep],
+          message: `"${mod.name}" declares dependency "${dep}", which is not present in this stack`,
+          remediation: `Install and enable "${dep}" before "${mod.name}".`,
+        });
+      } else {
+        const depName = orderedMods[depIdx].name;
+        const constraint = {
+          before: depName,
+          after: mod.name,
+          reason: `${mod.name} declares dependency on ${depName}`,
+        };
+        constraints.push(constraint);
+        if (depIdx > i) {
+          conflicts.push({
+            severity: 'error',
+            kind: 'dependency-order',
+            mods: [depName, mod.name],
+            message: `"${mod.name}" (position ${i + 1}) depends on "${depName}" (position ${depIdx + 1}) but loads before it`,
+            remediation: `Place "${depName}" before "${mod.name}" in ActiveModList / load order.`,
+            constraint,
+          });
+        }
+      }
+    }
+  }
+  return { conflicts, constraints };
+}

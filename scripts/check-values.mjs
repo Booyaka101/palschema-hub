@@ -151,7 +151,9 @@ try {
   const versionsInfo = JSON.parse(readFileSync(join(ROOT, 'versions.json'), 'utf8'));
   const label = index.gameVersion;
   const record = versionsInfo.aliases?.[label] ?? versionsInfo.versions?.[label];
-  const found = index.tables.filter((t) => t.unmappedTrailingProperty).map((t) => t.table);
+  const found = index.tables
+    .filter((t) => t.unmappedTrailingProperty || t.provisionalInferredSlots?.length)
+    .map((t) => t.table);
   const declared = record?.gameDelta?.tables ?? [];
   if (!label) {
     fail('index.json records no gameVersion, so its unmapped properties cannot be checked against versions.json');
@@ -160,7 +162,8 @@ try {
   } else {
     for (const t of found) {
       if (!declared.includes(t)) {
-        const p = index.tables.find((x) => x.table === t).unmappedTrailingProperty;
+        const entry = index.tables.find((x) => x.table === t);
+        const p = entry.unmappedTrailingProperty ?? entry.provisionalInferredSlots?.[0];
         fail(
           `${t} carries a property at index ${p.index} that the pinned SDK does not describe, and ` +
             `versions.json ${label} does not say so — record it in gameDelta.tables before shipping`

@@ -14,18 +14,52 @@
  *
  * Run: node scripts/extract-tables.mjs [--game <dir>] [--usmap <file>]
  *                                      [--out values] [--only DT_Foo,DT_Bar]
+ *                                      [--baseline <values-dir>] [--infer-report <file>]
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openPak } from './lib/pak.mjs';
 import { parseUsmap, structSchema } from './lib/usmap.mjs';
-import { readDataTable } from './lib/uasset.mjs';
+import { diffTableExtraction, PROVISIONAL_BINARY_CAVEAT, readDataTable } from './lib/uasset.mjs';
 import { latestSchemaDir } from './lib/version-sources.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+/** Build one values/index.json table entry, explicitly flagging any provisional inferred slots. */
+export function buildExtractionTableEntry(table, rowStruct, assetPath, result) {
+  const publicSlots = (result.inferredSlots || []).map(({ activeRowKeys: _omit, ...slot }) => slot);
+  return {
+    table,
+    rowStruct,
+    rows: result.count,
+    ...(result.unmapped ? { unmappedTrailingProperty: result.unmapped } : {}),
+    ...(publicSlots.length ? { provisionalInferredSlots: publicSlots } : {}),
+    assetPath: assetPath.endsWith('.uasset') ? assetPath : `${assetPath}.uasset`,
+  };
+}
+
+/** Assemble a standalone differential binary inference report (always provisional, never authoritative). */
+export function buildProvisionalInferenceReport(tableDiffs, meta = {}) {
+  return {
+    provisional: true,
+    authoritative: false,
+    reconciliationStatus: 'unreconciled-binary-inference',
+    requiresReconciliationWith: 'UE4SS 4.0.0 reflection headers or updated Mappings.usmap',
+    caveat: PROVISIONAL_BINARY_CAVEAT,
+    generatedAt: meta.generatedAt ?? new Date().toISOString(),
+    gameVersion: meta.gameVersion ?? null,
+    steamBuildId: meta.steamBuildId ?? null,
+    usmapVersion: meta.usmapVersion ?? null,
+    tablesWithProvisionalSlots: tableDiffs.length,
+    totalProvisionalSlots: tableDiffs.reduce((n, t) => n + (t.provisionalSlots?.length ?? 0), 0),
+    tables: tableDiffs,
+  };
+}
+
+function runCli() {
 const args = process.argv.slice(2);
 const flag = (name, fallback) => {
   const i = args.indexOf(name);
@@ -39,6 +73,8 @@ const DEFAULT_GAMES = [
 const gameDir = flag('--game', DEFAULT_GAMES.find((d) => existsSync(join(d, 'Pal/Content/Paks/Pal-Windows.pak'))));
 const usmapPath = flag('--usmap', 'D:/tmp/palworld-export/Mappings.usmap');
 const outDir = join(ROOT, flag('--out', 'values'));
+const baselineDir = flag('--baseline') ? resolve(ROOT, flag('--baseline')) : null;
+const inferReportPath = flag('--infer-report') ? resolve(ROOT, flag('--infer-report')) : null;
 const only = flag('--only') ? new Set(flag('--only').split(',')) : null;
 
 function fail(message, hint) {
@@ -166,6 +202,7 @@ const KNOWN_UNSUPPORTED = {
 
 mkdirSync(outDir, { recursive: true });
 const index = [];
+const tableDiffs = [];
 const failures = [];
 const expected = [];
 function record(table, message) {
@@ -181,32 +218,38 @@ for (const t of planned) {
   const schema = schemaFor(t.rowStruct);
   if (!schema.size) { record(t.table, `struct ${t.rowStruct} absent from the mappings`); continue; }
   try {
-    const { rows, count, unmapped } = readDataTable(t.paths.uasset, t.paths.uexp, schema, usmap, schemaFor);
-    writeFileSync(join(outDir, `${t.table}.json`), JSON.stringify(rows, null, 1) + '\n');
-    index.push({
-      table: t.table,
-      rowStruct: t.rowStruct,
-      rows: count,
-      ...(unmapped ? { unmappedTrailingProperty: unmapped } : {}),
-      assetPath: `${t.assetPath}.uasset`,
-    });
-    const extra = unmapped
-      ? `  + one property at index ${unmapped.index} the mappings do not have` +
-        (unmapped.rows ? ` (${unmapped.size} byte(s), set on ${unmapped.rows} row(s))` : ' (never serialized)')
+    const result = readDataTable(t.paths.uasset, t.paths.uexp, schema, usmap, schemaFor);
+    writeFileSync(join(outDir, `${t.table}.json`), JSON.stringify(result.rows, null, 1) + '\n');
+    index.push(buildExtractionTableEntry(t.table, t.rowStruct, t.assetPath, result));
+    if (result.inferredSlots.length) {
+      let baselineRows = null;
+      if (baselineDir) {
+        const bp = join(baselineDir, `${t.table}.json`);
+        if (existsSync(bp)) baselineRows = JSON.parse(readFileSync(bp, 'utf8'));
+      }
+      tableDiffs.push(diffTableExtraction(baselineRows, result, { table: t.table, rowStruct: t.rowStruct }));
+    }
+    const extra = result.inferredSlots.length
+      ? `  + [PROVISIONAL] ${result.inferredSlots.length} unmapped slot(s): ` +
+        result.inferredSlots
+          .map((s) => `#${s.index} (${s.nonZeroRows ? `${s.encoding}:${s.byteSize ?? 'var'}B, ${s.nonZeroRows} rows, candidates: ${s.candidateTypes.join('/')}` : 'never serialized'})`)
+          .join('; ') +
+        ' [reconcile against UE4SS 4.0.0 headers]'
       : '';
-    console.log(`  ✓ ${t.table.padEnd(38)} ${String(count).padStart(5)} rows${extra}`);
+    console.log(`  ✓ ${t.table.padEnd(38)} ${String(result.count).padStart(5)} rows${extra}`);
   } catch (e) {
     record(t.table, e.message);
   }
 }
 
 index.sort((a, b) => a.table.localeCompare(b.table));
+const gameVersion = JSON.parse(readFileSync(join(ROOT, 'items.json'), 'utf8'))._provenance?.gameVersion ?? null;
 writeFileSync(join(outDir, 'index.json'), JSON.stringify({
   $comment:
     'Current row VALUES for every registry table, read from the game\'s own cooked DataTables by ' +
     'scripts/extract-tables.mjs. Derived data only (numbers and identifiers); no game asset is redistributed. ' +
     'Field names and types are the published schemas in schemas/v1.0.',
-  gameVersion: JSON.parse(readFileSync(join(ROOT, 'items.json'), 'utf8'))._provenance?.gameVersion ?? null,
+  gameVersion,
   usmapVersion: usmap.version,
   pakVersion: pak.footer.version,
   generatedAt: new Date().toISOString().slice(0, 10),
@@ -223,6 +266,18 @@ writeFileSync(join(outDir, 'index.json'), JSON.stringify({
   tables: index,
 }, null, 1) + '\n');
 
+if (tableDiffs.length && (inferReportPath || baselineDir)) {
+  const reportDest = inferReportPath ?? join(outDir, 'provisional-inference.json');
+  const report = buildProvisionalInferenceReport(tableDiffs, {
+    gameVersion,
+    steamBuildId: steam?.buildid ?? null,
+    usmapVersion: usmap.version,
+  });
+  mkdirSync(dirname(reportDest), { recursive: true });
+  writeFileSync(reportDest, JSON.stringify(report, null, 2) + '\n');
+  console.log(`\nProvisional binary inference report written to ${reportDest} (${report.totalProvisionalSlots} provisional slot(s); reconcile against UE4SS 4.0.0 headers).`);
+}
+
 rmSync(staging, { recursive: true, force: true });
 console.log(`\n${index.length} table(s) written to ${outDir}, ${index.reduce((n, t) => n + t.rows, 0)} rows total`);
 if (failures.length) {
@@ -230,3 +285,7 @@ if (failures.length) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
+}
+
+const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) runCli();

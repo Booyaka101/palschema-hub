@@ -16,6 +16,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
 import { cmpVersions, registryNewest } from './lib/version-sources.mjs';
+import { diffTableExtraction, readDataTable } from './lib/uasset.mjs';
+import { buildExtractionTableEntry, buildProvisionalInferenceReport } from './extract-tables.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const node = process.execPath;
@@ -957,6 +959,9 @@ try {
   run('check-package runs with ZERO dependencies too (same offline-archive path)',
     [join(isolated, 'dist', 'index.js'), 'check-package', 'tests/fixtures/packages/valid-two-rules'],
     0, 'official package OK: 2 rules validated');
+  run('check-stack runs with ZERO dependencies too (same offline-archive path)',
+    [join(isolated, 'dist', 'index.js'), 'check-stack', 'tests/real-mods/palvolve', 'tests/real-mods/unlimited-buildings'],
+    0, '0 conflict(s)');
   run('validation without ajv explains itself instead of crashing',
     [join(isolated, 'dist', 'index.js'), '--version', '1.0', '--registry', ROOT,
       'tests/valid-mod.json'], 1, "'ajv' package is required");
@@ -995,6 +1000,8 @@ try {
   const zipReg = join(extractedZip, 'palschema-hub-registry');
   run('extracted nexus archive: check-package runs with zero deps',
     [zipCli, 'check-package', join(zipReg, 'examples', 'official-mod')], 0, 'official package OK: 2 rules validated');
+  run('extracted nexus archive: check-stack runs with zero deps',
+    [zipCli, 'check-stack', 'tests/real-mods/palvolve', 'tests/real-mods/unlimited-buildings'], 0, '0 conflict(s)');
   run('extracted nexus archive: --migrate runs with zero deps',
     [zipCli, '--migrate', '0.7.2..1.0', '--registry', zipReg, 'tests/migrate-fixtures/partner-skill.json'], 1, 'OverridePartnerSkillTextID');
 } finally {
@@ -1044,6 +1051,330 @@ run('registry unavailable: a --registry path that does not exist -> exit 2, not 
   } finally {
     server.kill();
     rmSync(marker, { force: true });
+  }
+}
+
+// Multi-mod stack conflict solver (check-stack: write-write, array replace-vs-append,
+// DT_ItemLotteryDataTable pool/key/dead-slot, official package destinations & dependencies).
+{
+  const stackDir = mkdtempSync(join(tmpdir(), 'psv-stack-'));
+  const stack = (...args) => ['cli/dist/index.js', 'check-stack', ...args];
+  const writeJson = (rel, obj) => {
+    const p = join(stackDir, ...rel.split('/'));
+    mkdirSync(dirname(p), { recursive: true });
+    writeFileSync(p, JSON.stringify(obj, null, 2));
+    return p;
+  };
+  try {
+    // 1. Disjoint fields on same row + identical scalar value -> 0 conflicts, exit 0
+    writeJson('clean/ModA/pals.json', { DT_PalMonsterParameter: { Lamball: { Hp: 150, Rarity: 1 } } });
+    writeJson('clean/ModB/pals.json', { DT_PalMonsterParameter: { Lamball: { CraftSpeed: 5, Rarity: 1 } } });
+    const cleanRes = run('check-stack: disjoint fields on same row + identical value exit 0',
+      stack(join(stackDir, 'clean'), '--json'), 0);
+    const cleanJson = JSON.parse(cleanRes.stdout);
+    assert('check-stack: disjoint merge produces 0 errors and 1 redundant-value note',
+      cleanJson.summary.errors === 0 && cleanJson.summary.notes === 1);
+
+    // 2. Write-write scalar conflict + array replace-vs-append load-order solver
+    writeJson('conflict/ModAppender/pals.json', {
+      DT_PalMonsterParameter: {
+        Lamball: { Hp: 120, PassiveSkillList: { Items: ['Legend'] } },
+      },
+    });
+    writeJson('conflict/ModReplacer/pals.json', {
+      DT_PalMonsterParameter: {
+        Lamball: { Hp: 200, PassiveSkillList: ['Nimble'] },
+      },
+    });
+    const confRes = run('check-stack: scalar write-write + array replace-after-append -> exit 1',
+      stack(join(stackDir, 'conflict'), '--json'), 1);
+    const confJson = JSON.parse(confRes.stdout);
+    assert('check-stack: flags write-write and array-replace-append with suggested load order',
+      confJson.conflicts.some((c) => c.kind === 'write-write' && c.winner === 'ModReplacer') &&
+      confJson.conflicts.some((c) => c.kind === 'array-replace-append' && c.resolvableByOrder) &&
+      JSON.stringify(confJson.suggestedOrder) === JSON.stringify(['ModReplacer', 'ModAppender']));
+
+    // Reordering array-only mods resolves the conflict completely
+    writeJson('arrayonly/ModAppender/pals.json', {
+      DT_PalMonsterParameter: { Lamball: { PassiveSkillList: { Items: ['Legend'] } } },
+    });
+    writeJson('arrayonly/ModReplacer/pals.json', {
+      DT_PalMonsterParameter: { Lamball: { PassiveSkillList: ['Nimble'] } },
+    });
+    run('check-stack: array replace-after-append fails under alphabetical order',
+      stack(join(stackDir, 'arrayonly')), 1, 'array-replace-append');
+    run('check-stack: --order ModReplacer,ModAppender resolves array replace-vs-append -> exit 0',
+      stack(join(stackDir, 'arrayonly'), '--order', 'ModReplacer,ModAppender'), 0, '0 conflict(s)');
+
+    // 3. Row-delete vs row-edit conflict in items loader
+    writeJson('rowdel/ModA/items/del.json', { Wood: null });
+    writeJson('rowdel/ModB/items/edit.json', { Wood: { Price: 99 } });
+    run('check-stack: item row-delete vs edit -> exit 1',
+      stack(join(stackDir, 'rowdel')), 1, 'row-delete-edit');
+
+    // 4. DT_ItemLotteryDataTable: numeric key collision + shared pool weight dilution + duplicate item + dead slot
+    writeJson('lottery/ModAlpha/loot.json', {
+      DT_ItemLotteryDataTable: {
+        '9000': { FieldName: 'Grass01', SlotNo: 1, WeightInSlot: 25, StaticItemId: 'PalSphere' },
+        Alpha_Grass01_1: { FieldName: 'Grass01', SlotNo: 1, WeightInSlot: 30, StaticItemId: 'GoldCoin' },
+      },
+      DT_FieldLotteryNameDataTable: {
+        Grass01: { ItemSlot15_ProbabilityPercent: 0 },
+      },
+    });
+    writeJson('lottery/ModBeta/loot.json', {
+      DT_ItemLotteryDataTable: {
+        '9000': { FieldName: 'Grass01', SlotNo: 1, WeightInSlot: 40, StaticItemId: 'PalSphere_Mega' },
+        Beta_Grass01_1: { FieldName: 'Grass01', SlotNo: 1, WeightInSlot: 20, StaticItemId: 'GoldCoin' },
+        Beta_DeadSlot_1: { FieldName: 'Grass01', SlotNo: 15, WeightInSlot: 10, StaticItemId: 'Herbs' },
+      },
+    });
+    const lotRes = run('check-stack: DT_ItemLotteryDataTable collision + pool + dead-slot -> exit 1',
+      stack(join(stackDir, 'lottery'), '--values', 'values', '--json'), 1);
+    const lotJson = JSON.parse(lotRes.stdout);
+    assert('check-stack: detects numeric lottery key collision advising unique prefix',
+      lotJson.conflicts.some((c) => c.kind === 'lottery-key-collision' && c.remediation.includes('unique mod-prefixed keys')));
+    assert('check-stack: detects duplicate StaticItemId in shared (FieldName, SlotNo) pool',
+      lotJson.conflicts.some((c) => c.kind === 'lottery-duplicate-item' && c.message.includes('GoldCoin')));
+    assert('check-stack: computes WeightInSlot dilution against vanilla values/',
+      lotJson.conflicts.some((c) => c.kind === 'lottery-weight-dilution' && c.message.includes('vanilla weight')));
+    assert('check-stack: detects cross-table dead slot zeroed by another mod',
+      lotJson.conflicts.some((c) => c.kind === 'lottery-dead-slot' && c.severity === 'error'));
+
+    // Dilution-only case: exit 0 normally, exit 1 under --strict
+    writeJson('dilution/ModOne/loot.json', {
+      DT_ItemLotteryDataTable: {
+        One_Grass01_1: { FieldName: 'Grass01', SlotNo: 1, WeightInSlot: 15, StaticItemId: 'Wood' },
+      },
+    });
+    writeJson('dilution/ModTwo/loot.json', {
+      DT_ItemLotteryDataTable: {
+        Two_Grass01_1: { FieldName: 'Grass01', SlotNo: 1, WeightInSlot: 25, StaticItemId: 'Stone' },
+      },
+    });
+    run('check-stack: lottery weight dilution warns without failing by default',
+      stack(join(stackDir, 'dilution'), '--values', 'values'), 0, 'lottery-weight-dilution');
+    run('check-stack: lottery weight dilution fails under --strict',
+      stack(join(stackDir, 'dilution'), '--values', 'values', '--strict'), 1, '(strict)');
+
+    // 5. Official Workshop packages: InstallRule destination overlap + Dependencies order via PalModSettings.ini
+    mkdirSync(join(stackDir, 'workshop/Mods/Workshop/100/Logic'), { recursive: true });
+    writeFileSync(join(stackDir, 'workshop/Mods/Workshop/100/Logic/Shared.pak'), 'a');
+    writeJson('workshop/Mods/Workshop/100/Info.json', {
+      PackageName: 'CoreMod',
+      Version: '1.0.0',
+      InstallRule: [{ Type: 'LogicMods', Targets: ['./Logic/Shared.pak'] }],
+    });
+    mkdirSync(join(stackDir, 'workshop/Mods/Workshop/200/Logic'), { recursive: true });
+    writeFileSync(join(stackDir, 'workshop/Mods/Workshop/200/Logic/Shared.pak'), 'b');
+    writeJson('workshop/Mods/Workshop/200/Info.json', {
+      PackageName: 'AddonMod',
+      Version: '1.0.0',
+      Dependencies: ['CoreMod'],
+      InstallRule: [{ Type: 'LogicMods', Targets: ['./Logic/Shared.pak'] }],
+    });
+    writeFileSync(
+      join(stackDir, 'workshop/Mods/PalModSettings.ini'),
+      'bGlobalEnableMod=true\nActiveModList=AddonMod\nActiveModList=CoreMod\n'
+    );
+    const wsRes = run('check-stack: Workshop InstallRule overlap + Dependencies out-of-order -> exit 1',
+      stack(join(stackDir, 'workshop'), '--json'), 1);
+    const wsJson = JSON.parse(wsRes.stdout);
+    assert('check-stack: reads PalModSettings.ini order, flags destination overlap + dep order, suggests CoreMod -> AddonMod',
+      wsJson.loadOrderSource === 'palModSettings' &&
+      wsJson.conflicts.some((c) => c.kind === 'package-destination') &&
+      wsJson.conflicts.some((c) => c.kind === 'dependency-order') &&
+      JSON.stringify(wsJson.suggestedOrder) === JSON.stringify(['CoreMod', 'AddonMod']));
+
+    // 6. Circular Dependencies cycle detection
+    mkdirSync(join(stackDir, 'cycle/Mods/Workshop/1/S'), { recursive: true });
+    mkdirSync(join(stackDir, 'cycle/Mods/Workshop/2/S'), { recursive: true });
+    writeJson('cycle/Mods/Workshop/1/Info.json', {
+      PackageName: 'CycleA', Dependencies: ['CycleB'], InstallRule: [{ Type: 'Lua', Targets: ['./S'] }],
+    });
+    writeJson('cycle/Mods/Workshop/2/Info.json', {
+      PackageName: 'CycleB', Dependencies: ['CycleA'], InstallRule: [{ Type: 'Lua', Targets: ['./S'] }],
+    });
+    const cycRes = run('check-stack: circular Dependencies detected as order-cycle -> exit 1',
+      stack(join(stackDir, 'cycle'), '--json'), 1);
+    const cycJson = JSON.parse(cycRes.stdout);
+    assert('check-stack: cycle returns suggestedOrder=null and order-cycle error',
+      cycJson.suggestedOrder === null && cycJson.conflicts.some((c) => c.kind === 'order-cycle'));
+  } finally {
+    rmSync(stackDir, { recursive: true, force: true });
+  }
+}
+
+// Differential binary .pak unmapped-property inference (uasset.mjs + extract-tables.mjs).
+// Synthesizes cooked UE5 .uasset + .uexp fixtures offline to prove single-slot,
+// multi-slot (float + FString), FName candidate, differential stability report,
+// and mandatory provisional: true / authoritative: false guardrails.
+{
+  const binDir = mkdtempSync(join(tmpdir(), 'psv-uasset-infer-'));
+  const fstringBuf = (s) => {
+    const raw = Buffer.from(s + '\0', 'utf8');
+    const len = Buffer.alloc(4);
+    len.writeInt32LE(raw.length, 0);
+    return Buffer.concat([len, raw]);
+  };
+  const writeSyntheticUasset = (filePath, names) => {
+    const pkgName = fstringBuf('/Game/Test/DT_Synth');
+    const nameEntries = Buffer.concat(names.map((n) => Buffer.concat([fstringBuf(n), Buffer.alloc(4)])));
+    const head = Buffer.alloc(4 * 8);
+    let o = 0;
+    head.writeUInt32LE(0x9e2a83c1, o); o += 4; // PACKAGE_MAGIC
+    head.writeInt32LE(-8, o); o += 4; // legacy (-8 -> reads UE4 + UE5 versions)
+    head.writeInt32LE(0, o); o += 4; // legacy UE3
+    head.writeInt32LE(522, o); o += 4; // UE4 version
+    head.writeInt32LE(1008, o); o += 4; // UE5 version
+    head.writeInt32LE(0, o); o += 4; // licensee
+    head.writeInt32LE(0, o); o += 4; // custom version count = 0
+    const nameOffset = head.length + pkgName.length + 12;
+    head.writeInt32LE(nameOffset + nameEntries.length, o); // totalHeaderSize
+    const meta = Buffer.alloc(12);
+    meta.writeUInt32LE(0, 0); // package flags
+    meta.writeInt32LE(names.length, 4);
+    meta.writeInt32LE(nameOffset, 8);
+    writeFileSync(filePath, Buffer.concat([head, pkgName, meta, nameEntries]));
+  };
+  const encodeHeader = (entries) => {
+    // entries: [{ index, isZero }] sorted ascending by index
+    const frags = [];
+    let cur = 0;
+    const zeroBits = [];
+    for (let i = 0; i < entries.length; i++) {
+      const e = entries[i];
+      const skip = e.index - cur;
+      const isLast = i === entries.length - 1 ? 1 : 0;
+      const hasZeroes = e.isZero ? 1 : 0;
+      const packed = (skip & 0x7f) | (hasZeroes ? 0x80 : 0) | (isLast ? 0x100 : 0) | (1 << 9);
+      const b = Buffer.alloc(2);
+      b.writeUInt16LE(packed, 0);
+      frags.push(b);
+      if (hasZeroes) zeroBits.push(1);
+      cur = e.index + 1;
+    }
+    if (zeroBits.length) {
+      let mask = 0;
+      for (let i = 0; i < zeroBits.length; i++) if (zeroBits[i]) mask |= (1 << i);
+      frags.push(Buffer.from([mask & 0xff]));
+    }
+    return Buffer.concat(frags);
+  };
+  const i32Buf = (v) => { const b = Buffer.alloc(4); b.writeInt32LE(v, 0); return b; };
+  const f32Buf = (v) => { const b = Buffer.alloc(4); b.writeFloatLE(v, 0); return b; };
+  const fnameBuf = (idx, num = 0) => Buffer.concat([i32Buf(idx), i32Buf(num)]);
+  const packUexp = (rowBuffers) => {
+    const preamble = Buffer.alloc(12); // DataTable export header bytes
+    const countBuf = i32Buf(rowBuffers.length);
+    const trailingTag = Buffer.from([0xc1, 0x83, 0x2a, 0x9e]);
+    return Buffer.concat([preamble, countBuf, ...rowBuffers, trailingTag]);
+  };
+
+  try {
+    const names = ['Lamball', 'RAID_Xenolord', 'BOSS_Jetragon', 'Tag_RaidBoss'];
+    const uassetPath = join(binDir, 'DT_Synth.uasset');
+    writeSyntheticUasset(uassetPath, names);
+    const schema = new Map([
+      [0, { name: 'Hp', type: 'IntProperty' }],
+      [1, { name: 'Speed', type: 'FloatProperty' }],
+    ]);
+    const fakeUsmap = { version: 4, enums: new Map(), structs: new Map() };
+    const schemaFor = () => schema;
+
+    // Case 1: Single unmapped 1-byte bool/byte slot at index 2 (set on RAID_/BOSS_ rows, zero on Lamball)
+    const uexp1 = join(binDir, 'DT_Single.uexp');
+    writeFileSync(uexp1, packUexp([
+      Buffer.concat([fnameBuf(0), encodeHeader([{ index: 0, isZero: false }, { index: 1, isZero: false }, { index: 2, isZero: true }]), i32Buf(100), f32Buf(1.5)]),
+      Buffer.concat([fnameBuf(1), encodeHeader([{ index: 0, isZero: false }, { index: 1, isZero: false }, { index: 2, isZero: false }]), i32Buf(9000), f32Buf(2.0), Buffer.from([1])]),
+      Buffer.concat([fnameBuf(2), encodeHeader([{ index: 0, isZero: false }, { index: 1, isZero: false }, { index: 2, isZero: false }]), i32Buf(5000), f32Buf(3.5), Buffer.from([1])]),
+    ]));
+    const res1 = readDataTable(uassetPath, uexp1, schema, fakeUsmap, schemaFor);
+    assert('uasset inference: single trailing 1-byte slot lands cleanly and parses all 3 mapped rows',
+      res1.count === 3 && res1.rows.Lamball.Hp === 100 && res1.rows.RAID_Xenolord.Hp === 9000);
+    assert('uasset inference: single slot marked provisional=true, authoritative=false, BoolProperty candidate',
+      res1.inferredSlots.length === 1 &&
+      res1.inferredSlots[0].provisional === true &&
+      res1.inferredSlots[0].authoritative === false &&
+      res1.inferredSlots[0].reconciliationStatus === 'unreconciled-binary-inference' &&
+      res1.inferredSlots[0].byteSize === 1 &&
+      res1.inferredSlots[0].nonZeroRows === 2 &&
+      res1.inferredSlots[0].candidateTypes[0] === 'BoolProperty' &&
+      res1.unmapped?.provisional === true &&
+      res1.unmapped?.authoritative === false);
+
+    // Differential extraction report against baseline rows
+    const baseline = {
+      Lamball: { Hp: 100, Speed: 1.5 },
+      RAID_Xenolord: { Hp: 8500, Speed: 2.0 },
+      BOSS_Jetragon: { Hp: 5000, Speed: 3.5 },
+    };
+    const diff1 = diffTableExtraction(baseline, res1, { table: 'DT_PalMonsterParameter', rowStruct: 'PalCharacterParameterDatabaseRow' });
+    assert('diffTableExtraction: measures mapped stability, row edits, prefix clusters, and provisional guardrails',
+      diff1.provisional === true &&
+      diff1.authoritative === false &&
+      diff1.rowsChanged === 1 &&
+      diff1.rowsUnchanged === 2 &&
+      diff1.provisionalSlots[0].topRowPrefixes.some((p) => p.prefix === 'RAID_') &&
+      diff1.provisionalSlots[0].topRowPrefixes.some((p) => p.prefix === 'BOSS_'));
+
+    // Case 2: Multi-slot unmapped layout (index 2 = 4-byte float, index 3 = variable-width FString)
+    const uexp2 = join(binDir, 'DT_Multi.uexp');
+    writeFileSync(uexp2, packUexp([
+      Buffer.concat([fnameBuf(0), encodeHeader([{ index: 0, isZero: false }, { index: 2, isZero: false }, { index: 3, isZero: false }]), i32Buf(100), f32Buf(1.25), fstringBuf('AlphaTag')]),
+      Buffer.concat([fnameBuf(1), encodeHeader([{ index: 0, isZero: false }, { index: 2, isZero: false }, { index: 3, isZero: false }]), i32Buf(200), f32Buf(2.75), fstringBuf('RaidTag')]),
+    ]));
+    const res2 = readDataTable(uassetPath, uexp2, schema, fakeUsmap, schemaFor);
+    assert('uasset inference: multi-slot backtracking solves float (4B) + FString (var) with provisional flags',
+      res2.inferredSlots.length === 2 &&
+      res2.inferredSlots.every((s) => s.provisional === true && s.authoritative === false) &&
+      res2.inferredSlots[0].index === 2 && res2.inferredSlots[0].byteSize === 4 && res2.inferredSlots[0].candidateTypes[0] === 'FloatProperty' &&
+      res2.inferredSlots[1].index === 3 && res2.inferredSlots[1].encoding === 'fstring' && res2.inferredSlots[1].candidateTypes[0] === 'StrProperty' &&
+      res2.inferredSlots[1].sampleCandidateStrings?.includes('AlphaTag'));
+
+    // Case 3: Unmapped 8-byte FName candidate slot
+    const uexp3 = join(binDir, 'DT_NameSlot.uexp');
+    writeFileSync(uexp3, packUexp([
+      Buffer.concat([fnameBuf(0), encodeHeader([{ index: 0, isZero: false }, { index: 2, isZero: false }]), i32Buf(50), fnameBuf(3, 0)]),
+      Buffer.concat([fnameBuf(1), encodeHeader([{ index: 0, isZero: false }, { index: 2, isZero: false }]), i32Buf(60), fnameBuf(3, 0)]),
+    ]));
+    const res3 = readDataTable(uassetPath, uexp3, schema, fakeUsmap, schemaFor);
+    assert('uasset inference: 8-byte slot resolving cleanly in name table ranks NameProperty provisionally',
+      res3.inferredSlots.length === 1 &&
+      res3.inferredSlots[0].provisional === true &&
+      res3.inferredSlots[0].authoritative === false &&
+      res3.inferredSlots[0].candidateTypes[0] === 'NameProperty' &&
+      res3.inferredSlots[0].sampleCandidateNames?.includes('Tag_RaidBoss'));
+
+    // Case 4: extract-tables.mjs entry + report helpers preserve provisional flags
+    const idxEntry = buildExtractionTableEntry('DT_Synth', 'PalSynthRow', 'Pal/Content/DT_Synth', res2);
+    const report = buildProvisionalInferenceReport([diff1], { gameVersion: '1.1.0', steamBuildId: '25900111', usmapVersion: 4 });
+    assert('extract-tables helpers: emit provisionalInferredSlots and provisional report with UE4SS caveat',
+      idxEntry.provisionalInferredSlots?.length === 2 &&
+      idxEntry.provisionalInferredSlots.every((s) => s.provisional === true && s.authoritative === false) &&
+      report.provisional === true &&
+      report.authoritative === false &&
+      report.caveat.includes('UE4SS 4.0.0'));
+
+    // Case 5: check-values.mjs rejects unacknowledged provisionalInferredSlots
+    const cvDir = join(binDir, 'cv-multi');
+    mkdirSync(cvDir, { recursive: true });
+    const sizeRows = JSON.parse(readFileSync(join(ROOT, 'values/DT_PalSizeParameter.json'), 'utf8'));
+    writeFileSync(join(cvDir, 'DT_PalSizeParameter.json'), JSON.stringify(Object.fromEntries(Object.entries(sizeRows).slice(0, 2))));
+    writeFileSync(join(cvDir, 'index.json'), JSON.stringify({
+      gameVersion: JSON.parse(readFileSync(join(ROOT, 'values/index.json'), 'utf8')).gameVersion,
+      tables: [{
+        table: 'DT_PalSizeParameter',
+        rowStruct: 'PalSizeParameterDataRow',
+        rows: 2,
+        provisionalInferredSlots: idxEntry.provisionalInferredSlots,
+        assetPath: 'x.uasset',
+      }],
+    }));
+    run('check-values: unacknowledged multi-slot provisionalInferredSlots fails gate -> exit 1',
+      ['scripts/check-values.mjs', cvDir], 1, 'DT_PalSizeParameter carries a property at index 2');
+  } finally {
+    rmSync(binDir, { recursive: true, force: true });
   }
 }
 
