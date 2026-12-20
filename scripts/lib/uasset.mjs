@@ -15,6 +15,11 @@ import { readFileSync } from 'node:fs';
 
 const PACKAGE_MAGIC = 0x9e2a83c1;
 
+/** Guardrail caveat attached to every inferred binary slot until reconciled against UE4SS 4.0.0 headers. */
+export const PROVISIONAL_BINARY_CAVEAT =
+  'Unversioned UE5 serialization drops field names and may merge bitfields or padding ambiguously; ' +
+  'inferred binary slots are provisional until reconciled against UE4SS 4.0.0 reflection headers or an updated Mappings.usmap.';
+
 /** Value that cannot be represented as data; the field is omitted from the row. */
 const UNRESOLVED = Symbol('unresolved');
 
@@ -69,7 +74,7 @@ export function readPackageNames(uassetPath) {
  * Bit layout is the part worth guarding: SkipNum is the low 7 bits, HasZeroes is
  * 0x80, but ValueNum is `packed >> 9` and IsLast is `packed & 0x100`.
  */
-function readUnversionedHeader(r) {
+export function readUnversionedHeader(r) {
   const fragments = [];
   let zeroCount = 0;
   for (;;) {
@@ -225,11 +230,141 @@ function readStructBody(r, structName, ctx) {
   return out;
 }
 
-function readRows(buf, at, count, schema, ctx, trailing) {
+const UNMAPPED_ENCODINGS = [
+  { kind: 'fixed', byteSize: 1 },
+  { kind: 'fixed', byteSize: 2 },
+  { kind: 'fixed', byteSize: 4 },
+  { kind: 'fixed', byteSize: 8 },
+  { kind: 'fstring', byteSize: null },
+  { kind: 'fixed', byteSize: 16 },
+  { kind: 'fixed', byteSize: 24 },
+];
+
+function readUnmappedValue(r, spec, targetEnd) {
+  if (spec.kind === 'fixed') {
+    if (r.o + spec.byteSize > targetEnd) throw new Error('unmapped slot overran targetEnd');
+    return { raw: Buffer.from(r.raw(spec.byteSize)), decodedString: null };
+  }
+  if (spec.kind === 'fstring') {
+    if (r.o + 4 > targetEnd) throw new Error('unmapped fstring length overran targetEnd');
+    const len = r.i32();
+    if (len < -4096 || len > 4096) throw new Error('unmapped fstring length out of bounds');
+    if (len === 0) return { raw: Buffer.alloc(0), decodedString: '' };
+    const isUtf16 = len < 0;
+    const byteLen = isUtf16 ? -len * 2 : len;
+    if (r.o + byteLen > targetEnd) throw new Error('unmapped fstring body overran targetEnd');
+    const raw = Buffer.from(r.raw(byteLen));
+    if (isUtf16) {
+      if (raw[byteLen - 1] !== 0 || raw[byteLen - 2] !== 0) throw new Error('unmapped utf16 fstring missing NUL');
+      return { raw, decodedString: raw.toString('utf16le').replace(/\0+$/, '') };
+    }
+    if (raw[byteLen - 1] !== 0) throw new Error('unmapped utf8 fstring missing NUL');
+    return { raw, decodedString: raw.toString('utf8').replace(/\0+$/, '') };
+  }
+  throw new Error(`unknown unmapped spec kind ${spec.kind}`);
+}
+
+function classifyUnmappedSlot(obs, totalRows, names) {
+  const sampleCandidateNames = [];
+  let encoding = obs.encoding;
+  let byteSize = obs.byteSize;
+  let candidateTypes = [];
+
+  if (obs.nonZeroRows === 0) {
+    encoding = 'unobserved';
+    byteSize = null;
+    candidateTypes = [];
+  } else if (encoding === 'fstring') {
+    candidateTypes = ['StrProperty'];
+  } else if (byteSize === 1) {
+    const allBoolOne = obs.sampleRawBuffers.every((b) => b.length === 1 && b[0] === 1);
+    candidateTypes = allBoolOne
+      ? ['BoolProperty', 'ByteProperty', 'EnumProperty(uint8)']
+      : ['ByteProperty', 'EnumProperty(uint8)', 'Int8Property'];
+  } else if (byteSize === 2) {
+    candidateTypes = ['Int16Property', 'UInt16Property', 'EnumProperty(uint16)'];
+  } else if (byteSize === 4) {
+    const looksFloat = obs.sampleRawBuffers.every((b) => {
+      const f = b.readFloatLE(0);
+      const i = Math.abs(b.readInt32LE(0));
+      return Number.isFinite(f) && Math.abs(f) > 1e-6 && Math.abs(f) < 1e7 && i > 100000;
+    });
+    candidateTypes = looksFloat
+      ? ['FloatProperty', 'IntProperty', 'UInt32Property']
+      : ['IntProperty', 'UInt32Property', 'FloatProperty'];
+  } else if (byteSize === 8) {
+    const allValidNames = obs.sampleRawBuffers.every((b) => {
+      const idx = b.readInt32LE(0);
+      const num = b.readInt32LE(4);
+      return idx >= 0 && idx < names.length && num >= 0 && num < 100000;
+    });
+    if (allValidNames) {
+      for (const b of obs.sampleRawBuffers) {
+        const base = names[b.readInt32LE(0)];
+        const num = b.readInt32LE(4);
+        const label = num === 0 ? base : `${base}_${num - 1}`;
+        if (!sampleCandidateNames.includes(label) && sampleCandidateNames.length < 5) {
+          sampleCandidateNames.push(label);
+        }
+      }
+      candidateTypes = ['NameProperty', 'Int64Property', 'UInt64Property', 'DoubleProperty'];
+    } else {
+      candidateTypes = ['Int64Property', 'UInt64Property', 'DoubleProperty'];
+    }
+  } else if (byteSize === 16) {
+    candidateTypes = ['Guid', 'LinearColor', 'StructProperty(16B)'];
+  } else if (byteSize === 24) {
+    candidateTypes = ['Vector', 'Rotator', 'StructProperty(24B)'];
+  }
+
+  return {
+    index: obs.index,
+    provisional: true,
+    authoritative: false,
+    reconciliationStatus: 'unreconciled-binary-inference',
+    requiresReconciliationWith: 'UE4SS 4.0.0 reflection headers or updated Mappings.usmap',
+    caveat: PROVISIONAL_BINARY_CAVEAT,
+    encoding,
+    byteSize,
+    presentInHeaderRows: obs.presentInHeaderRows,
+    nonZeroRows: obs.nonZeroRows,
+    totalRows,
+    candidateTypes,
+    sampleHex: obs.sampleHex,
+    sampleRowKeys: obs.sampleRowKeys,
+    activeRowKeys: obs.activeRowKeys,
+    ...(sampleCandidateNames.length ? { sampleCandidateNames } : {}),
+    ...(obs.sampleStrings.length ? { sampleCandidateStrings: obs.sampleStrings } : {}),
+  };
+}
+
+function readRowsWithSpecs(buf, at, count, schema, ctx, slotSpecs, targetEnd) {
   const r = new Reader(buf, at);
   const rows = {};
   let trailingRows = 0;
+  const observations = new Map();
+  const ensureObs = (index, spec) => {
+    let obs = observations.get(index);
+    if (!obs) {
+      obs = {
+        index,
+        encoding: spec.kind,
+        byteSize: spec.byteSize,
+        presentInHeaderRows: 0,
+        nonZeroRows: 0,
+        sampleHex: [],
+        sampleRowKeys: [],
+        activeRowKeys: [],
+        sampleRawBuffers: [],
+        sampleStrings: [],
+      };
+      observations.set(index, obs);
+    }
+    return obs;
+  };
+
   for (let i = 0; i < count; i++) {
+    if (r.o + 8 > targetEnd) throw new Error('row header overran targetEnd');
     const nameIndex = r.i32();
     const number = r.i32();
     if (nameIndex < 0 || nameIndex >= ctx.names.length) throw new Error('bad row name index');
@@ -239,8 +374,30 @@ function readRows(buf, at, count, schema, ctx, trailing) {
     for (const { index, isZero } of readUnversionedHeader(r)) {
       const node = schema.get(index);
       if (!node) {
-        if (!trailing || index !== trailing.index) throw new Error(`property index ${index} absent from schema`);
-        if (!isZero) { r.o += trailing.size; trailingRows++; }
+        const spec = slotSpecs?.get(index);
+        if (!spec) {
+          const err = new Error(`property index ${index} absent from schema`);
+          err.code = 'UNMAPPED_INDEX';
+          err.unmappedIndex = index;
+          throw err;
+        }
+        const obs = ensureObs(index, spec);
+        obs.presentInHeaderRows++;
+        if (!isZero) {
+          const { raw, decodedString } = readUnmappedValue(r, spec, targetEnd);
+          obs.nonZeroRows++;
+          trailingRows++;
+          obs.activeRowKeys.push(rowName);
+          if (obs.sampleRowKeys.length < 5) obs.sampleRowKeys.push(rowName);
+          const hex = raw.toString('hex');
+          if (hex && !obs.sampleHex.includes(hex) && obs.sampleHex.length < 5) {
+            obs.sampleHex.push(hex);
+            obs.sampleRawBuffers.push(raw);
+          }
+          if (decodedString !== null && !obs.sampleStrings.includes(decodedString) && obs.sampleStrings.length < 5) {
+            obs.sampleStrings.push(decodedString);
+          }
+        }
         continue;
       }
       const value = isZero ? defaultValue(node, ctx) : readValue(r, node, ctx);
@@ -248,56 +405,188 @@ function readRows(buf, at, count, schema, ctx, trailing) {
     }
     rows[rowName] = row;
   }
-  return { rows, end: r.o, trailingRows };
+  return { rows, end: r.o, trailingRows, observations };
+}
+
+function solveUnmappedAtOffset(uexp, start, count, schema, ctx, targetEnd, maxSlots) {
+  const maxMapped = schema.size ? Math.max(...schema.keys()) : -1;
+  const search = (slotSpecs) => {
+    try {
+      const parsed = readRowsWithSpecs(uexp, start + 4, count, schema, ctx, slotSpecs, targetEnd);
+      if (parsed.end === targetEnd && Object.keys(parsed.rows).length === count) {
+        return { parsed, slotSpecs };
+      }
+      return null;
+    } catch (e) {
+      if (e.code !== 'UNMAPPED_INDEX') return null;
+      const idx = e.unmappedIndex;
+      if (slotSpecs.size >= maxSlots || idx > maxMapped + maxSlots + 16) return null;
+      for (const enc of UNMAPPED_ENCODINGS) {
+        const nextSpecs = new Map(slotSpecs);
+        nextSpecs.set(idx, enc);
+        const solved = search(nextSpecs);
+        if (solved) return solved;
+      }
+      return null;
+    }
+  };
+  return search(new Map());
 }
 
 /**
  * Read every row of a cooked DataTable. Throws unless the parse lands exactly on
- * the trailing package tag with the declared number of rows — a wrong property
+ * the trailing package tag with the declared number of rows - a wrong property
  * layout drifts and fails that check rather than returning plausible garbage.
  *
- * A game patch can append a property the mappings file predates, which is not a
- * wrong layout: every mapped property still reads, and one unmapped value sits at
- * the end of each row. That is retried for, with the same exact-landing proof and
- * only for the one index past the mapped struct, and reported so the caller can
- * record it. Its name and type stay unknown; only its size is recovered.
+ * When a game patch adds unmapped properties that .usmap predates, bounded
+ * backtracking infers candidate wire widths/encodings while enforcing the same
+ * exact-landing proof. Every inferred slot is explicitly marked provisional
+ * (provisional: true, authoritative: false) until reconciled against UE4SS 4.0.0
+ * reflection headers.
  */
-export function readDataTable(uassetPath, uexpPath, schema, usmap, schemaFor) {
+export function readDataTable(uassetPath, uexpPath, schema, usmap, schemaFor, opts = {}) {
   const { names } = readPackageNames(uassetPath);
   const uexp = readFileSync(uexpPath);
   const targetEnd = uexp.length - 4; // trailing package tag
   const ctx = { names, usmap, schemaFor };
+  const maxUnmappedSlots = opts.maxUnmappedSlots ?? 4;
 
   const limit = Math.min(uexp.length - 8, 4096);
   let lastError = null;
-  const scan = (trailing) => {
-    for (let start = 0; start < limit; start++) {
-      const count = uexp.readInt32LE(start);
-      if (count < 1 || count > 200000) continue;
-      let parsed;
-      try {
-        parsed = readRows(uexp, start + 4, count, schema, ctx, trailing);
-      } catch (e) {
-        if (start < 64 && !trailing) lastError = e;
-        continue;
-      }
-      if (parsed.end === targetEnd && Object.keys(parsed.rows).length === count) {
-        return { rows: parsed.rows, count, rowMapOffset: start, trailingRows: parsed.trailingRows };
-      }
+
+  // Pass 1: exact fully-mapped parse (zero unmapped slots).
+  for (let start = 0; start < limit; start++) {
+    const count = uexp.readInt32LE(start);
+    if (count < 1 || count > 200000) continue;
+    let parsed;
+    try {
+      parsed = readRowsWithSpecs(uexp, start + 4, count, schema, ctx, null, targetEnd);
+    } catch (e) {
+      if (start < 64) lastError = e;
+      continue;
     }
-    return null;
-  };
+    if (parsed.end === targetEnd && Object.keys(parsed.rows).length === count) {
+      return {
+        rows: parsed.rows,
+        count,
+        rowMapOffset: start,
+        trailingRows: 0,
+        inferredSlots: [],
+      };
+    }
+  }
 
-  const hit = scan(null);
-  if (hit) return hit;
-
-  const index = Math.max(...schema.keys()) + 1;
-  for (const size of [1, 2, 4, 8]) {
-    const tolerated = scan({ index, size });
-    if (!tolerated) continue;
-    // Never serialized on any row: the size that made it land is not evidence.
-    const unmapped = tolerated.trailingRows ? { index, size, rows: tolerated.trailingRows } : { index, rows: 0 };
-    return { ...tolerated, unmapped };
+  // Pass 2: differential unmapped-slot inference with exact-landing proof.
+  for (let start = 0; start < limit; start++) {
+    const count = uexp.readInt32LE(start);
+    if (count < 1 || count > 200000) continue;
+    const solved = solveUnmappedAtOffset(uexp, start, count, schema, ctx, targetEnd, maxUnmappedSlots);
+    if (!solved) continue;
+    const { parsed } = solved;
+    const inferredSlots = [...parsed.observations.values()]
+      .sort((a, b) => a.index - b.index)
+      .map((obs) => classifyUnmappedSlot(obs, count, names));
+    const single = inferredSlots.length === 1 ? inferredSlots[0] : null;
+    const unmapped = single
+      ? {
+          index: single.index,
+          ...(single.nonZeroRows && single.byteSize !== null ? { size: single.byteSize } : {}),
+          rows: single.nonZeroRows,
+          provisional: true,
+          authoritative: false,
+          reconciliationStatus: single.reconciliationStatus,
+          candidateTypes: single.candidateTypes,
+        }
+      : undefined;
+    return {
+      rows: parsed.rows,
+      count,
+      rowMapOffset: start,
+      trailingRows: parsed.trailingRows,
+      inferredSlots,
+      ...(unmapped ? { unmapped } : {}),
+    };
   }
   throw new Error(`row map not found${lastError ? ` (${lastError.message})` : ''}`);
+}
+
+/**
+ * Differential comparison between a baseline extracted table JSON and a newly
+ * extracted table carrying provisional unmapped binary slots. Proves mapped-row
+ * stability and summarizes prefix clusters on active rows while keeping every
+ * inferred slot explicitly flagged as provisional and non-authoritative.
+ */
+export function diffTableExtraction(baselineRows, currentResult, meta = {}) {
+  const base = baselineRows || {};
+  const curr = currentResult?.rows || {};
+  const baseKeys = Object.keys(base);
+  const currKeys = Object.keys(curr);
+  const baseSet = new Set(baseKeys);
+  const currSet = new Set(currKeys);
+
+  const rowsAdded = currKeys.filter((k) => !baseSet.has(k));
+  const rowsRemoved = baseKeys.filter((k) => !currSet.has(k));
+  const changedRowKeys = [];
+  const changedSample = [];
+  let rowsUnchanged = 0;
+
+  for (const key of currKeys) {
+    if (!baseSet.has(key)) continue;
+    const prevRow = base[key] || {};
+    const nextRow = curr[key] || {};
+    const fields = new Set([...Object.keys(prevRow), ...Object.keys(nextRow)]);
+    const diffFields = [];
+    for (const f of fields) {
+      if (JSON.stringify(prevRow[f]) !== JSON.stringify(nextRow[f])) diffFields.push(f);
+    }
+    if (diffFields.length) {
+      changedRowKeys.push(key);
+      if (changedSample.length < 10) changedSample.push({ row: key, fields: diffFields.sort() });
+    } else {
+      rowsUnchanged++;
+    }
+  }
+
+  const sharedRows = rowsUnchanged + changedRowKeys.length;
+  const mappedStabilityRatio = sharedRows > 0 ? Number((rowsUnchanged / sharedRows).toFixed(4)) : 1;
+  const changedSet = new Set(changedRowKeys);
+
+  const slotSummaries = (currentResult?.inferredSlots || []).map((slot) => {
+    const prefixCounts = {};
+    let activeAndMappedChanged = 0;
+    for (const rk of slot.activeRowKeys || []) {
+      const prefix = rk.includes('_') ? `${rk.split('_')[0]}_` : '(no-prefix)';
+      prefixCounts[prefix] = (prefixCounts[prefix] ?? 0) + 1;
+      if (changedSet.has(rk)) activeAndMappedChanged++;
+    }
+    const topPrefixes = Object.entries(prefixCounts)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 8)
+      .map(([prefix, count]) => ({ prefix, count }));
+    const { activeRowKeys: _omit, ...publicSlot } = slot;
+    return {
+      ...publicSlot,
+      activeRowOverlapWithMappedEdits: activeAndMappedChanged,
+      topRowPrefixes: topPrefixes,
+    };
+  });
+
+  return {
+    table: meta.table ?? null,
+    rowStruct: meta.rowStruct ?? null,
+    provisional: true,
+    authoritative: false,
+    reconciliationStatus: 'unreconciled-binary-inference',
+    requiresReconciliationWith: 'UE4SS 4.0.0 reflection headers or updated Mappings.usmap',
+    caveat: PROVISIONAL_BINARY_CAVEAT,
+    baselineRowCount: baseKeys.length,
+    currentRowCount: currKeys.length,
+    rowsAdded: rowsAdded.length,
+    rowsRemoved: rowsRemoved.length,
+    rowsChanged: changedRowKeys.length,
+    rowsUnchanged,
+    mappedStabilityRatio,
+    changedSample,
+    provisionalSlots: slotSummaries,
+  };
 }

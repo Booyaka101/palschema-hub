@@ -1067,3 +1067,678 @@ export function migrateScanFile(
   }
   return hits;
 }
+
+/* ---------------- check-stack: multi-mod write-write & DT_ItemLotteryDataTable conflict solver ---------------- */
+
+export type WriteMode = 'scalar' | 'array-replace' | 'array-append' | 'array-clear-append' | 'row-delete';
+
+export interface ModWriteOp {
+  mod: string;
+  loadIndex: number;
+  file: string;
+  table: string;
+  loader: LoaderKind;
+  row: string;
+  field: string;
+  value: unknown;
+  mode: WriteMode;
+}
+
+export interface OrderConstraint {
+  before: string;
+  after: string;
+  reason: string;
+}
+
+export type StackConflictKind =
+  | 'write-write'
+  | 'array-replace-append'
+  | 'row-delete-edit'
+  | 'lottery-key-collision'
+  | 'lottery-duplicate-item'
+  | 'lottery-weight-dilution'
+  | 'lottery-dead-slot'
+  | 'package-destination'
+  | 'dependency-order'
+  | 'duplicate-package'
+  | 'order-cycle'
+  | 'parse-error';
+
+export interface StackConflict {
+  severity: 'error' | 'warning' | 'note';
+  kind: StackConflictKind;
+  table?: string;
+  row?: string;
+  field?: string;
+  mods: string[];
+  winner?: string;
+  losers?: string[];
+  message: string;
+  remediation: string;
+  resolvableByOrder: boolean;
+}
+
+export interface LotteryPoolEntry {
+  mod: string;
+  row: string;
+  itemId: string;
+  weight: number;
+}
+
+export interface LotteryPoolSummary {
+  fieldName: string;
+  slotNo: number;
+  vanillaWeight: number | null;
+  addedWeightByMod: Record<string, number>;
+  totalAddedWeight: number;
+  mods: string[];
+  entries: LotteryPoolEntry[];
+}
+
+export interface StackInputMod {
+  name: string;
+  files: string[];
+}
+
+export interface StackAnalysisOptions {
+  valuesDir?: string;
+  extraConstraints?: OrderConstraint[];
+  extraConflicts?: StackConflict[];
+}
+
+export interface StackAnalysisReport {
+  mods: string[];
+  writesAnalyzed: number;
+  conflicts: StackConflict[];
+  lotteryPools: LotteryPoolSummary[];
+  constraints: OrderConstraint[];
+  suggestedOrder: string[] | null;
+  orderChanged: boolean;
+  summary: {
+    mods: number;
+    writes: number;
+    errors: number;
+    warnings: number;
+    notes: number;
+  };
+}
+
+function jsonValuesEqual(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (Array.isArray(a) || Array.isArray(b)) {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+    return a.every((v, i) => jsonValuesEqual(v, b[i]));
+  }
+  if (a && b && typeof a === 'object' && typeof b === 'object') {
+    const ka = Object.keys(a as Record<string, unknown>);
+    const kb = Object.keys(b as Record<string, unknown>);
+    if (ka.length !== kb.length) return false;
+    return ka.every(
+      (k) =>
+        Object.prototype.hasOwnProperty.call(b, k) &&
+        jsonValuesEqual((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k])
+    );
+  }
+  return false;
+}
+
+function classifyWriteMode(val: unknown): WriteMode {
+  if (Array.isArray(val)) return 'array-replace';
+  if (val && typeof val === 'object') {
+    const obj = val as Record<string, unknown>;
+    const keys = Object.keys(obj);
+    const isWrapper =
+      keys.length > 0 &&
+      keys.every((k) => k === 'Action' || k === 'Items') &&
+      ('Items' in obj || obj.Action === 'Clear');
+    if (isWrapper) {
+      return obj.Action === 'Clear' ? 'array-clear-append' : 'array-append';
+    }
+  }
+  return 'scalar';
+}
+
+function formatShortVal(v: unknown): string {
+  const s = JSON.stringify(v);
+  return s.length > 60 ? `${s.slice(0, 57)}...` : s;
+}
+
+/** Extract field-level write operations from one mod's JSON/JSONC files (no ajv needed). */
+export function extractModWrites(
+  modName: string,
+  loadIndex: number,
+  files: string[]
+): { writes: ModWriteOp[]; parseErrors: StackConflict[] } {
+  const writes: ModWriteOp[] = [];
+  const parseErrors: StackConflict[] = [];
+  for (const file of files) {
+    let data: any;
+    try {
+      data = parseJsonc(readFileSync(file, 'utf8'), file);
+    } catch (e: any) {
+      parseErrors.push({
+        severity: 'error',
+        kind: 'parse-error',
+        mods: [modName],
+        message: `${modName}: ${e.message}`,
+        remediation: 'Fix the JSON/JSONC syntax error before checking stack conflicts.',
+        resolvableByOrder: false,
+      });
+      continue;
+    }
+    if (!data || typeof data !== 'object' || Array.isArray(data)) continue;
+    // Skip official Workshop Info.json files if encountered inside a package dir.
+    if (typeof data.PackageName === 'string' && (Array.isArray(data.InstallRule) || Array.isArray(data.InstallRules))) {
+      continue;
+    }
+    let targets = detectTargets(data, file);
+    if (!targets.length) {
+      const obj = { ...data };
+      delete obj.$schema;
+      const vals = Object.values(obj);
+      if (vals.length && vals.every((v) => v === null)) {
+        targets = [{ table: LOADER_SCHEMAS.items, content: obj, loader: 'items' }];
+      }
+    }
+    for (const { table, content, loader } of targets) {
+      if (!content || typeof content !== 'object' || Array.isArray(content)) continue;
+      for (const [rowName, row] of Object.entries<any>(content)) {
+        if (row === null) {
+          writes.push({
+            mod: modName,
+            loadIndex,
+            file,
+            table,
+            loader,
+            row: rowName,
+            field: '*',
+            value: null,
+            mode: 'row-delete',
+          });
+          continue;
+        }
+        if (typeof row !== 'object' || Array.isArray(row)) continue;
+        for (const [field, value] of Object.entries(row)) {
+          if (field === '$Filters') continue;
+          writes.push({
+            mod: modName,
+            loadIndex,
+            file,
+            table,
+            loader,
+            row: rowName,
+            field,
+            value,
+            mode: classifyWriteMode(value),
+          });
+        }
+      }
+    }
+  }
+  return { writes, parseErrors };
+}
+
+function loadOptionalValuesTable(valuesDir: string | undefined, table: string): Record<string, any> | null {
+  if (!valuesDir) return null;
+  const p = join(valuesDir, `${table}.json`);
+  if (!existsSync(p)) return null;
+  try {
+    return JSON.parse(readFileSync(p, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Specialized DT_ItemLotteryDataTable & DT_FieldLotteryNameDataTable conflict
+ * analyzer: checks shared (FieldName, SlotNo) pools for duplicate StaticItemId,
+ * WeightInSlot dilution, and cross-table dead-slot zeroing.
+ */
+function analyzeLotteryTables(
+  writes: ModWriteOp[],
+  vanillaLottery: Record<string, any> | null,
+  vanillaFieldLottery: Record<string, any> | null
+): { conflicts: StackConflict[]; pools: LotteryPoolSummary[] } {
+  const conflicts: StackConflict[] = [];
+  const pools: LotteryPoolSummary[] = [];
+
+  // Reconstruct per-(mod, row) DT_ItemLotteryDataTable state (merging vanilla row if patching one).
+  const lotteryRows = new Map<string, { mod: string; loadIndex: number; row: string; fields: Record<string, any> }>();
+  for (const w of writes) {
+    if (w.table !== 'DT_ItemLotteryDataTable' || w.mode === 'row-delete') continue;
+    const key = `${w.mod}\0${w.row}`;
+    let entry = lotteryRows.get(key);
+    if (!entry) {
+      const base = vanillaLottery?.[w.row] ? { ...vanillaLottery[w.row] } : {};
+      entry = { mod: w.mod, loadIndex: w.loadIndex, row: w.row, fields: base };
+      lotteryRows.set(key, entry);
+    }
+    entry.fields[w.field] = w.value;
+  }
+
+  // Track DT_FieldLotteryNameDataTable slot probability overrides in load order.
+  const fieldSlotOverrides = new Map<string, Array<{ mod: string; loadIndex: number; prob: number }>>();
+  for (const w of writes) {
+    if (w.table !== 'DT_FieldLotteryNameDataTable') continue;
+    const m = /^ItemSlot(\d+)_ProbabilityPercent$/.exec(w.field);
+    if (!m || typeof w.value !== 'number') continue;
+    const key = `${w.row}\0${Number(m[1])}`;
+    const list = fieldSlotOverrides.get(key) ?? [];
+    list.push({ mod: w.mod, loadIndex: w.loadIndex, prob: w.value });
+    fieldSlotOverrides.set(key, list);
+  }
+
+  // Group mod lottery entries by (FieldName, SlotNo).
+  const byPool = new Map<string, Array<{ mod: string; loadIndex: number; row: string; itemId: string; weight: number }>>();
+  for (const entry of lotteryRows.values()) {
+    const fieldName = typeof entry.fields.FieldName === 'string' ? entry.fields.FieldName : null;
+    const slotNo = typeof entry.fields.SlotNo === 'number' ? entry.fields.SlotNo : null;
+    if (!fieldName || slotNo === null) continue;
+    const itemId = typeof entry.fields.StaticItemId === 'string' ? entry.fields.StaticItemId : '(unspecified)';
+    const weight = typeof entry.fields.WeightInSlot === 'number' ? entry.fields.WeightInSlot : 0;
+    const key = `${fieldName}\0${slotNo}`;
+    const list = byPool.get(key) ?? [];
+    list.push({ mod: entry.mod, loadIndex: entry.loadIndex, row: entry.row, itemId, weight });
+    byPool.set(key, list);
+  }
+
+  // Precompute vanilla total WeightInSlot per (FieldName, SlotNo) when values/ is available.
+  const vanillaPoolWeights = new Map<string, number>();
+  if (vanillaLottery) {
+    for (const row of Object.values<any>(vanillaLottery)) {
+      if (!row || typeof row.FieldName !== 'string' || typeof row.SlotNo !== 'number') continue;
+      const k = `${row.FieldName}\0${row.SlotNo}`;
+      const w = typeof row.WeightInSlot === 'number' ? row.WeightInSlot : 0;
+      vanillaPoolWeights.set(k, (vanillaPoolWeights.get(k) ?? 0) + w);
+    }
+  }
+
+  for (const [poolKey, entries] of [...byPool.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+    const [fieldName, slotStr] = poolKey.split('\0');
+    const slotNo = Number(slotStr);
+    const distinctMods = [...new Set(entries.map((e) => e.mod))];
+    const addedWeightByMod: Record<string, number> = {};
+    let totalAddedWeight = 0;
+    for (const e of entries) {
+      addedWeightByMod[e.mod] = (addedWeightByMod[e.mod] ?? 0) + e.weight;
+      totalAddedWeight += e.weight;
+    }
+    const vanillaWeight = vanillaLottery ? (vanillaPoolWeights.get(poolKey) ?? 0) : null;
+    pools.push({
+      fieldName,
+      slotNo,
+      vanillaWeight,
+      addedWeightByMod,
+      totalAddedWeight,
+      mods: distinctMods,
+      entries: entries.map(({ mod, row, itemId, weight }) => ({ mod, row, itemId, weight })),
+    });
+
+    // Cross-table dead-slot check against DT_FieldLotteryNameDataTable
+    const slotOverrideList = fieldSlotOverrides.get(poolKey);
+    const vanillaSlotProb = vanillaFieldLottery?.[fieldName]?.[`ItemSlot${slotNo}_ProbabilityPercent`];
+    const effectiveProb = slotOverrideList?.length
+      ? slotOverrideList[slotOverrideList.length - 1].prob
+      : typeof vanillaSlotProb === 'number'
+        ? vanillaSlotProb
+        : null;
+    if (effectiveProb === 0) {
+      const zeroer = slotOverrideList?.length ? slotOverrideList[slotOverrideList.length - 1].mod : null;
+      const affectedMods = zeroer ? [...new Set([zeroer, ...distinctMods])] : distinctMods;
+      conflicts.push({
+        severity: zeroer && !distinctMods.includes(zeroer) ? 'error' : 'warning',
+        kind: 'lottery-dead-slot',
+        table: 'DT_ItemLotteryDataTable',
+        row: `${fieldName}[SlotNo=${slotNo}]`,
+        field: `ItemSlot${slotNo}_ProbabilityPercent`,
+        mods: affectedMods,
+        winner: zeroer ?? undefined,
+        losers: zeroer ? distinctMods.filter((m) => m !== zeroer) : undefined,
+        message: zeroer
+          ? `DT_ItemLotteryDataTable pool (${fieldName}, SlotNo ${slotNo}) receives drops from ${distinctMods.join(', ')}, ` +
+            `but "${zeroer}" sets DT_FieldLotteryNameDataTable.${fieldName}.ItemSlot${slotNo}_ProbabilityPercent = 0`
+          : `DT_ItemLotteryDataTable pool (${fieldName}, SlotNo ${slotNo}) receives drops from ${distinctMods.join(', ')}, ` +
+            `but vanilla DT_FieldLotteryNameDataTable has ItemSlot${slotNo}_ProbabilityPercent = 0 (slot never rolls)`,
+        remediation:
+          `Set DT_FieldLotteryNameDataTable > ${fieldName} > ItemSlot${slotNo}_ProbabilityPercent > 0 in a patch mod, ` +
+          `or move the drops to an active slot.`,
+        resolvableByOrder: false,
+      });
+    }
+
+    if (distinctMods.length < 2) continue;
+
+    // Duplicate StaticItemId across multiple mods in the same (FieldName, SlotNo)
+    const byItem = new Map<string, typeof entries>();
+    for (const e of entries) {
+      if (e.itemId === '(unspecified)') continue;
+      const list = byItem.get(e.itemId) ?? [];
+      list.push(e);
+      byItem.set(e.itemId, list);
+    }
+    for (const [itemId, itemEntries] of byItem) {
+      const itemMods = [...new Set(itemEntries.map((e) => e.mod))];
+      if (itemMods.length < 2) continue;
+      const detail = itemEntries.map((e) => `${e.mod}[${e.row}] (weight=${e.weight})`).join(', ');
+      conflicts.push({
+        severity: 'warning',
+        kind: 'lottery-duplicate-item',
+        table: 'DT_ItemLotteryDataTable',
+        row: `${fieldName}[SlotNo=${slotNo}]`,
+        field: 'StaticItemId',
+        mods: itemMods,
+        message: `duplicate item "${itemId}" in DT_ItemLotteryDataTable pool (${fieldName}, SlotNo ${slotNo}): ${detail}`,
+        remediation:
+          'Combine or rebalance WeightInSlot across the two mods in a compatibility patch so the item is not double-weighted.',
+        resolvableByOrder: false,
+      });
+    }
+
+    // Weight dilution warning across multi-mod writes to the same (FieldName, SlotNo)
+    const modBreakdown = Object.entries(addedWeightByMod)
+      .map(([m, w]) => `${m}=+${w}`)
+      .join(', ');
+    const dilutionNote =
+      vanillaWeight !== null && vanillaWeight > 0
+        ? ` (vanilla weight ${vanillaWeight} -> ${vanillaWeight + totalAddedWeight}, vanilla pool share diluted to ${((vanillaWeight / (vanillaWeight + totalAddedWeight)) * 100).toFixed(1)}%)`
+        : '';
+    conflicts.push({
+      severity: 'warning',
+      kind: 'lottery-weight-dilution',
+      table: 'DT_ItemLotteryDataTable',
+      row: `${fieldName}[SlotNo=${slotNo}]`,
+      field: 'WeightInSlot',
+      mods: distinctMods,
+      message: `shared lottery pool (${fieldName}, SlotNo ${slotNo}) modified by ${distinctMods.length} mods (${modBreakdown})${dilutionNote}`,
+      remediation:
+        'WeightInSlot is relative within each (FieldName, SlotNo) pool. Rebalance weights in a load-last patch if drop rates shift too far.',
+      resolvableByOrder: false,
+    });
+  }
+
+  return { conflicts, pools };
+}
+
+/** Topological load-order solver preserving original order on ties. */
+export function solveLoadOrder(
+  modNames: string[],
+  constraints: OrderConstraint[]
+): { order: string[] | null; cycle: string[] } {
+  const indexMap = new Map<string, number>();
+  const canonical = new Map<string, string>();
+  for (let i = 0; i < modNames.length; i++) {
+    const k = modNames[i].toLowerCase();
+    if (!indexMap.has(k)) {
+      indexMap.set(k, i);
+      canonical.set(k, modNames[i]);
+    }
+  }
+  const uniqueMods = [...canonical.values()];
+  const adj = new Map<string, Set<string>>();
+  const indeg = new Map<string, number>();
+  for (const m of uniqueMods) {
+    adj.set(m, new Set());
+    indeg.set(m, 0);
+  }
+  for (const c of constraints) {
+    const from = canonical.get(c.before.toLowerCase());
+    const to = canonical.get(c.after.toLowerCase());
+    if (!from || !to || from === to) continue;
+    if (!adj.get(from)!.has(to)) {
+      adj.get(from)!.add(to);
+      indeg.set(to, (indeg.get(to) ?? 0) + 1);
+    }
+  }
+
+  const ready = uniqueMods.filter((m) => (indeg.get(m) ?? 0) === 0);
+  const sortReady = () => ready.sort((a, b) => (indexMap.get(a.toLowerCase()) ?? 0) - (indexMap.get(b.toLowerCase()) ?? 0));
+  sortReady();
+
+  const result: string[] = [];
+  while (ready.length) {
+    const cur = ready.shift()!;
+    result.push(cur);
+    for (const next of adj.get(cur) ?? []) {
+      const nextDeg = (indeg.get(next) ?? 0) - 1;
+      indeg.set(next, nextDeg);
+      if (nextDeg === 0) {
+        ready.push(next);
+        sortReady();
+      }
+    }
+  }
+
+  if (result.length !== uniqueMods.length) {
+    const placed = new Set(result);
+    return { order: null, cycle: uniqueMods.filter((m) => !placed.has(m)) };
+  }
+  return { order: result, cycle: [] };
+}
+
+/**
+ * Analyze a multi-mod stack for write-write collisions, array replace-vs-append
+ * ordering bugs, row-delete conflicts, DT_ItemLotteryDataTable key/pool/dead-slot
+ * conflicts, and compute a recommended topological load order.
+ */
+export function analyzeModStack(
+  mods: StackInputMod[],
+  opts: StackAnalysisOptions = {}
+): StackAnalysisReport {
+  const conflicts: StackConflict[] = [...(opts.extraConflicts ?? [])];
+  const constraints: OrderConstraint[] = [...(opts.extraConstraints ?? [])];
+  const allWrites: ModWriteOp[] = [];
+
+  for (let i = 0; i < mods.length; i++) {
+    const { writes, parseErrors } = extractModWrites(mods[i].name, i, mods[i].files);
+    allWrites.push(...writes);
+    conflicts.push(...parseErrors);
+  }
+
+  // 1. Row-delete vs row-edit conflicts across mods
+  const byTableRow = new Map<string, ModWriteOp[]>();
+  for (const w of allWrites) {
+    const k = `${w.table}\0${w.row}`;
+    const list = byTableRow.get(k) ?? [];
+    list.push(w);
+    byTableRow.set(k, list);
+  }
+  const deletedRows = new Set<string>();
+  for (const [trKey, ops] of byTableRow) {
+    const deleters = ops.filter((o) => o.mode === 'row-delete');
+    const editors = ops.filter((o) => o.mode !== 'row-delete');
+    if (!deleters.length || !editors.length) continue;
+    const distinctMods = [...new Set(ops.map((o) => o.mod))];
+    if (distinctMods.length < 2) continue;
+    deletedRows.add(trKey);
+    const [table, row] = trKey.split('\0');
+    const lastOp = ops[ops.length - 1];
+    conflicts.push({
+      severity: 'error',
+      kind: 'row-delete-edit',
+      table,
+      row,
+      mods: distinctMods,
+      winner: lastOp.mod,
+      losers: distinctMods.filter((m) => m !== lastOp.mod),
+      message: `${table} > ${row}: deleted by ${[...new Set(deleters.map((d) => d.mod))].join(', ')} while patched by ${[...new Set(editors.map((e) => e.mod))].join(', ')}`,
+      remediation: 'Remove the row deletion or disable the conflicting patch mod for that row.',
+      resolvableByOrder: false,
+    });
+  }
+
+  // 2. Field-level write-write conflicts (disjoint fields on the same row are safe!)
+  const byField = new Map<string, ModWriteOp[]>();
+  for (const w of allWrites) {
+    if (w.mode === 'row-delete') continue;
+    if (deletedRows.has(`${w.table}\0${w.row}`)) continue;
+    const k = `${w.table}\0${w.row}\0${w.field}`;
+    const list = byField.get(k) ?? [];
+    list.push(w);
+    byField.set(k, list);
+  }
+
+  for (const [key, ops] of [...byField.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+    // Collapse multiple writes within the same mod to that mod's last write.
+    const perMod = new Map<string, ModWriteOp>();
+    for (const op of ops) perMod.set(op.mod, op);
+    const orderedOps = [...perMod.values()].sort((a, b) => a.loadIndex - b.loadIndex);
+    if (orderedOps.length < 2) continue;
+
+    const [table, row, field] = key.split('\0');
+    const modList = orderedOps.map((o) => o.mod);
+    const winner = orderedOps[orderedOps.length - 1];
+    const losers = orderedOps.slice(0, -1).map((o) => o.mod);
+
+    // Pure array appends compose cleanly without overwriting each other.
+    if (orderedOps.every((o) => o.mode === 'array-append')) continue;
+
+    // Identical scalar/object value across mods is redundant, not a conflict.
+    if (orderedOps.every((o) => jsonValuesEqual(o.value, orderedOps[0].value))) {
+      conflicts.push({
+        severity: 'note',
+        kind: 'write-write',
+        table,
+        row,
+        field,
+        mods: modList,
+        winner: winner.mod,
+        message: `${table} > ${row} > ${field}: redundant identical value (${formatShortVal(winner.value)}) written by ${modList.join(', ')}`,
+        remediation: 'No action required; all mods agree on the value.',
+        resolvableByOrder: false,
+      });
+      continue;
+    }
+
+    // Array replace/clear + array append: resolvable by placing replacer before appender!
+    const replacers = orderedOps.filter((o) => o.mode === 'array-replace' || o.mode === 'array-clear-append');
+    const appenders = orderedOps.filter((o) => o.mode === 'array-append');
+    if (replacers.length === 1 && appenders.length === orderedOps.length - 1) {
+      const replacer = replacers[0];
+      const wiped = appenders.filter((a) => a.loadIndex < replacer.loadIndex);
+      for (const app of appenders) {
+        constraints.push({
+          before: replacer.mod,
+          after: app.mod,
+          reason: `${replacer.mod} replaces ${table}.${row}.${field} while ${app.mod} appends via {"Items": [...]}`,
+        });
+      }
+      if (wiped.length) {
+        conflicts.push({
+          severity: 'error',
+          kind: 'array-replace-append',
+          table,
+          row,
+          field,
+          mods: modList,
+          winner: replacer.mod,
+          losers: wiped.map((w) => w.mod),
+          message:
+            `${table} > ${row} > ${field}: "${replacer.mod}" (${replacer.mode}) loads after ` +
+            `${wiped.map((w) => `"${w.mod}"`).join(', ')} (array-append) and wipes their appended items`,
+          remediation:
+            `Load "${replacer.mod}" before ${wiped.map((w) => `"${w.mod}"`).join(', ')}, ` +
+            `or change "${replacer.mod}" to use {"Items": [...]} append syntax.`,
+          resolvableByOrder: true,
+        });
+      } else {
+        conflicts.push({
+          severity: 'note',
+          kind: 'array-replace-append',
+          table,
+          row,
+          field,
+          mods: modList,
+          winner: winner.mod,
+          message:
+            `${table} > ${row} > ${field}: "${replacer.mod}" replaces before ` +
+            `${appenders.map((a) => `"${a.mod}"`).join(', ')} appends (safe under current load order)`,
+          remediation: `Keep "${replacer.mod}" loaded before ${appenders.map((a) => `"${a.mod}"`).join(', ')}.`,
+          resolvableByOrder: true,
+        });
+      }
+      continue;
+    }
+
+    // Numeric DT_ItemLotteryDataTable key collision gets specialized actionable remediation.
+    if (table === 'DT_ItemLotteryDataTable' && /^\d+$/.test(row)) {
+      conflicts.push({
+        severity: 'error',
+        kind: 'lottery-key-collision',
+        table,
+        row,
+        field,
+        mods: modList,
+        winner: winner.mod,
+        losers,
+        message:
+          `DT_ItemLotteryDataTable numeric row "${row}" > ${field}: write-write collision across ` +
+          `${orderedOps.map((o) => `${o.mod}=${formatShortVal(o.value)}`).join(', ')} ("${winner.mod}" overwrites ${losers.join(', ')})`,
+        remediation:
+          `If adding new loot entries, rename custom row keys from numeric "${row}" to unique mod-prefixed keys ` +
+          `(e.g. "${modList[0]}_Lottery_${row}"); if intentionally patching vanilla row "${row}", merge in a compatibility patch.`,
+        resolvableByOrder: false,
+      });
+      continue;
+    }
+
+    // General write-write conflict on the same (table, row, field)
+    conflicts.push({
+      severity: 'error',
+      kind: 'write-write',
+      table,
+      row,
+      field,
+      mods: modList,
+      winner: winner.mod,
+      losers,
+      message:
+        `${table} > ${row} > ${field}: write-write conflict across ` +
+        `${orderedOps.map((o) => `${o.mod}=${formatShortVal(o.value)}`).join(', ')} ("${winner.mod}" wins under current load order)`,
+      remediation:
+        `Put your preferred winner last in ActiveModList / load order, or add a small compatibility patch targeting ${table} > ${row} > ${field}.`,
+      resolvableByOrder: false,
+    });
+  }
+
+  // 3. Specialized DT_ItemLotteryDataTable pool & cross-table solver
+  const vanillaLottery = loadOptionalValuesTable(opts.valuesDir, 'DT_ItemLotteryDataTable');
+  const vanillaFieldLottery = loadOptionalValuesTable(opts.valuesDir, 'DT_FieldLotteryNameDataTable');
+  const lottery = analyzeLotteryTables(allWrites, vanillaLottery, vanillaFieldLottery);
+  conflicts.push(...lottery.conflicts);
+
+  // 4. Topological load-order solver
+  const modNames = mods.map((m) => m.name);
+  const solved = solveLoadOrder(modNames, constraints);
+  if (solved.order === null) {
+    conflicts.push({
+      severity: 'error',
+      kind: 'order-cycle',
+      mods: solved.cycle,
+      message: `conflicting load-order cycle among: ${solved.cycle.join(', ')}`,
+      remediation: 'Break the cycle by converting replacing array patches to {"Items": [...]} append syntax or removing circular Dependencies.',
+      resolvableByOrder: false,
+    });
+  }
+
+  const orderChanged =
+    solved.order !== null &&
+    solved.order.length === modNames.length &&
+    solved.order.some((m, i) => m !== modNames[i]);
+
+  return {
+    mods: modNames,
+    writesAnalyzed: allWrites.length,
+    conflicts,
+    lotteryPools: lottery.pools,
+    constraints,
+    suggestedOrder: solved.order,
+    orderChanged,
+    summary: {
+      mods: modNames.length,
+      writes: allWrites.length,
+      errors: conflicts.filter((c) => c.severity === 'error').length,
+      warnings: conflicts.filter((c) => c.severity === 'warning').length,
+      notes: conflicts.filter((c) => c.severity === 'note').length,
+    },
+  };
+}

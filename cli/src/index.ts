@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import {
+  analyzeModStack,
   buildDiffIndex,
   cmpVersions,
   collectFiles,
@@ -16,7 +17,9 @@ import {
   type Finding,
   type MigrateHit,
   type Options,
+  type OrderConstraint,
   type PalSchemaRelease,
+  type StackConflict,
   type VersionDiff,
   type VersionsInfo,
 } from './core';
@@ -24,11 +27,14 @@ import {
   checkPackageDir,
   collectPackageDirs,
   decodeInfoJson,
+  detectPackageStackConflicts,
+  discoverStackMods,
   findOverridesDir,
   findPalModSettings,
   folderHint,
   nestedPackageIssues,
   parsePalModSettings,
+  resolveStackOrder,
   scanOverrides,
   issue,
   type OverridesReport,
@@ -60,6 +66,11 @@ Modes:
                        InstallRule rules, Targets, ConfigOverrides). Needs no
                        registry, network or dependencies. Use
                         "check-package --help" for its full check list.
+  check-stack <dirs>   Detect multi-mod write-write, array replace-vs-append,
+                       InstallRule destination, Dependencies order, and
+                       DT_ItemLotteryDataTable pool/key/dead-slot conflicts,
+                       and emit load-order diagnostics. Works offline with no
+                       dependencies. Use "check-stack --help" for options.
 
 Options:
   --palschema-version <v>  Target a specific PalSchema release (e.g. 0.6.72).
@@ -127,6 +138,35 @@ Options:
              exit codes, nothing else on stdout
 
 Docs: https://docs.palworldgame.com/settings-and-operation/mod`;
+
+const CHECK_STACK_HELP = `palschema-validate check-stack - multi-mod write-write & DT_ItemLotteryDataTable conflict solver
+
+Usage:
+  palschema-validate check-stack <mod-dir-or-root> [more...]
+  palsc check-stack <mod-dir-or-root> [more...]
+
+What it checks (works offline with zero dependencies):
+  * Field-level write-write conflicts across PalSchema mods on the same
+    (table, row, field) while allowing disjoint-field merges on the same row
+  * Array replace vs {"Items": [...]} append ordering bugs (emits load-order fix)
+  * Row-delete ({ "<ItemId>": null }) vs row-edit conflicts
+  * DT_ItemLotteryDataTable numeric row-key collisions, shared (FieldName, SlotNo)
+    duplicate StaticItemId and WeightInSlot dilution, and cross-table dead-slot
+    conflicts against DT_FieldLotteryNameDataTable
+  * Official Workshop package InstallRule destination overlaps and Dependencies
+    load-order violations (reading Mods/PalModSettings.ini when present)
+  * Topological load-order solver detecting cycles and suggesting ActiveModList order
+
+Options:
+  --order <a,b,c>    Explicit comma-separated mod load order
+  --values <dir>     Optional values/ directory for vanilla lottery pool weights
+  --registry <dir>   Optional local registry root (uses <dir>/values if present)
+  --strict           Promote warnings (such as lottery weight dilution) to errors
+  --json             Print one machine-readable JSON object on stdout
+  -h, --help         Show this help
+
+Exit codes: 0 = no hard conflicts (warnings alone do not fail without --strict);
+            1 = hard conflict, cycle, missing path, or warning under --strict.`;
 
 interface Parsed {
   opts: Options;
@@ -578,6 +618,127 @@ async function runCheckPackage(argv: string[]): Promise<never> {
   process.exit(errorCount || (strict && warnCount > 0) ? 1 : 0);
 }
 
+async function runCheckStack(argv: string[]): Promise<never> {
+  if (argv.some((a) => a === '-h' || a === '--help')) {
+    console.log(CHECK_STACK_HELP);
+    process.exit(0);
+  }
+  const paths: string[] = [];
+  let strict = false;
+  let json = false;
+  let explicitOrder: string[] | undefined;
+  let valuesDir: string | undefined;
+  let registryDir: string | undefined;
+
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--strict') strict = true;
+    else if (a === '--json') json = true;
+    else if (a === '--order') explicitOrder = (argv[++i] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+    else if (a.startsWith('--order=')) explicitOrder = a.slice('--order='.length).split(',').map((s) => s.trim()).filter(Boolean);
+    else if (a === '--values') valuesDir = argv[++i];
+    else if (a.startsWith('--values=')) valuesDir = a.slice('--values='.length);
+    else if (a === '--registry') registryDir = argv[++i];
+    else if (a.startsWith('--registry=')) registryDir = a.slice('--registry='.length);
+    else if (a.startsWith('-')) {
+      console.error(`Unknown option: ${a}`);
+      process.exit(1);
+    } else {
+      paths.push(a);
+    }
+  }
+  if (!paths.length) {
+    console.error('Error: provide one or more mod directories, files, or a mods root to check.\n');
+    console.log(CHECK_STACK_HELP);
+    process.exit(1);
+  }
+  for (const p of paths) {
+    if (!existsSync(p)) {
+      console.error(`Error: path does not exist: ${p}`);
+      process.exit(1);
+    }
+  }
+  if (!valuesDir && registryDir && existsSync(join(registryDir, 'values'))) {
+    valuesDir = join(registryDir, 'values');
+  }
+
+  const discovered = discoverStackMods(paths);
+  if (!discovered.length) {
+    console.error('Error: no mods or JSON/JSONC files found under the provided path(s).');
+    process.exit(1);
+  }
+  const { ordered, source: loadOrderSource, iniPath, notes: orderNotes } = resolveStackOrder(discovered, explicitOrder);
+  const { conflicts: pkgConflicts, constraints: pkgConstraints } = detectPackageStackConflicts(ordered);
+  const extraConstraints: OrderConstraint[] = [...pkgConstraints];
+  const extraConflicts: StackConflict[] = pkgConflicts.map((pc) => ({
+    severity: pc.severity,
+    kind: pc.kind,
+    mods: pc.mods,
+    message: pc.message,
+    remediation: pc.remediation,
+    resolvableByOrder: !!pc.constraint,
+  }));
+
+  const analysis = analyzeModStack(
+    ordered.map((m) => ({
+      name: m.name,
+      files: [...m.jsonFiles, ...m.configOverrideFiles],
+    })),
+    { valuesDir, extraConstraints, extraConflicts }
+  );
+
+  if (json) {
+    console.log(
+      JSON.stringify(
+        {
+          mods: ordered.map((m, idx) => ({
+            loadIndex: idx,
+            name: m.name,
+            kind: m.kind,
+            path: m.rootPath,
+            files: m.jsonFiles.length,
+            configOverrideFiles: m.configOverrideFiles.length,
+            dependencies: m.dependencies,
+          })),
+          loadOrder: analysis.mods,
+          loadOrderSource,
+          palModSettingsPath: iniPath,
+          orderNotes,
+          conflicts: analysis.conflicts,
+          lotteryPools: analysis.lotteryPools,
+          constraints: analysis.constraints,
+          suggestedOrder: analysis.suggestedOrder,
+          orderChanged: analysis.orderChanged,
+          summary: analysis.summary,
+        },
+        null,
+        2
+      )
+    );
+  } else {
+    console.log(
+      `palschema-validate check-stack: ${analysis.summary.mods} mod(s), ${analysis.summary.writes} field write(s) ` +
+        `(load order: ${loadOrderSource}${iniPath ? ` via ${iniPath}` : ''})`
+    );
+    console.log(`  order: ${analysis.mods.join(' -> ')}`);
+    for (const n of orderNotes) console.log(`  note: ${n}`);
+    for (const c of analysis.conflicts) {
+      const tag = c.severity === 'error' ? 'CONFLICT' : c.severity === 'warning' ? 'WARN' : 'note';
+      console.log(`  [${tag}] (${c.kind}) ${c.message}`);
+      if (c.severity !== 'note') console.log(`    fix: ${c.remediation}`);
+    }
+    if (analysis.orderChanged && analysis.suggestedOrder) {
+      console.log(`  suggested load order: ${analysis.suggestedOrder.join(' -> ')}`);
+    }
+    const strictFail = strict && analysis.summary.warnings > 0;
+    console.log(
+      `stack summary: ${analysis.summary.errors} conflict(s), ${analysis.summary.warnings} warning(s), ` +
+        `${analysis.summary.notes} note(s)${strictFail ? ' (strict)' : ''}`
+    );
+  }
+  process.exit(analysis.summary.errors > 0 || (strict && analysis.summary.warnings > 0) ? 1 : 0);
+}
+
 function formatUe4ssReq(ue4ss?: string): string {
   if (!ue4ss) return 'no pinned UE4SS build (experimental-palworld)';
   return /^[0-9a-f]{7,40}$/i.test(ue4ss) ? `UE4SS commit ${ue4ss}` : `UE4SS ${ue4ss}`;
@@ -649,6 +810,7 @@ async function runCheckUe4ss(parsed: Parsed): Promise<never> {
 async function main() {
   const argv = process.argv.slice(2);
   if (argv[0] === 'check-package') await runCheckPackage(argv.slice(1));
+  if (argv[0] === 'check-stack') await runCheckStack(argv.slice(1));
   const parsed = parseArgs(argv);
   if (!parsed) {
     console.log(HELP);
