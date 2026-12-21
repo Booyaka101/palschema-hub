@@ -56,6 +56,22 @@ this is manual. On https://www.nexusmods.com/palworld → "Upload a mod":
 - **Permissions:** open/MIT; **Requirements:** link PalSchema
   (https://www.nexusmods.com/palworld/mods/2361) as a soft requirement.
 
+### Automated Nexus Mods uploads
+
+Once the mod page exists (`mod_id: 4084`, `file_id: 24508`), subsequent uploads
+are automated via [`.github/workflows/nexus-upload.yml`](.github/workflows/nexus-upload.yml):
+
+- Add the `NEXUSMODS_API_KEY` repository secret (from your Nexus Mods account
+  API settings). If the secret is unset, the workflow records a summary note and
+  exits 0 so forks never fail.
+- Update `nexus/version.json` (`nexusVersion`, `registryVersion`, `cliVersion`)
+  before publishing a GitHub Release, keeping `nexusVersion` strictly increasing
+  (`1.10 -> 1.11 -> 1.12 -> 1.13 -> ...`) so Vortex never sees a downgrade.
+- The workflow runs automatically on `release: [published]`, or can be triggered
+  manually with `gh workflow run nexus-upload.yml` (with optional `version`,
+  `description`, and `changelog` inputs) after verifying the archive via
+  `npm --prefix cli ci && npm --prefix cli run build && npm run nexus:check`.
+
 ---
 
 ### Why these weren't done autonomously

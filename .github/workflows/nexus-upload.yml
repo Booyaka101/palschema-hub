@@ -1,0 +1,146 @@
+name: Nexus Mods Upload
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Nexus Mods file version (monotonic sequence, e.g. 1.13). Defaults to nexus/version.json if empty.'
+        required: false
+        default: '1.13'
+        type: string
+      description:
+        description: 'File description on Nexus Mods (max 255 characters)'
+        required: false
+        default: 'Offline PalSchema Hub registry 0.15.0 and palschema-validate CLI 0.9.0: check-stack conflict solver, DT_ItemLotteryDataTable checks, Workshop package validation, UE4SS 4.0.0 matrix.'
+        type: string
+      changelog:
+        description: 'Optional changelog text for this Nexus Mods version'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus-upload-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Nexus Mods API key
+        id: auth
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+        run: |
+          if [ -z "$NEXUSMODS_API_KEY" ]; then
+            echo "has_api_key=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Nexus Mods upload skipped"
+              echo ""
+              echo "NEXUSMODS_API_KEY secret not set; skipping Nexus upload."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "NEXUSMODS_API_KEY secret not set; skipping Nexus upload."
+          else
+            echo "has_api_key=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.auth.outputs.has_api_key == 'true'
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        if: steps.auth.outputs.has_api_key == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+
+      - name: Build CLI and verify Nexus archive
+        if: steps.auth.outputs.has_api_key == 'true'
+        run: |
+          npm --prefix cli ci
+          npm --prefix cli run build
+          npm run nexus:check
+
+      - name: Resolve Nexus release metadata
+        id: meta
+        if: steps.auth.outputs.has_api_key == 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_DESCRIPTION: ${{ inputs.description }}
+          INPUT_CHANGELOG: ${{ inputs.changelog }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+        run: |
+          node - <<'EOF'
+          const fs = require('node:fs');
+          const crypto = require('node:crypto');
+
+          const meta = JSON.parse(fs.readFileSync('nexus/version.json', 'utf8'));
+          const eventName = process.env.EVENT_NAME || '';
+          const inputVersion = (process.env.INPUT_VERSION || '').trim();
+          const inputDescription = (process.env.INPUT_DESCRIPTION || '').trim();
+          const inputChangelog = (process.env.INPUT_CHANGELOG || '').trim();
+          const releaseTag = (process.env.RELEASE_TAG || '').trim();
+          const releaseBody = (process.env.RELEASE_BODY || '').trim();
+
+          const version = eventName === 'workflow_dispatch'
+            ? (inputVersion || meta.nexusVersion)
+            : meta.nexusVersion;
+
+          if (!version) {
+            throw new Error('Could not determine Nexus version from inputs or nexus/version.json');
+          }
+
+          let description;
+          if (eventName === 'workflow_dispatch' && inputDescription) {
+            description = inputDescription;
+          } else {
+            const tagSuffix = releaseTag ? ` (${releaseTag})` : '';
+            description = `Offline PalSchema Hub registry ${meta.registryVersion} and palschema-validate CLI ${meta.cliVersion}${tagSuffix}.`;
+          }
+
+          if (description.length > 255) {
+            description = description.slice(0, 252).trimEnd() + '...';
+          }
+
+          const changelog = eventName === 'workflow_dispatch'
+            ? inputChangelog
+            : releaseBody;
+
+          const delimiter = `EOF_${crypto.randomBytes(12).toString('hex')}`;
+          const lines = [
+            `version=${version}`,
+            `description<<${delimiter}`,
+            description,
+            delimiter,
+            `changelog<<${delimiter}`,
+            changelog,
+            delimiter,
+          ];
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, lines.join('\n') + '\n');
+          console.log(`Resolved Nexus upload metadata: version=${version}, descriptionLength=${description.length}, hasChangelog=${Boolean(changelog)}`);
+          EOF
+
+      - name: Upload to Nexus Mods
+        if: steps.auth.outputs.has_api_key == 'true'
+        uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2 # v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          mod_id: '4084'
+          file_id: '24508'
+          filename: 'nexus/palschema-hub-registry.zip'
+          display_name: 'PalSchema Hub Registry'
+          version: ${{ steps.meta.outputs.version }}
+          description: ${{ steps.meta.outputs.description }}
+          changelog: ${{ steps.meta.outputs.changelog }}
+          category: 'main'
+          archive_existing_version: true
+          primary_mod_manager_download: true
+          allow_mod_manager_download: true
+          update_mod_version: true
