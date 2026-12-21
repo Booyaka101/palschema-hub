@@ -551,6 +551,10 @@ const nextLabel = (() => {
   p[p.length - 1] += 1;
   return p.join('.');
 })();
+const nextMinorLabel = (() => {
+  const p = newestLabel.split('.').map(Number);
+  return `${p[0]}.${(p[1] ?? 0) + 1}`;
+})();
 const pinnedNewest = versionsInfo.order[versionsInfo.order.length - 1];
 const pinnedSha = versionsInfo.versions[pinnedNewest].sdkCommit;
 
@@ -584,18 +588,18 @@ try {
       ...steamTpl.appnews,
       newsitems: [
         ...steamTpl.appnews.newsitems,
-        { gid: 'maj', title: 'Palworld v1.1 - Official Release Changelog', date: 1797300000, feedlabel: 'Community Announcements' },
+        { gid: 'maj', title: `Palworld v${nextMinorLabel} - Official Release Changelog`, date: 1797300000, feedlabel: 'Community Announcements' },
       ],
     },
   });
-  const steamThirdPartyV11 = write('steam-thirdparty-v11.json', {
+  const steamThirdPartyNext = write('steam-thirdparty-next.json', {
     ...steamTpl,
     appnews: {
       ...steamTpl.appnews,
       newsitems: [
         { gid: 'in', title: `v${newestLabel}: Bug fixes`, date: 1790000000, feedlabel: 'Community Announcements' },
-        { gid: 'ext', title: 'Palworld becomes free until Dec 15 for update v1.1', date: 1797000000, feedlabel: 'PlayGround.ru' },
-        { gid: 'trl', title: 'Palworld 1.1 Official Launch Trailer is OUT!', date: 1797100000, feedlabel: 'Community Announcements' },
+        { gid: 'ext', title: `Palworld becomes free until Dec 15 for update v${nextMinorLabel}`, date: 1797000000, feedlabel: 'PlayGround.ru' },
+        { gid: 'trl', title: `Palworld ${nextMinorLabel} Official Launch Trailer is OUT!`, date: 1797100000, feedlabel: 'Community Announcements' },
       ],
     },
   });
@@ -650,11 +654,11 @@ try {
   run('check-currency: stale fixture -> exit 1 naming the new game version',
     currency(['--steam-json', steamStale]),
     1, `game ${nextLabel} released, registry newest is ${newestLabel}`);
-  run('check-currency: "Palworld v1.1 - Official Release Changelog" detects 1.1',
+  run(`check-currency: "Palworld v${nextMinorLabel} - Official Release Changelog" detects ${nextMinorLabel}`,
     currency(['--steam-json', steamMajorTitle]),
-    1, `game 1.1 released, registry newest is ${newestLabel}`);
-  run('check-currency: third-party press v1.1 news & bare-number trailers do NOT false-trigger',
-    currency(['--steam-json', steamThirdPartyV11]),
+    1, `game ${nextMinorLabel} released, registry newest is ${newestLabel}`);
+  run(`check-currency: third-party press v${nextMinorLabel} news & bare-number trailers do NOT false-trigger`,
+    currency(['--steam-json', steamThirdPartyNext]),
     0, 'registry current');
   // A balance patch: structs and shas are untouched, only the VALUES moved.
   run('check-currency: item values behind the game -> exit 1 (the 1.0.3 case)',
