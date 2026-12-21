@@ -132,8 +132,8 @@ jobs:
         uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2 # v1.0.0-beta.11
         with:
           api_key: ${{ secrets.NEXUSMODS_API_KEY }}
-          mod_id: '4084'
-          file_id: '24508'
+          mod_id: '26040386719732'
+          file_id: '7690287'
           filename: 'nexus/palschema-hub-registry.zip'
           display_name: 'PalSchema Hub Registry'
           version: ${{ steps.meta.outputs.version }}
