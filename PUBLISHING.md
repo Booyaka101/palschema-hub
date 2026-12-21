@@ -58,7 +58,7 @@ this is manual. On https://www.nexusmods.com/palworld → "Upload a mod":
 
 ### Automated Nexus Mods uploads
 
-Once the mod page exists (`mod_id: 4084`, `file_id: 24508`), subsequent uploads
+Once the mod page exists (public URL https://www.nexusmods.com/palworld/mods/4084; Nexus v3 API `mod_id: 26040386719732`, `file_id: 7690287`), subsequent uploads
 are automated via [`.github/workflows/nexus-upload.yml`](.github/workflows/nexus-upload.yml):
 
 - Add the `NEXUSMODS_API_KEY` repository secret (from your Nexus Mods account
