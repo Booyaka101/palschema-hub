@@ -3,7 +3,7 @@
 [![registry 0.15.0](https://img.shields.io/badge/registry-0.15.0-blue)](CHANGELOG.md)
 [![PalSchema 0.6.72](https://img.shields.io/badge/PalSchema-0.6.72-green)](https://github.com/Okaetsu/PalSchema/releases/tag/0.6.72)
 [![UE4SS 4.0.0](https://img.shields.io/badge/UE4SS-4.0.0-green)](https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0)
-[![Palworld 1.0.5](https://img.shields.io/badge/Palworld-1.0.5-orange)](versions.json)
+[![Palworld 1.1.1](https://img.shields.io/badge/Palworld-1.1.1-orange)](versions.json)
 [![license MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
 A public **schema registry + browser + validator CLI** for [Palworld](https://store.steampowered.com/app/1623730/Palworld/) **[PalSchema](https://github.com/Okaetsu/PalSchema)** mods.
