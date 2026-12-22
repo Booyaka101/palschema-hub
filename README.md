@@ -1,6 +1,6 @@
 # 🧩 palschema-hub
 
-[![registry 0.15.0](https://img.shields.io/badge/registry-0.15.0-blue)](CHANGELOG.md)
+[![registry 0.16.0](https://img.shields.io/badge/registry-0.16.0-blue)](CHANGELOG.md)
 [![PalSchema 0.6.73](https://img.shields.io/badge/PalSchema-0.6.73-green)](https://github.com/Okaetsu/PalSchema/releases/tag/0.6.73)
 [![UE4SS 4.0.0](https://img.shields.io/badge/UE4SS-4.0.0-green)](https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0)
 [![Palworld 1.1.1](https://img.shields.io/badge/Palworld-1.1.1-orange)](versions.json)
@@ -377,7 +377,7 @@ are **not** in the schema are printed at the end, which is how new game fields g
 ## Building reference (two tables, one row name)
 
 [`buildings.html`](https://booyaka101.github.io/palschema-hub/buildings.html) is the same
-idea for buildings — **483 rows, current-game (Palworld 1.0.4)** — and untangles the part
+idea for buildings - **483 rows, Palworld 1.1.1** (base from paldb.cc v1.0.5 with changed fields synced from the 1.1.1 cooked pak, Steam build `27405241`) - and untangles the part
 people trip on (issue #21): a building spans **two DataTables sharing one row name**.
 The Egg Incubator is `HatchingPalEgg` in `DT_MapObjectMasterDataTable` (world-object
 side: `Hp`, `Defense`, `DeteriorationDamage`, …) **and** in `DT_BuildObjectDataTable`

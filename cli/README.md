@@ -30,7 +30,7 @@ never breaks your build. Each warning notes whether the game would catch it too 
 item loader warns in game since PalSchema 0.6.3, the pal loader silently drops unknown
 keys (#134, still open), which makes this scan the only thing that catches a pals typo.
 
-**`--palschema-version <v>`** targets a specific PalSchema release and prints its required UE4SS build from `versions.json` (for example `0.6.72` requires `UE4SS 4.0.0`). Loader keys newer than the target are flagged with the release they need — e.g. `RanchActionData` on a
+**`--palschema-version <v>`** targets a specific PalSchema release and prints its required UE4SS build from `versions.json` (for example `0.6.73` requires `UE4SS 4.0.0`). Loader keys newer than the target are flagged with the release they need — e.g. `RanchActionData` on a
 new pal against 0.6.3 reports `requires PalSchema >= 0.6.4`
 ([PR #143](https://github.com/Okaetsu/PalSchema/pull/143)). Unknown values fail loudly. Pass `--check-ue4ss` to print the recorded PalSchema-to-UE4SS compatibility matrix and exit.
 
@@ -141,7 +141,7 @@ from `dist/` with nothing installed. Version pins come from the
 registry's `versions.json` — each Palworld version maps to the
 [localcc/PalworldModdingKit](https://github.com/localcc/PalworldModdingKit) commit that
 regenerated its SDK headers. Versions that shipped no header change (0.7.3, 1.0.1, the
-whole 1.0.2 patch line, 1.0.3, 1.0.4 and 1.0.5) are aliases: `--migrate 1.0.1..1.0.2` reports
+whole 1.0.2 patch line, 1.0.3, 1.0.4, 1.0.5, and 1.1.1) are aliases: `--migrate 1.0.1..1.0.2` reports
 "no row-struct changes between 1.0.1 and 1.0.2 (both alias Palworld 1.0, SDK e663245)"
 and exits 0 instead of pretending a diff exists. Every alias note is printed with the verdict,
 which is how `--migrate` reports the one thing the SDK cannot see: 1.0.4 added a property to

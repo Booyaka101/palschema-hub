@@ -1,5 +1,15 @@
 # Changelog — palschema-hub / palschema-validate
 
+## 0.16.0 / palschema-validate 0.9.0 - 2026-12-22
+
+**Palworld 1.1.1 cooked DataTable extraction, pak-to-reference sync, and PalSchema 0.6.73 compatibility.**
+
+- **Palworld 1.1.1 pak extraction (Steam build `27405241`)**: re-extracted all 26 currently parseable tables (**39,075 rows**, 0 AJV schema violations) against the 1.0-era `Mappings.usmap`. Across 18 changed tables: `DT_BuildObjectDataTable` `498 -> 564` (+66), `DT_MapObjectMasterDataTable` `1,034 -> 1,103` (+69), `DT_ItemDataTable` `2,466 -> 2,489` (+23, including `Money.MaxStackCount` raised from `99,999,999` to `999,999,999`), `DT_ItemRecipeDataTable` `1,414 -> 1,436` (+22), `DT_ItemLotteryDataTable` `8,782 -> 8,825` (+43), `DT_PalMonsterParameter` `753 -> 773` (+20; unmapped 1-byte property index 90 now set on `109` rows, up from `103`), `DT_PalHumanParameter` `433 -> 440` (+7; index 90 now set on `2` rows, up from `0`), `DT_WazaDataTable` `385 -> 398` (+13), and `DT_WazaMasterLevel` `5,772 -> 5,962` (+190).
+- **Mid-struct expansion caveat (`DT_PalDropItem`, `DT_PassiveSkill_Main`)**: Palworld 1.1.1 inserted fields mid-struct beyond the 1.0 `Mappings.usmap` (expanding `PalPassiveSkillDatabaseRow` from 38 to 40 properties before `SortKeyJP`, and shifting `PalDropItemDatabaseRow`). Both tables are listed explicitly under `values/index.json` `unsupported` rather than shipping stale 1.0.5 rows, awaiting a 1.1.1 `Mappings.usmap` or SDK regeneration.
+- **New `scripts/sync-from-pak.mjs` (`npm run sync:pak`)**: overlays changed schema-valid fields and new rows from extracted `values/*.json` onto `items.json` (`2,496` rows: `775` rows / `1,132` fields updated, `51` added) and `buildings.json` (`483` rows: `465` rows / `474` fields updated, including `HatchingPalEgg.SortId` `14 -> 1110014`) while `paldb.cc` remains on `v1.0.5`. Preserves enum prefixes, `"None"` sentinels, and soft-object path wrappers.
+- **PalSchema `0.6.73` compatibility pin**: verified the `0.6.72...0.6.73` compare touches only `deps/RE-UE4SS` and `version.h` (signature refresh for patch 1.1 on the same `UE4SS 4.0.0` build; zero loader or schema changes). Updated `versions.json`, `structs/loader-overlay.json`, docs, and tests.
+- Versions: registry 0.15.0 -> **0.16.0**, CLI stays **0.9.0**, Nexus archive 1.13 -> **1.14**.
+
 ## 0.15.0 / palschema-validate 0.9.0 - 2026-12-20
 
 **Multi-mod stack conflict solver (`check-stack`) and provisional binary `.pak` unmapped-property inference.**

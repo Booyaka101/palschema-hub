@@ -13,13 +13,32 @@ Plus the CURRENT ROW VALUES for 28 of those tables, a per-item and
 per-building VALUE reference, and a VERSION DIFF showing what changed in
 the game's row structs between Palworld versions.
 
-NEW IN THIS VERSION (registry 0.14.0, 2026-12-13)
+NEW IN THIS VERSION (registry 0.16.0, 2026-12-22)
+  * PALWORLD 1.1.1 VALUES EXTRACTED (Steam build 27405241). Re-extracted
+    26 of 28 tables (39,075 rows, all AJV schema-valid) against the
+    1.0-era Mappings.usmap. 18 tables grew or changed, including +66
+    buildings, +23 items (Money.MaxStackCount 99,999,999 -> 999,999,999),
+    +20 pals, +7 humans, +13 waza, and +190 waza learn entries.
+  * ITEMS & BUILDINGS SYNCED FROM 1.1.1 PAK. While paldb.cc remains on
+    v1.0.5, scripts/sync-from-pak.mjs overlays changed fields and new
+    rows directly from the 1.1.1 pak onto items.json (2,496 rows) and
+    buildings.json (483 rows, including updated SortId values such as
+    HatchingPalEgg 14 -> 1110014).
+  * HONEST LIMIT ON 2 TABLES. DT_PalDropItem and DT_PassiveSkill_Main
+    inserted fields mid-struct in 1.1.1 beyond the 1.0 Mappings.usmap,
+    so they are listed in values/index.json unsupported until a 1.1.1
+    Mappings.usmap or SDK regeneration lands.
+  * PALSCHEMA 0.6.73 COMPATIBILITY. Verified 0.6.72...0.6.73 touches
+    only deps/RE-UE4SS and version.h (patch 1.1 signatures on the same
+    UE4SS 4.0.0 build; no loader or schema changes).
+
+PREVIOUSLY (registry 0.14.0, 2026-12-13)
   * FIXED OFFLINE ARCHIVE CLI PACKAGING. The offline archive now bundles all
     compiled CLI modules under cli/dist/ (including cli/dist/package.js),
     so `node cli/dist/index.js check-package` and `--migrate` run cleanly
     straight out of the extracted zip with zero npm install.
   * UE4SS COMPATIBILITY IN THE CLI. Passing `--palschema-version <v>` now
-    prints the required UE4SS build (for example PalSchema 0.6.72 requires
+    prints the required UE4SS build (for example PalSchema 0.6.73 requires
     UE4SS 4.0.0), and `--check-ue4ss` prints the recorded PalSchema-to-UE4SS
     matrix from versions.json.
   * PALWORLD v1.1 READINESS. Steam patch detection handles official major
@@ -293,8 +312,8 @@ Scan your own mod for fields a patch broke:
 It prints one line per affected field (with a labelled possible-rename note)
 and exits 1 if anything broke, so it drops straight into CI.
 
-Note: Palworld 0.7.3, 1.0.1, the 1.0.2 line, 1.0.3, 1.0.4 and 1.0.5 shipped no row-struct
-changes, so they are recorded as aliases of 0.7.2 / 1.0 / 1.0 / 1.0 / 1.0 / 1.0 — those pairs report
+Note: Palworld 0.7.3, 1.0.1, the 1.0.2 line, 1.0.3, 1.0.4, 1.0.5 and 1.1.1 shipped no row-struct
+changes, so they are recorded as aliases of 0.7.2 / 1.0 — those pairs report
 "no row-struct changes" rather than inventing a diff. For example:
 
     npx palschema-validate --migrate 1.0.1..1.0.2 my-mod/
@@ -365,7 +384,7 @@ LINKS
   CLI on npm     :  https://www.npmjs.com/package/palschema-validate
   Pal Schema     :  https://www.nexusmods.com/palworld/mods/2361  (by Okaetsu)
 
-Compatible with PalSchema 0.6.72 and the UE4SS build it requires
+Compatible with PalSchema 0.6.73 and the UE4SS build it requires
 (4.0.0): https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0
 
 This archive contains no game assets. Schema data derived from the public
