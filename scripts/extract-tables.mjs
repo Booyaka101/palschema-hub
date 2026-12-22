@@ -198,6 +198,8 @@ const KNOWN_UNSUPPORTED = {
   DT_TechnologyIconData: 'row struct FPalTechnologyIconData is absent from the mappings file',
   DT_TechnologyRecipeUnlock: 'row layout does not match the mapped struct (4 unaccounted bytes before the first value)',
   DT_MapObjectAssignData: 'row layout does not match the mapped struct',
+  DT_PalDropItem: 'Palworld 1.1.1 inserted fields mid-struct in PalDropItemDatabaseRow beyond the 1.0 Mappings.usmap (awaiting 1.1.1 usmap or SDK regeneration)',
+  DT_PassiveSkill_Main: 'Palworld 1.1.1 expanded PalPassiveSkillDatabaseRow from 38 to 40 properties with mid-struct insertions before SortKeyJP (awaiting 1.1.1 usmap or SDK regeneration)',
 };
 
 mkdirSync(outDir, { recursive: true });

@@ -10,11 +10,11 @@
     "$comment": "Third-party projects whose versions this registry's compatibility claims name. check-currency compares each against its live release list; bump these with the README line that cites them.",
     "palSchema": {
       "repo": "Okaetsu/PalSchema",
-      "version": "0.6.72",
-      "date": "2026-12-03",
+      "version": "0.6.73",
+      "date": "2026-12-20",
       "ue4ssRepo": "Okaetsu/RE-UE4SS",
       "ue4ssCommit": "4.0.0",
-      "$comment": "ue4ssCommit is the UE4SS build the DECLARED release must be run against, read from that release's own body (0.6.72: \"must be used with [UE4SS 4.0.0]\"). check-currency compares it against the live release data and the README compatibility line quotes it. Releases before 0.6.5 named no commit at all, only the moving experimental-palworld tag, so those entries carry no ue4ss.",
+      "$comment": "ue4ssCommit is the UE4SS build the DECLARED release must be run against, read from that release's own body (0.6.73: \"must be used with [UE4SS 4.0.0]\"). check-currency compares it against the live release data and the README compatibility line quotes it. Releases before 0.6.5 named no commit at all, only the moving experimental-palworld tag, so those entries carry no ue4ss.",
       "releases": [
         { "version": "0.6.3", "date": "2026-08-15" },
         { "version": "0.6.4", "date": "2026-08-18" },
@@ -22,7 +22,8 @@
         { "version": "0.6.6", "date": "2026-09-03", "ue4ss": "2281fa31" },
         { "version": "0.6.7", "date": "2026-09-04", "ue4ss": "2281fa31" },
         { "version": "0.6.71", "date": "2026-09-09", "ue4ss": "2281fa31" },
-        { "version": "0.6.72", "date": "2026-12-03", "ue4ss": "4.0.0" }
+        { "version": "0.6.72", "date": "2026-12-03", "ue4ss": "4.0.0" },
+        { "version": "0.6.73", "date": "2026-12-20", "ue4ss": "4.0.0" }
       ]
     }
   },
@@ -80,8 +81,15 @@
     },
     "1.1.1": {
       "of": "1.0",
-      "note": "Palworld 1.1.1 (v1.1.1: Bug fixes) shipped no Source/Pal/Public header change. Its row structs are identical to 1.0.",
-      "aliasReason": "Source/Pal/Public was last regenerated at 98ee60d (2026-07-11), which is the commit Palworld 1.0 pins, and the SDK head is e663245 (2026-08-24), so 1.1.1 aliases 1.0. Verified 2026-12-22 against the Steam news API (appid 1623730) and the SDK commit list."
+      "note": "Palworld 1.1.1 (v1.1.1: Bug fixes, following the 1.1 content update) shipped no Source/Pal/Public header change, so every row struct the pinned SDK describes is unchanged from 1.0. It is not a pure alias: 26 of 28 tables extract cleanly (39,075 rows, +66 buildings, +23 items, +20 pals), PalCharacterParameterDatabaseRow carries the unmapped 1-byte property at index 90 (now set on 109 of 773 monster rows and 2 of 440 human rows), and DT_PalDropItem and DT_PassiveSkill_Main gained mid-struct fields beyond the 1.0 Mappings.usmap. See aliases[\"1.1.1\"].gameDelta in versions.json.",
+      "aliasReason": "Source/Pal/Public was last regenerated at 98ee60d (2026-07-11), which is the commit Palworld 1.0 pins, and the SDK head is e663245 (2026-08-24), so 1.1.1 aliases 1.0. Verified 2026-12-22 against the Steam news API (appid 1623730) and the SDK commit list.",
+      "gameDelta": {
+        "summary": "Palworld 1.1.1 carries the unmapped index-90 1-byte property on PalCharacterParameterDatabaseRow (109/773 monster rows, 2/440 human rows) plus mid-struct layout expansions in DT_PalDropItem and DT_PassiveSkill_Main.",
+        "tables": ["DT_PalMonsterParameter", "DT_PalHumanParameter"],
+        "property": { "index": 90, "bytes": 1, "setOnRows": 109, "ofRows": 773 },
+        "evidence": "Read out of the 1.1.1 pak (Steam build 27405241, 41,640,263,853 bytes, installed 2026-12-22) against the 1.0-era Mappings.usmap. 26 of 28 tables extract cleanly (39,075 rows, 0 schema violations). DT_PalMonsterParameter grew 753 -> 773 rows (index 90 set on 109 rows, up from 103) and DT_PalHumanParameter grew 433 -> 440 rows (index 90 set on 2 rows, up from 0). DT_PalDropItem and DT_PassiveSkill_Main inserted properties mid-struct before the trailing fields and are temporarily listed in unsupported until a 1.1.1 Mappings.usmap or SDK regeneration lands.",
+        "impact": "No mapped property across the 26 extracted tables was removed, retyped, or reordered. items.json and buildings.json overlay changed values and new rows directly from the 1.1.1 pak while paldb.cc remains on v1.0.5."
+      }
     }
   }
 }

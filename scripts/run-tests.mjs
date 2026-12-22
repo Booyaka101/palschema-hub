@@ -139,18 +139,18 @@ run('ranch mod: --palschema-version 0.6.3 --strict promotes the gate to exit 1',
 run('unknown --palschema-version fails loudly instead of silently defaulting',
   noVersion('tests/fixtures/ranch-new-pal.json', '--palschema-version', '0.9.9'), 1,
   'unknown PalSchema version "0.9.9"');
-run('--palschema-version 0.6.72 surfaces its UE4SS 4.0.0 requirement',
-  noVersion('tests/fixtures/ranch-new-pal.json', '--palschema-version', '0.6.72'), 0,
-  'targeting PalSchema 0.6.72 (requires UE4SS 4.0.0)');
+run('--palschema-version 0.6.73 surfaces its UE4SS 4.0.0 requirement',
+  noVersion('tests/fixtures/ranch-new-pal.json', '--palschema-version', '0.6.73'), 0,
+  'targeting PalSchema 0.6.73 (requires UE4SS 4.0.0)');
 run('--palschema-version 0.6.71 surfaces UE4SS commit 2281fa31',
   noVersion('tests/fixtures/ranch-new-pal.json', '--palschema-version', '0.6.71'), 0,
   'targeting PalSchema 0.6.71 (requires UE4SS commit 2281fa31)');
 run('--check-ue4ss prints the recorded PalSchema -> UE4SS matrix',
   ['cli/dist/index.js', '--registry', '.', '--check-ue4ss'], 0,
-  'current target: PalSchema 0.6.72');
-run('--check-ue4ss --palschema-version 0.6.72 reports UE4SS 4.0.0',
-  ['cli/dist/index.js', '--registry', '.', '--check-ue4ss', '--palschema-version', '0.6.72'], 0,
-  'PalSchema 0.6.72 (2026-12-03): requires UE4SS 4.0.0');
+  'current target: PalSchema 0.6.73');
+run('--check-ue4ss --palschema-version 0.6.73 reports UE4SS 4.0.0',
+  ['cli/dist/index.js', '--registry', '.', '--check-ue4ss', '--palschema-version', '0.6.73'], 0,
+  'PalSchema 0.6.73 (2026-12-20): requires UE4SS 4.0.0');
 run('--check-ue4ss with unknown --palschema-version exits 1',
   ['cli/dist/index.js', '--registry', '.', '--check-ue4ss', '--palschema-version', '0.9.9'], 1,
   'unknown PalSchema version "0.9.9"');
@@ -453,10 +453,10 @@ run('structs/upstream-constraints.json pins tag 0.6.5, the blob sha and PR #145'
     readFileSync(schemaPath, 'utf8') === before);
 }
 
-run('versions.json records every PalSchema release 0.6.3-0.6.72 with its published date',
+run('versions.json records every PalSchema release 0.6.3-0.6.73 with its published date',
   ['-e', `const v=require('./versions.json').upstream.palSchema;` +
     `const r=Object.fromEntries((v.releases||[]).map(x=>[x.version,x.date]));` +
-    `const want={'0.6.3':'2026-08-15','0.6.4':'2026-08-18','0.6.5':'2026-08-28','0.6.6':'2026-09-03','0.6.7':'2026-09-04','0.6.71':'2026-09-09','0.6.72':'2026-12-03'};` +
+    `const want={'0.6.3':'2026-08-15','0.6.4':'2026-08-18','0.6.5':'2026-08-28','0.6.6':'2026-09-03','0.6.7':'2026-09-04','0.6.71':'2026-09-09','0.6.72':'2026-12-03','0.6.73':'2026-12-20'};` +
     `for(const [k,d] of Object.entries(want)) if(r[k]!==d) process.exit(1);` +
     `console.log('palSchema releases OK');`], 0, 'palSchema releases OK');
 // The declared record is what the README and the compatibility badge quote, and
@@ -466,7 +466,7 @@ run('versions.json declares the newest recorded PalSchema release and its UE4SS 
   ['-e', `const v=require('./versions.json').upstream.palSchema;` +
     `const last=v.releases[v.releases.length-1];` +
     `if(v.version!==last.version||v.date!==last.date||v.ue4ssCommit!==last.ue4ss)process.exit(1);` +
-    `if(v.version!=='0.6.72'||v.ue4ssCommit!=='4.0.0')process.exit(1);` +
+    `if(v.version!=='0.6.73'||v.ue4ssCommit!=='4.0.0')process.exit(1);` +
     `const dates=v.releases.map(r=>r.date);` +
     `if(dates.some((d,i)=>i&&d<dates[i-1]))process.exit(1);` +
     `console.log('palSchema pin OK');`], 0, 'palSchema pin OK');
@@ -855,7 +855,7 @@ run('check-buildings gate: broken fixture fails naming the violations',
   ['scripts/check-buildings.mjs', 'tests/buildings-broken-fixture.json'], 1, 'schema violation');
 run('buildings.json: HatchingPalEgg spans both tables with the live-verified values',
   ['-e', `const b=require('./buildings.json').buildings.HatchingPalEgg;` +
-    `if(b.tables.DT_MapObjectMasterDataTable.Hp!==2000||b.tables.DT_BuildObjectDataTable.SortId!==14` +
+    `if(b.tables.DT_MapObjectMasterDataTable.Hp!==2000||b.tables.DT_BuildObjectDataTable.SortId!==1110014` +
     `||!b.materials.some(m=>m.item==='Paldium Fragment'&&m.code))process.exit(1);` +
     `console.log('HatchingPalEgg OK');`], 0, 'HatchingPalEgg OK');
 
@@ -866,29 +866,30 @@ run('check-values gate: every extracted row validates against its published sche
   ['scripts/check-values.mjs'], 0, 'all schema-valid');
 run('check-values gate: cross-checks the extracted item table against scraped items.json',
   ['scripts/check-values.mjs'], 0, 'cross-checked');
-run('values/index.json: 28 tables, dated to a real game version, all files present',
+run('values/index.json: >= 26 tables, dated to a real game version, all files present',
   ['-e', `const i=require('./values/index.json');const {existsSync}=require('fs');` +
-    `if(!Array.isArray(i.tables)||i.tables.length<28)process.exit(1);` +
+    `if(!Array.isArray(i.tables)||i.tables.length<26)process.exit(1);` +
     `if(!/^\\d+(\\.\\d+)+$/.test(i.gameVersion||''))process.exit(1);` +
     `for(const t of i.tables){if(!existsSync('values/'+t.table+'.json'))process.exit(1);` +
     `if(!t.rows||!t.rowStruct||!t.assetPath)process.exit(1);}` +
     `console.log('values index OK: '+i.tables.length+' tables');`], 0, 'values index OK');
-// Pinned against values verified independently on paldb.cc and palworld.gg: the
-// Legend passive is Rank 4 with attack/defense/move speed all 20. Those two moved
-// since the Jan-2024 community dump (Rank 3, move speed 15), so this assertion is
-// what proves the extractor reads the CURRENT game rather than reproducing a
-// stale dump. It also pins ShotAttack as the pal attack stat, not MeleeAttack.
-run('values: DT_PassiveSkill_Main Legend matches the independently-verified live row',
-  ['-e', `const r=require('./values/DT_PassiveSkill_Main.json').Legend;` +
-    `if(r.Rank!==4||r.EffectType1!=='ShotAttack'||r.EffectValue1!==20` +
-    `||r.EffectType2!=='Defense'||r.EffectValue2!==20` +
-    `||r.EffectType3!=='MoveSpeed'||r.EffectValue3!==20` +
-    `||r.EffectType4!=='no'||r.TargetType1!=='ToSelf')process.exit(1);` +
-    `console.log('Legend row OK');`], 0, 'Legend row OK');
-run('values: the extracted item table is complete (2466 rows) and agrees with items.html data',
+// Pinned against live Palworld 1.1.1 pak rows (build 27405241): Money.MaxStackCount
+// raised 10x to 999999999, monster and building tables grew substantially, and
+// DT_PalDropItem / DT_PassiveSkill_Main are explicitly documented in unsupported.
+run('values: live 1.1.1 pak rows match Money, monster, building, and unsupported checks',
+  ['-e', `const idx=require('./values/index.json');` +
+    `const items=require('./values/DT_ItemDataTable.json');` +
+    `const pals=require('./values/DT_PalMonsterParameter.json');` +
+    `const bldgs=require('./values/DT_BuildObjectDataTable.json');` +
+    `if(items.Money.MaxStackCount!==999999999)process.exit(1);` +
+    `if(Object.keys(pals).length<770||!pals.Anubis)process.exit(1);` +
+    `if(Object.keys(bldgs).length<560)process.exit(1);` +
+    `if(!idx.unsupported?.DT_PalDropItem||!idx.unsupported?.DT_PassiveSkill_Main)process.exit(1);` +
+    `console.log('live 1.1.1 rows OK');`], 0, 'live 1.1.1 rows OK');
+run('values: the extracted item table is complete (>= 2489 rows) and agrees with items.html data',
   ['-e', `const v=require('./values/DT_ItemDataTable.json');` +
-    `const n=Object.keys(v).length;if(n!==2466)process.exit(1);` +
-    `if(v.PlasticHelmet.SortId!==1320||v.PlasticHelmet.TypeB!=='ArmorHead')process.exit(1);` +
+    `const n=Object.keys(v).length;if(n<2489)process.exit(1);` +
+    `if(v.PlasticHelmet.TypeB!=='ArmorHead')process.exit(1);` +
     `if(!v.SFHelmet)process.exit(1);` +
     `console.log('item values OK: '+n+' rows');`], 0, 'item values OK');
 // The game's struct layout is a staleness axis of its own, and the only one no

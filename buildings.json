@@ -8,11 +8,12 @@
  "note": "Per-building row VALUES for the two build tables, which share one row name per building (e.g. HatchingPalEgg in both DT_MapObjectMasterDataTable and DT_BuildObjectDataTable; the unlocking DT_TechnologyRecipeUnlock row prefixes it, e.g. Special_HatchingPalEgg — not rendered by paldb, so not here). Fields are routed to a table by which schema declares them; labels neither schema declares are display-side derivations kept under \"display\". Materials are captured by display name and mapped to item Codes via the item index where the name is unique; the raw Material1..4_Id/_Count columns are not rendered by paldb. Field names/types: schemas/ and index.html.",
  "_provenance": {
   "source": "paldb.cc /en/{Production,Pal,Storage,Food,Infrastructure,Lighting,Foundations,Defenses,Furniture,Other} + per-building detail pages",
-  "gameVersion": "1.0.5",
-  "gameVersionDate": "2026-09-15",
+  "gameVersion": "1.1.1",
+  "gameVersionDate": "2026-12-22",
   "valuesCurrent": true,
   "rowCount": 483,
-  "carriedForwardRows": 21
+  "carriedForwardRows": 21,
+  "pakOverlay": "Synced changed DataTable fields from Palworld 1.1.1 cooked pak (Steam build 27405241) while paldb.cc footer remains v1.0.5"
  },
  "count": 483,
  "buildings": {
@@ -35,7 +36,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 36,
+     "SortId": 40036,
      "TypeB": "EPalBuildObjectTypeB::Prod_Furnace",
      "TypeUIDisplay": "Refine",
      "Rank": 1,
@@ -95,7 +96,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Food",
-     "SortId": 4,
+     "SortId": 3300004,
      "TypeB": "EPalBuildObjectTypeB::Prod_Craft",
      "TypeUIDisplay": "Cooking",
      "Rank": 1,
@@ -153,7 +154,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 10,
+     "SortId": 4410010,
      "TypeB": "EPalBuildObjectTypeB::Infra_GeneratePower",
      "TypeUIDisplay": "Electricity",
      "Rank": 1,
@@ -205,7 +206,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Food",
-     "SortId": 15,
+     "SortId": 3320015,
      "TypeB": "EPalBuildObjectTypeB::Food_Agriculture",
      "TypeUIDisplay": "Farm",
      "Rank": 1,
@@ -263,7 +264,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 31,
+     "SortId": 30033,
      "TypeB": "EPalBuildObjectTypeB::Prod_Resource",
      "TypeUIDisplay": "Deforest_Mining",
      "Rank": 1,
@@ -369,7 +370,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 16,
+     "SortId": 4410016,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Electricity",
      "Rank": 1,
@@ -427,7 +428,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 22,
+     "SortId": 4420022,
      "TypeB": "EPalBuildObjectTypeB::Infra_Medical",
      "TypeUIDisplay": "Health",
      "Rank": 1,
@@ -485,7 +486,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 125,
+     "SortId": 6660131,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -525,7 +526,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 124,
+     "SortId": 6660130,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -565,7 +566,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 138,
+     "SortId": 6660144,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -606,7 +607,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 6,
+     "SortId": 4400006,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Bed",
      "Rank": 1,
@@ -656,7 +657,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 136,
+     "SortId": 6660142,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -696,7 +697,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 134,
+     "SortId": 6660140,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -736,7 +737,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 130,
+     "SortId": 6660136,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -777,7 +778,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 131,
+     "SortId": 6660137,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -817,7 +818,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 132,
+     "SortId": 6660138,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -858,7 +859,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 20,
+     "SortId": 4420020,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Health",
      "Rank": 1,
@@ -914,7 +915,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 121,
+     "SortId": 6660127,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -955,7 +956,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 129,
+     "SortId": 6660135,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -996,7 +997,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 133,
+     "SortId": 6660139,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -1036,7 +1037,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 126,
+     "SortId": 6660132,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -1077,7 +1078,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 127,
+     "SortId": 6660133,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -1118,7 +1119,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 137,
+     "SortId": 6660143,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -1158,7 +1159,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 123,
+     "SortId": 6660129,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -1198,7 +1199,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 120,
+     "SortId": 6660126,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -1238,7 +1239,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 128,
+     "SortId": 6660134,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -1278,7 +1279,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 135,
+     "SortId": 6660141,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -1318,7 +1319,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 122,
+     "SortId": 6660128,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Ancient",
      "Rank": 1,
@@ -1358,7 +1359,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 11,
+     "SortId": 5500011,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Freestanding",
      "Rank": 1,
@@ -1403,7 +1404,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 105,
+     "SortId": 8850112,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -1442,7 +1443,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 100,
+     "SortId": 8850107,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -1486,7 +1487,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 101,
+     "SortId": 8850108,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -1530,7 +1531,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 102,
+     "SortId": 8850109,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -1575,7 +1576,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 9,
+     "SortId": 2210009,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -1621,7 +1622,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 11,
+     "SortId": 7700011,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Interception",
      "Rank": 1,
@@ -1667,7 +1668,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 6,
+     "SortId": 2200006,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Chest",
      "Rank": 1,
@@ -1719,7 +1720,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 4,
+     "SortId": 1100004,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "PalManagement",
      "Rank": 1,
@@ -1765,7 +1766,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 5,
+     "SortId": 1100005,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "PalManagement",
      "Rank": 1,
@@ -1811,7 +1812,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 6,
+     "SortId": 1100006,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "PalManagement",
      "Rank": 1,
@@ -1855,7 +1856,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 3,
+     "SortId": 1100003,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "PalManagement",
      "Rank": 1,
@@ -1900,7 +1901,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 82,
+     "SortId": 8850082,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -1949,7 +1950,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 138,
+     "SortId": 8860138,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -1999,7 +2000,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 137,
+     "SortId": 8860137,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -2050,7 +2051,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 14,
+     "SortId": 8810014,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -2089,7 +2090,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 32,
+     "SortId": 40032,
      "TypeB": "EPalBuildObjectTypeB::Prod_Furnace",
      "TypeUIDisplay": "Refine",
      "Rank": 1,
@@ -2142,7 +2143,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 33,
+     "SortId": 40033,
      "TypeB": "EPalBuildObjectTypeB::Prod_Furnace",
      "TypeUIDisplay": "Refine",
      "Rank": 1,
@@ -2201,7 +2202,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 34,
+     "SortId": 40034,
      "TypeB": "EPalBuildObjectTypeB::Prod_Furnace",
      "TypeUIDisplay": "Refine",
      "Rank": 1,
@@ -2263,7 +2264,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 35,
+     "SortId": 40035,
      "TypeB": "EPalBuildObjectTypeB::Prod_Furnace",
      "TypeUIDisplay": "Refine",
      "Rank": 1,
@@ -2326,7 +2327,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 53,
+     "SortId": 8840053,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -2371,7 +2372,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 27,
+     "SortId": 2210027,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -2418,7 +2419,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 83,
+     "SortId": 8850083,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -2457,7 +2458,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 28,
+     "SortId": 2210028,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -2509,7 +2510,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 8,
+     "SortId": 2210008,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -2556,7 +2557,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 12,
+     "SortId": 1110012,
      "TypeB": "EPalBuildObjectTypeB::Pal_Breed",
      "TypeUIDisplay": "PalTraining",
      "Rank": 1,
@@ -2608,7 +2609,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 9,
+     "SortId": 1110009,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "PalTraining",
      "Rank": 1,
@@ -2654,7 +2655,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 123,
+     "SortId": 8850130,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -2700,7 +2701,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 96,
+     "SortId": 8850096,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -2787,7 +2788,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 13,
+     "SortId": 5500013,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Freestanding",
      "Rank": 1,
@@ -2834,7 +2835,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 5,
+     "SortId": 9900005,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "EfficiencEnhancement",
      "Rank": 1,
@@ -2889,7 +2890,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 18,
+     "SortId": 5520018,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ceiling",
      "Rank": 1,
@@ -2942,7 +2943,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 26,
+     "SortId": 8810026,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -2986,7 +2987,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 29,
+     "SortId": 8810029,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -3031,7 +3032,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 18,
+     "SortId": 8810018,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -3071,7 +3072,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 17,
+     "SortId": 8810017,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -3110,7 +3111,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 25,
+     "SortId": 8810025,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -3150,7 +3151,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 19,
+     "SortId": 8810019,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -3194,7 +3195,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 10,
+     "SortId": 1110010,
      "TypeB": "EPalBuildObjectTypeB::Pal_Modify",
      "TypeUIDisplay": "PalTraining",
      "Rank": 1,
@@ -3245,7 +3246,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 21,
+     "SortId": 4420021,
      "TypeB": "EPalBuildObjectTypeB::Infra_Medical",
      "TypeUIDisplay": "Health",
      "Rank": 1,
@@ -3298,7 +3299,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 95,
+     "SortId": 8850095,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -3342,7 +3343,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 41,
+     "SortId": 8830041,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "WallDecoration",
      "Rank": 1,
@@ -3387,7 +3388,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 24,
+     "SortId": 30024,
      "TypeB": "EPalBuildObjectTypeB::Prod_Resource",
      "TypeUIDisplay": "Deforest_Mining",
      "Rank": 1,
@@ -3443,7 +3444,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 139,
+     "SortId": 8860139,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -3495,7 +3496,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 140,
+     "SortId": 8860140,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -3541,7 +3542,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 26,
+     "SortId": 2210026,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -3582,7 +3583,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Food",
-     "SortId": 1,
+     "SortId": 3300001,
      "TypeB": "EPalBuildObjectTypeB::Prod_Craft",
      "TypeUIDisplay": "Cooking",
      "Rank": 1,
@@ -3636,7 +3637,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 13,
+     "SortId": 4410013,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Electricity",
      "Rank": 1,
@@ -3688,7 +3689,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 3,
+     "SortId": 2200003,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chest",
      "Rank": 1,
@@ -3742,7 +3743,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Food",
-     "SortId": 6,
+     "SortId": 3310006,
      "TypeB": "EPalBuildObjectTypeB::Food_Basic",
      "TypeUIDisplay": "FeedBox",
      "Rank": 1,
@@ -3793,7 +3794,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 22,
+     "SortId": 30022,
      "TypeB": "EPalBuildObjectTypeB::Prod_Resource",
      "TypeUIDisplay": "Deforest_Mining",
      "Rank": 1,
@@ -3848,7 +3849,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 23,
+     "SortId": 30023,
      "TypeB": "EPalBuildObjectTypeB::Prod_Resource",
      "TypeUIDisplay": "Deforest_Mining",
      "Rank": 1,
@@ -3904,7 +3905,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 4,
+     "SortId": 8800004,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Desk",
      "Rank": 1,
@@ -3948,7 +3949,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 38,
+     "SortId": 50038,
      "TypeB": "EPalBuildObjectTypeB::Prod_Craft",
      "TypeUIDisplay": "Milling_Crusher",
      "Rank": 1,
@@ -4001,7 +4002,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 29,
+     "SortId": 30029,
      "TypeB": "EPalBuildObjectTypeB::Prod_Resource",
      "TypeUIDisplay": "Deforest_Mining",
      "Rank": 1,
@@ -4052,7 +4053,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 40,
+     "SortId": 8830040,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "WallDecoration",
      "Rank": 1,
@@ -4101,7 +4102,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 14,
+     "SortId": 9910014,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Other",
      "Rank": 1,
@@ -4151,7 +4152,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 150,
+     "SortId": 8860150,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -4201,7 +4202,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 149,
+     "SortId": 8860149,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -4252,7 +4253,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 154,
+     "SortId": 8910154,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Other",
      "Rank": 1,
@@ -4292,7 +4293,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 7,
+     "SortId": 7700007,
      "TypeB": "EPalBuildObjectTypeB::Infra_Defense",
      "TypeUIDisplay": "Interception",
      "Rank": 1,
@@ -4349,7 +4350,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 8,
+     "SortId": 7700008,
      "TypeB": "EPalBuildObjectTypeB::Infra_Defense",
      "TypeUIDisplay": "Interception",
      "Rank": 1,
@@ -4402,7 +4403,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 10,
+     "SortId": 7700010,
      "TypeB": "EPalBuildObjectTypeB::Infra_Defense",
      "TypeUIDisplay": "Interception",
      "Rank": 1,
@@ -4454,7 +4455,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 9,
+     "SortId": 7700009,
      "TypeB": "EPalBuildObjectTypeB::Infra_Defense",
      "TypeUIDisplay": "Interception",
      "Rank": 1,
@@ -4513,7 +4514,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 6,
+     "SortId": 7700006,
      "TypeB": "EPalBuildObjectTypeB::Infra_Defense",
      "TypeUIDisplay": "Interception",
      "Rank": 1,
@@ -4560,7 +4561,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 14,
+     "SortId": 7710014,
      "TypeB": "EPalBuildObjectTypeB::Infra_Defense",
      "TypeUIDisplay": "Barieer",
      "Rank": 1,
@@ -4598,7 +4599,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 15,
+     "SortId": 7710015,
      "TypeB": "EPalBuildObjectTypeB::Infra_Defense",
      "TypeUIDisplay": "Barieer",
      "Rank": 1,
@@ -4642,7 +4643,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 13,
+     "SortId": 7710013,
      "TypeB": "EPalBuildObjectTypeB::Infra_Defense",
      "TypeUIDisplay": "Barieer",
      "Rank": 1,
@@ -4680,7 +4681,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 8,
+     "SortId": 8800008,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Desk",
      "Rank": 1,
@@ -4725,7 +4726,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 5,
+     "SortId": 8800005,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Desk",
      "Rank": 1,
@@ -4774,7 +4775,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 2,
+     "SortId": 1100002,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "PalManagement",
      "Rank": 1,
@@ -4826,7 +4827,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 21,
+     "SortId": 1120021,
      "TypeB": "EPalBuildObjectTypeB::Pal_Modify",
      "TypeUIDisplay": "PalOther",
      "Rank": 1,
@@ -4880,7 +4881,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 20,
+     "SortId": 1120020,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "PalOther",
      "Rank": 1,
@@ -4932,7 +4933,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 15,
+     "SortId": 4410015,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Electricity",
      "Rank": 1,
@@ -4985,7 +4986,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 8,
+     "SortId": 4410008,
      "TypeB": "EPalBuildObjectTypeB::Infra_GeneratePower",
      "TypeUIDisplay": "Electricity",
      "Rank": 1,
@@ -5032,13 +5033,13 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 9,
+     "SortId": 4410009,
      "TypeB": "EPalBuildObjectTypeB::Infra_GeneratePower",
      "TypeUIDisplay": "Electricity",
      "Rank": 1,
      "AssetValue": 1,
      "bIsInstallOnlyHubAround": true,
-     "BuildExpRate": 16.79
+     "BuildExpRate": 16.790001
     }
    },
    "display": {
@@ -5079,7 +5080,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 15,
+     "SortId": 1110015,
      "TypeB": "EPalBuildObjectTypeB::Pal_Breed",
      "TypeUIDisplay": "PalTraining",
      "Rank": 1,
@@ -5138,7 +5139,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 14,
+     "SortId": 4410014,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Electricity",
      "Rank": 1,
@@ -5196,7 +5197,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Food",
-     "SortId": 2,
+     "SortId": 3300002,
      "TypeB": "EPalBuildObjectTypeB::Prod_Craft",
      "TypeUIDisplay": "Cooking",
      "Rank": 1,
@@ -5258,7 +5259,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 11,
+     "SortId": 4410011,
      "TypeB": "EPalBuildObjectTypeB::Infra_GeneratePower",
      "TypeUIDisplay": "Electricity",
      "Rank": 1,
@@ -5314,7 +5315,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 8,
+     "SortId": 1100008,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "PalManagement",
      "Rank": 1,
@@ -5433,7 +5434,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Food",
-     "SortId": 7,
+     "SortId": 3320007,
      "TypeB": "EPalBuildObjectTypeB::Food_Basic",
      "TypeUIDisplay": "Farm",
      "Rank": 1,
@@ -5487,7 +5488,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Food",
-     "SortId": 12,
+     "SortId": 3320012,
      "TypeB": "EPalBuildObjectTypeB::Food_Basic",
      "TypeUIDisplay": "Farm",
      "Rank": 1,
@@ -5546,7 +5547,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Food",
-     "SortId": 10,
+     "SortId": 3320010,
      "TypeB": "EPalBuildObjectTypeB::Food_Basic",
      "TypeUIDisplay": "Farm",
      "Rank": 1,
@@ -5605,7 +5606,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Food",
-     "SortId": 13,
+     "SortId": 3320013,
      "TypeB": "EPalBuildObjectTypeB::Food_Basic",
      "TypeUIDisplay": "Farm",
      "Rank": 1,
@@ -5664,7 +5665,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Food",
-     "SortId": 11,
+     "SortId": 3320011,
      "TypeB": "EPalBuildObjectTypeB::Food_Basic",
      "TypeUIDisplay": "Farm",
      "Rank": 1,
@@ -5723,7 +5724,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Food",
-     "SortId": 9,
+     "SortId": 3320009,
      "TypeB": "EPalBuildObjectTypeB::Food_Basic",
      "TypeUIDisplay": "Farm",
      "Rank": 1,
@@ -5782,7 +5783,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Food",
-     "SortId": 8,
+     "SortId": 3320008,
      "TypeB": "EPalBuildObjectTypeB::Food_Basic",
      "TypeUIDisplay": "Farm",
      "Rank": 1,
@@ -5836,7 +5837,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Food",
-     "SortId": 14,
+     "SortId": 3320014,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Farm",
      "Rank": 1,
@@ -5884,7 +5885,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 24,
+     "SortId": 4910024,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Other",
      "Rank": 1,
@@ -5951,7 +5952,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 142,
+     "SortId": 8860142,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -6001,7 +6002,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 141,
+     "SortId": 8860141,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -6051,7 +6052,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 14,
+     "SortId": 5500014,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Freestanding",
      "Rank": 1,
@@ -6104,7 +6105,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 43,
+     "SortId": 70043,
      "TypeB": "EPalBuildObjectTypeB::Prod_Resource",
      "TypeUIDisplay": "FishingPond",
      "Rank": 1,
@@ -6157,7 +6158,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 44,
+     "SortId": 70044,
      "TypeB": "EPalBuildObjectTypeB::Prod_Resource",
      "TypeUIDisplay": "FishingPond",
      "Rank": 1,
@@ -6214,7 +6215,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 37,
+     "SortId": 50037,
      "TypeB": "EPalBuildObjectTypeB::Prod_Craft",
      "TypeUIDisplay": "Milling_Crusher",
      "Rank": 1,
@@ -6267,7 +6268,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 1,
+     "SortId": 9900001,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "EfficiencEnhancement",
      "Rank": 1,
@@ -6372,7 +6373,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 12,
+     "SortId": 8800012,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Desk",
      "Rank": 1,
@@ -6413,7 +6414,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 81,
+     "SortId": 8840086,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -6453,7 +6454,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 79,
+     "SortId": 8840084,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -6493,7 +6494,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 84,
+     "SortId": 8840089,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -6533,7 +6534,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 83,
+     "SortId": 8840088,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -6573,7 +6574,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 80,
+     "SortId": 8840085,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -6613,7 +6614,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 82,
+     "SortId": 8840087,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -6652,7 +6653,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 128,
+     "SortId": 8850137,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -6692,7 +6693,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 76,
+     "SortId": 8840076,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -6732,7 +6733,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 64,
+     "SortId": 8840064,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -6772,7 +6773,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 73,
+     "SortId": 8840073,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -6812,7 +6813,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 55,
+     "SortId": 8840055,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -6852,7 +6853,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 58,
+     "SortId": 8840058,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -6892,7 +6893,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 70,
+     "SortId": 8840070,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -6932,7 +6933,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 67,
+     "SortId": 8840067,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -6972,7 +6973,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 61,
+     "SortId": 8840061,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7012,7 +7013,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 77,
+     "SortId": 8840077,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7052,7 +7053,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 65,
+     "SortId": 8840065,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7092,7 +7093,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 74,
+     "SortId": 8840074,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7132,7 +7133,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 56,
+     "SortId": 8840056,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7172,7 +7173,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 59,
+     "SortId": 8840059,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7212,7 +7213,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 71,
+     "SortId": 8840071,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7252,7 +7253,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 68,
+     "SortId": 8840068,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7292,7 +7293,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 62,
+     "SortId": 8840062,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7332,7 +7333,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 78,
+     "SortId": 8840078,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7372,7 +7373,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 66,
+     "SortId": 8840066,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7412,7 +7413,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 75,
+     "SortId": 8840075,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7452,7 +7453,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 57,
+     "SortId": 8840057,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7492,7 +7493,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 60,
+     "SortId": 8840060,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7532,7 +7533,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 72,
+     "SortId": 8840072,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7572,7 +7573,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 69,
+     "SortId": 8840069,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7612,7 +7613,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 63,
+     "SortId": 8840063,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -7651,7 +7652,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 97,
+     "SortId": 8850097,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -7701,7 +7702,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 63,
+     "SortId": 6630066,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -7746,7 +7747,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 62,
+     "SortId": 6630065,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -7791,7 +7792,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 76,
+     "SortId": 6630079,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -7881,7 +7882,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 72,
+     "SortId": 6630075,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -7926,7 +7927,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 68,
+     "SortId": 6630071,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -7972,7 +7973,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 69,
+     "SortId": 6630072,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -8018,7 +8019,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 70,
+     "SortId": 6630073,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -8064,7 +8065,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 59,
+     "SortId": 6630062,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -8110,7 +8111,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 67,
+     "SortId": 6630070,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -8156,7 +8157,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 71,
+     "SortId": 6630074,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -8201,7 +8202,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 64,
+     "SortId": 6630067,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -8247,7 +8248,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 65,
+     "SortId": 6630068,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -8293,7 +8294,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 75,
+     "SortId": 6630078,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -8338,7 +8339,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 61,
+     "SortId": 6630064,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -8383,7 +8384,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 58,
+     "SortId": 6630061,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -8428,7 +8429,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 66,
+     "SortId": 6630069,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -8473,7 +8474,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 73,
+     "SortId": 6630076,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -8518,7 +8519,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 60,
+     "SortId": 6630063,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Glass",
      "Rank": 1,
@@ -8563,7 +8564,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 1,
+     "SortId": 1100001,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "PalManagement",
      "Rank": 1,
@@ -8636,7 +8637,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 93,
+     "SortId": 8850093,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -8680,7 +8681,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 103,
+     "SortId": 8850110,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -8724,7 +8725,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 131,
+     "SortId": 8850140,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -8766,7 +8767,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 5,
+     "SortId": 2200005,
      "TypeB": "EPalBuildObjectTypeB::Infra_Storage",
      "TypeUIDisplay": "Chest",
      "Rank": 1,
@@ -8819,7 +8820,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 14,
+     "SortId": 1110014,
      "TypeB": "EPalBuildObjectTypeB::Pal_Breed",
      "TypeUIDisplay": "PalTraining",
      "Rank": 1,
@@ -8877,7 +8878,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 17,
+     "SortId": 9910017,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Other",
      "Rank": 1,
@@ -8916,7 +8917,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 12,
+     "SortId": 4410012,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Electricity",
      "Rank": 1,
@@ -8967,7 +8968,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 135,
+     "SortId": 8860135,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -9017,7 +9018,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 134,
+     "SortId": 8860134,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -9068,7 +9069,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 136,
+     "SortId": 8860136,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -9114,7 +9115,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 39,
+     "SortId": 50039,
      "TypeB": "EPalBuildObjectTypeB::Prod_Craft",
      "TypeUIDisplay": "Milling_Crusher",
      "Rank": 1,
@@ -9176,7 +9177,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 130,
+     "SortId": 8850144,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -9216,7 +9217,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 44,
+     "SortId": 6620046,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -9261,7 +9262,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 57,
+     "SortId": 6620059,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -9302,7 +9303,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 53,
+     "SortId": 6620055,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -9348,7 +9349,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 50,
+     "SortId": 6620052,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -9394,7 +9395,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 51,
+     "SortId": 6620053,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -9440,7 +9441,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 40,
+     "SortId": 6620042,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -9486,7 +9487,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 48,
+     "SortId": 6620050,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -9532,7 +9533,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 52,
+     "SortId": 6620054,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -9578,7 +9579,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 46,
+     "SortId": 6620048,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -9624,7 +9625,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 56,
+     "SortId": 6620058,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -9669,7 +9670,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 124,
+     "SortId": 8850131,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -9720,7 +9721,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 13,
+     "SortId": 9910013,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Other",
      "Rank": 1,
@@ -9819,7 +9820,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 1,
+     "SortId": 2200001,
      "TypeB": "EPalBuildObjectTypeB::Infra_Storage",
      "TypeUIDisplay": "Chest",
      "Rank": 1,
@@ -9865,7 +9866,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 2,
+     "SortId": 2200002,
      "TypeB": "EPalBuildObjectTypeB::Infra_Storage",
      "TypeUIDisplay": "Chest",
      "Rank": 1,
@@ -9916,7 +9917,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 7,
+     "SortId": 2200007,
      "TypeB": "EPalBuildObjectTypeB::Infra_Storage",
      "TypeUIDisplay": "Chest",
      "Rank": 1,
@@ -9968,7 +9969,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 43,
+     "SortId": 8830043,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "WallDecoration",
      "Rank": 1,
@@ -10007,7 +10008,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 42,
+     "SortId": 8830042,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "WallDecoration",
      "Rank": 1,
@@ -10046,7 +10047,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 44,
+     "SortId": 8830044,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "WallDecoration",
      "Rank": 1,
@@ -10085,7 +10086,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 84,
+     "SortId": 6640088,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10125,7 +10126,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 81,
+     "SortId": 6640085,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10165,7 +10166,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 82,
+     "SortId": 6640086,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10205,7 +10206,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 83,
+     "SortId": 6640087,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10235,17 +10236,17 @@
    "tables": {
     "DT_MapObjectMasterDataTable": {
      "Defense": 2,
-     "Hp": 2000,
+     "Hp": 500,
      "Hp_PVP": 2000,
      "Defense_PVP": 12,
      "bBelongToBaseCamp": true,
-     "DeteriorationDamage": 0.08,
+     "DeteriorationDamage": 0.02,
      "ExtinguishBurnWorkAmount": 1000,
      "bShowHPGauge": true
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 100,
+     "SortId": 6640104,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10285,7 +10286,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 98,
+     "SortId": 6640102,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10325,7 +10326,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 96,
+     "SortId": 6640100,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10365,7 +10366,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 91,
+     "SortId": 6640095,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10405,7 +10406,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 92,
+     "SortId": 6640096,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10445,7 +10446,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 93,
+     "SortId": 6640097,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10485,7 +10486,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 78,
+     "SortId": 6640082,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10525,7 +10526,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 89,
+     "SortId": 6640093,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10565,7 +10566,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 90,
+     "SortId": 6640094,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10605,7 +10606,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 94,
+     "SortId": 6640098,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10646,7 +10647,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 95,
+     "SortId": 6640099,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10686,7 +10687,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 85,
+     "SortId": 6640089,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10726,7 +10727,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 86,
+     "SortId": 6640090,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10766,7 +10767,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 99,
+     "SortId": 6640103,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10806,7 +10807,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 80,
+     "SortId": 6640084,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10846,7 +10847,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 77,
+     "SortId": 6640081,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10886,7 +10887,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 87,
+     "SortId": 6640091,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10926,7 +10927,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 88,
+     "SortId": 6640092,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -10966,7 +10967,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 97,
+     "SortId": 6640101,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -11006,7 +11007,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 79,
+     "SortId": 6640083,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "JapaneseStyle",
      "Rank": 1,
@@ -11045,7 +11046,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 129,
+     "SortId": 8850147,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -11085,7 +11086,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 47,
+     "SortId": 8830047,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "WallDecoration",
      "Rank": 1,
@@ -11130,7 +11131,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 127,
+     "SortId": 8850134,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -11176,7 +11177,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 7,
+     "SortId": 1100007,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "PalManagement",
      "Rank": 1,
@@ -11221,7 +11222,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 1,
+     "SortId": 5500001,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Freestanding",
      "Rank": 1,
@@ -11278,7 +11279,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 21,
+     "SortId": 5520021,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ceiling",
      "Rank": 1,
@@ -11325,7 +11326,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 19,
+     "SortId": 5520019,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ceiling",
      "Rank": 1,
@@ -11383,7 +11384,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 2,
+     "SortId": 5500002,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Freestanding",
      "Rank": 1,
@@ -11440,7 +11441,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 20,
+     "SortId": 5520020,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ceiling",
      "Rank": 1,
@@ -11492,7 +11493,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 16,
+     "SortId": 5510016,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "WallHanging",
      "Rank": 1,
@@ -11544,7 +11545,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 3,
+     "SortId": 5500003,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Freestanding",
      "Rank": 1,
@@ -11590,7 +11591,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 4,
+     "SortId": 5500004,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Freestanding",
      "Rank": 1,
@@ -11636,7 +11637,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 9,
+     "SortId": 5500009,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Freestanding",
      "Rank": 1,
@@ -11687,7 +11688,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 10,
+     "SortId": 5500010,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Freestanding",
      "Rank": 1,
@@ -11738,7 +11739,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 5,
+     "SortId": 5500005,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Freestanding",
      "Rank": 1,
@@ -11789,7 +11790,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 6,
+     "SortId": 5500006,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Freestanding",
      "Rank": 1,
@@ -11840,7 +11841,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 7,
+     "SortId": 5500007,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Freestanding",
      "Rank": 1,
@@ -11891,7 +11892,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 8,
+     "SortId": 5500008,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Freestanding",
      "Rank": 1,
@@ -11942,7 +11943,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 132,
+     "SortId": 8850141,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -11983,7 +11984,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 104,
+     "SortId": 8850111,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -12027,7 +12028,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 106,
+     "SortId": 8850113,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -12072,7 +12073,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 7,
+     "SortId": 4410007,
      "TypeB": "EPalBuildObjectTypeB::Infra_GeneratePower",
      "TypeUIDisplay": "Electricity",
      "Rank": 1,
@@ -12120,7 +12121,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 2,
+     "SortId": 4400002,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Bed",
      "Rank": 1,
@@ -12166,7 +12167,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 3,
+     "SortId": 4400003,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Bed",
      "Rank": 1,
@@ -12222,7 +12223,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 4,
+     "SortId": 4400004,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Bed",
      "Rank": 1,
@@ -12278,7 +12279,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 5,
+     "SortId": 4400005,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Bed",
      "Rank": 1,
@@ -12329,7 +12330,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 40,
+     "SortId": 60040,
      "TypeB": "EPalBuildObjectTypeB::Prod_Medicine",
      "TypeUIDisplay": "Medicine",
      "Rank": 1,
@@ -12383,7 +12384,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 41,
+     "SortId": 60041,
      "TypeB": "EPalBuildObjectTypeB::Prod_Medicine",
      "TypeUIDisplay": "Medicine",
      "Rank": 1,
@@ -12440,14 +12441,14 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 42,
+     "SortId": 60042,
      "TypeB": "EPalBuildObjectTypeB::Prod_Medicine",
      "TypeUIDisplay": "Medicine",
      "Rank": 1,
      "AssetValue": 1,
      "ConsumeEnergySpeed": 1000,
      "bIsInstallOnlyHubAround": true,
-     "BuildExpRate": 16.79
+     "BuildExpRate": 16.790001
     }
    },
    "display": {
@@ -12498,7 +12499,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 43,
+     "SortId": 6620045,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -12543,7 +12544,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 18,
+     "SortId": 7710018,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Barieer",
      "Rank": 1,
@@ -12631,7 +12632,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 49,
+     "SortId": 6620051,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -12676,7 +12677,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 45,
+     "SortId": 6620047,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -12721,7 +12722,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 42,
+     "SortId": 6620044,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -12766,7 +12767,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 39,
+     "SortId": 6620041,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -12811,7 +12812,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 47,
+     "SortId": 6620049,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -12856,7 +12857,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 54,
+     "SortId": 6620056,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -12901,7 +12902,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 41,
+     "SortId": 6620043,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Metal",
      "Rank": 1,
@@ -12947,7 +12948,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 4,
+     "SortId": 9900004,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "EfficiencEnhancement",
      "Rank": 1,
@@ -12997,7 +12998,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 86,
+     "SortId": 8850086,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -13046,7 +13047,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 39,
+     "SortId": 8830039,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "WallDecoration",
      "Rank": 1,
@@ -13096,7 +13097,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 87,
+     "SortId": 8850087,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -13145,7 +13146,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 17,
+     "SortId": 1110017,
      "TypeB": "EPalBuildObjectTypeB::Pal_Breed",
      "TypeUIDisplay": "PalTraining",
      "Rank": 1,
@@ -13205,7 +13206,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 18,
+     "SortId": 1110018,
      "TypeB": "EPalBuildObjectTypeB::Pal_Breed",
      "TypeUIDisplay": "PalTraining",
      "Rank": 1,
@@ -13266,7 +13267,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 16,
+     "SortId": 1110016,
      "TypeB": "EPalBuildObjectTypeB::Pal_Breed",
      "TypeUIDisplay": "PalTraining",
      "Rank": 1,
@@ -13324,7 +13325,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 148,
+     "SortId": 8860148,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -13374,7 +13375,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 147,
+     "SortId": 8860147,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -13424,14 +13425,14 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 27,
+     "SortId": 30027,
      "TypeB": "EPalBuildObjectTypeB::Prod_Resource",
      "TypeUIDisplay": "Deforest_Mining",
      "Rank": 1,
      "AssetValue": 1,
      "ConsumeEnergySpeed": 2000,
      "bIsInstallOnlyHubAround": true,
-     "BuildExpRate": 16.79
+     "BuildExpRate": 16.790001
     }
    },
    "display": {
@@ -13471,14 +13472,14 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 28,
+     "SortId": 30028,
      "TypeB": "EPalBuildObjectTypeB::Prod_Resource",
      "TypeUIDisplay": "Deforest_Mining",
      "Rank": 1,
      "AssetValue": 1,
      "ConsumeEnergySpeed": 3000,
      "bIsInstallOnlyHubAround": true,
-     "BuildExpRate": 16.79
+     "BuildExpRate": 16.790001
     }
    },
    "display": {
@@ -13528,7 +13529,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 9,
+     "SortId": 9900009,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "EfficiencEnhancement",
      "Rank": 1,
@@ -13579,7 +13580,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 11,
+     "SortId": 1110011,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "PalTraining",
      "Rank": 1,
@@ -13629,7 +13630,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 12,
+     "SortId": 9910012,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Other",
      "Rank": 1,
@@ -13754,7 +13755,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 155,
+     "SortId": 8910155,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Other",
      "Rank": 1,
@@ -13800,7 +13801,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Food",
-     "SortId": 5,
+     "SortId": 3310005,
      "TypeB": "EPalBuildObjectTypeB::Food_Basic",
      "TypeUIDisplay": "FeedBox",
      "Rank": 1,
@@ -13840,7 +13841,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 23,
+     "SortId": 4420023,
      "TypeB": "EPalBuildObjectTypeB::Food_Basic",
      "TypeUIDisplay": "Health",
      "Rank": 1,
@@ -13890,7 +13891,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 84,
+     "SortId": 8850084,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -13930,7 +13931,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 88,
+     "SortId": 8850088,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -13980,7 +13981,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 89,
+     "SortId": 8850089,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -14029,7 +14030,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 98,
+     "SortId": 8850098,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -14069,7 +14070,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 49,
+     "SortId": 8840049,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -14114,7 +14115,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 50,
+     "SortId": 8840050,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -14159,7 +14160,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 51,
+     "SortId": 8840051,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -14204,7 +14205,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 52,
+     "SortId": 8840052,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -14300,7 +14301,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 1,
+     "SortId": 4400001,
      "TypeB": "EPalBuildObjectTypeB::Infra_Medical",
      "TypeUIDisplay": "Bed",
      "Rank": 1,
@@ -14356,7 +14357,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 144,
+     "SortId": 8860144,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -14406,7 +14407,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 143,
+     "SortId": 8860143,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -14456,7 +14457,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 26,
+     "SortId": 30026,
      "TypeB": "EPalBuildObjectTypeB::Prod_Resource",
      "TypeUIDisplay": "Deforest_Mining",
      "Rank": 1,
@@ -14511,7 +14512,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 4,
+     "SortId": 2200004,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chest",
      "Rank": 1,
@@ -14618,7 +14619,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 33,
+     "SortId": 8820033,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Carpet",
      "Rank": 1,
@@ -14663,7 +14664,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 34,
+     "SortId": 8820034,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Carpet",
      "Rank": 1,
@@ -14708,7 +14709,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 35,
+     "SortId": 8820035,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Carpet",
      "Rank": 1,
@@ -14753,7 +14754,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 36,
+     "SortId": 8820036,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Carpet",
      "Rank": 1,
@@ -14799,7 +14800,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 37,
+     "SortId": 8820037,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Carpet",
      "Rank": 1,
@@ -14840,7 +14841,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 32,
+     "SortId": 8810032,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -14881,7 +14882,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 13,
+     "SortId": 8800013,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Desk",
      "Rank": 1,
@@ -14922,7 +14923,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 106,
+     "SortId": 6650111,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -14962,7 +14963,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 105,
+     "SortId": 6650110,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15002,7 +15003,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 119,
+     "SortId": 6650124,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15082,7 +15083,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 115,
+     "SortId": 6650120,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15122,7 +15123,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 111,
+     "SortId": 6650116,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15163,7 +15164,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 112,
+     "SortId": 6650117,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15204,7 +15205,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 113,
+     "SortId": 6650118,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15245,7 +15246,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 102,
+     "SortId": 6650107,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15286,7 +15287,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 110,
+     "SortId": 6650115,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15327,7 +15328,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 114,
+     "SortId": 6650119,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15367,7 +15368,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 107,
+     "SortId": 6650112,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15408,7 +15409,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 108,
+     "SortId": 6650113,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15449,7 +15450,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 118,
+     "SortId": 6650123,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15489,7 +15490,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 104,
+     "SortId": 6650109,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15529,7 +15530,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 101,
+     "SortId": 6650106,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15569,7 +15570,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 109,
+     "SortId": 6650114,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15609,7 +15610,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 116,
+     "SortId": 6650121,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15649,7 +15650,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 103,
+     "SortId": 6650108,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Clean",
      "Rank": 1,
@@ -15689,7 +15690,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 10,
+     "SortId": 9900010,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "EfficiencEnhancement",
      "Rank": 1,
@@ -15744,7 +15745,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 146,
+     "SortId": 8860146,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -15794,7 +15795,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 145,
+     "SortId": 8860145,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -15845,7 +15846,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 54,
+     "SortId": 8840054,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Houseplants",
      "Rank": 1,
@@ -15890,7 +15891,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 21,
+     "SortId": 2210021,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -15937,7 +15938,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 13,
+     "SortId": 2210013,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -15984,7 +15985,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 23,
+     "SortId": 2210023,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -16032,7 +16033,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 20,
+     "SortId": 2210020,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -16084,7 +16085,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 22,
+     "SortId": 2210022,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -16131,7 +16132,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 14,
+     "SortId": 2210014,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -16177,7 +16178,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 24,
+     "SortId": 2210024,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -16224,7 +16225,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 15,
+     "SortId": 2210015,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -16270,7 +16271,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 25,
+     "SortId": 2210025,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -16317,7 +16318,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 16,
+     "SortId": 2210016,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -16364,7 +16365,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 17,
+     "SortId": 2210017,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -16411,7 +16412,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 18,
+     "SortId": 2210018,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -16458,7 +16459,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 19,
+     "SortId": 2210019,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -16510,7 +16511,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 11,
+     "SortId": 2210011,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -16557,7 +16558,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 12,
+     "SortId": 2210012,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -16605,7 +16606,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 38,
+     "SortId": 8830038,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "WallDecoration",
      "Rank": 1,
@@ -16651,7 +16652,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 10,
+     "SortId": 2210010,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -16697,7 +16698,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 126,
+     "SortId": 8850133,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -16742,7 +16743,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 12,
+     "SortId": 5500012,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Freestanding",
      "Rank": 1,
@@ -16794,7 +16795,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 46,
+     "SortId": 8830046,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "WallDecoration",
      "Rank": 1,
@@ -16839,7 +16840,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 45,
+     "SortId": 8830045,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "WallDecoration",
      "Rank": 1,
@@ -16885,7 +16886,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 15,
+     "SortId": 9910015,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Other",
      "Rank": 1,
@@ -16924,7 +16925,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 2,
+     "SortId": 9900002,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "EfficiencEnhancement",
      "Rank": 1,
@@ -16979,7 +16980,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Pal",
-     "SortId": 19,
+     "SortId": 1120019,
      "TypeB": "EPalBuildObjectTypeB::Pal_Modify",
      "TypeUIDisplay": "PalOther",
      "Rank": 1,
@@ -17023,7 +17024,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 30,
+     "SortId": 30032,
      "TypeB": "EPalBuildObjectTypeB::Prod_Resource",
      "TypeUIDisplay": "Deforest_Mining",
      "Rank": 1,
@@ -17073,7 +17074,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 152,
+     "SortId": 8860152,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -17123,7 +17124,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 151,
+     "SortId": 8860151,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Flag",
      "Rank": 1,
@@ -17173,7 +17174,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 6,
+     "SortId": 9900006,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "EfficiencEnhancement",
      "Rank": 1,
@@ -17223,7 +17224,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 27,
+     "SortId": 8810027,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -17273,7 +17274,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 21,
+     "SortId": 8810021,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -17322,7 +17323,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 28,
+     "SortId": 8810028,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -17367,7 +17368,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 22,
+     "SortId": 8810022,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -17417,7 +17418,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 23,
+     "SortId": 8810023,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -17467,7 +17468,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 17,
+     "SortId": 4420017,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Health",
      "Rank": 1,
@@ -17522,7 +17523,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 18,
+     "SortId": 4420018,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Health",
      "Rank": 1,
@@ -17578,7 +17579,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Infrastructure",
-     "SortId": 19,
+     "SortId": 4420019,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Health",
      "Rank": 1,
@@ -17634,7 +17635,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 11,
+     "SortId": 10011,
      "TypeB": "EPalBuildObjectTypeB::Pal_Capture",
      "TypeUIDisplay": "PalCaptureItem",
      "Rank": 1,
@@ -17693,7 +17694,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 12,
+     "SortId": 10012,
      "TypeB": "EPalBuildObjectTypeB::Pal_Capture",
      "TypeUIDisplay": "PalCaptureItem",
      "Rank": 1,
@@ -17755,7 +17756,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 13,
+     "SortId": 10013,
      "TypeB": "EPalBuildObjectTypeB::Pal_Capture",
      "TypeUIDisplay": "PalCaptureItem",
      "Rank": 1,
@@ -17817,14 +17818,14 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 14,
+     "SortId": 10014,
      "TypeB": "EPalBuildObjectTypeB::Pal_Capture",
      "TypeUIDisplay": "PalCaptureItem",
      "Rank": 1,
      "AssetValue": 1,
      "ConsumeEnergySpeed": 1000,
      "bIsInstallOnlyHubAround": true,
-     "BuildExpRate": 16.79
+     "BuildExpRate": 16.790001
     }
    },
    "display": {
@@ -17880,7 +17881,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 19,
+     "SortId": 30019,
      "TypeB": "EPalBuildObjectTypeB::Prod_Resource",
      "TypeUIDisplay": "Deforest_Mining",
      "Rank": 1,
@@ -17932,7 +17933,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 20,
+     "SortId": 30020,
      "TypeB": "EPalBuildObjectTypeB::Prod_Resource",
      "TypeUIDisplay": "Deforest_Mining",
      "Rank": 1,
@@ -17988,7 +17989,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 21,
+     "SortId": 30021,
      "TypeB": "EPalBuildObjectTypeB::Prod_Resource",
      "TypeUIDisplay": "Deforest_Mining",
      "Rank": 1,
@@ -18039,7 +18040,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 25,
+     "SortId": 6610026,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18079,7 +18080,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 24,
+     "SortId": 6610025,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18110,16 +18111,16 @@
    "tables": {
     "DT_MapObjectMasterDataTable": {
      "Defense": 2,
-     "Hp": 2000,
+     "Hp": 1000,
      "Hp_PVP": 2000,
      "Defense_PVP": 37,
      "bBelongToBaseCamp": true,
-     "DeteriorationDamage": 0.08,
+     "DeteriorationDamage": 0.04,
      "bShowHPGauge": true
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 38,
+     "SortId": 6610039,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18159,7 +18160,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 17,
+     "SortId": 7710017,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Barieer",
      "Rank": 1,
@@ -18238,7 +18239,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 34,
+     "SortId": 6610035,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18278,7 +18279,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 30,
+     "SortId": 6610031,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18319,7 +18320,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 31,
+     "SortId": 6610032,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18360,7 +18361,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 32,
+     "SortId": 6610033,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18401,7 +18402,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 21,
+     "SortId": 6610022,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18442,7 +18443,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 29,
+     "SortId": 6610030,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18483,7 +18484,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 33,
+     "SortId": 6610034,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18523,7 +18524,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 26,
+     "SortId": 6610027,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18564,7 +18565,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 27,
+     "SortId": 6610028,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18605,7 +18606,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 37,
+     "SortId": 6610038,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18645,7 +18646,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 23,
+     "SortId": 6610024,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18685,7 +18686,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 20,
+     "SortId": 6610021,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18725,7 +18726,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 28,
+     "SortId": 6610029,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18765,7 +18766,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 35,
+     "SortId": 6610036,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18805,7 +18806,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 22,
+     "SortId": 6610023,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Stone",
      "Rank": 1,
@@ -18845,7 +18846,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 24,
+     "SortId": 8810024,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -18885,7 +18886,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 20,
+     "SortId": 8810020,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -18925,7 +18926,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 16,
+     "SortId": 8810016,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -18965,7 +18966,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 15,
+     "SortId": 8810015,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -19004,7 +19005,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 94,
+     "SortId": 8850094,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -19049,7 +19050,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 3,
+     "SortId": 9900003,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "EfficiencEnhancement",
      "Rank": 1,
@@ -19099,7 +19100,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 25,
+     "SortId": 30025,
      "TypeB": "EPalBuildObjectTypeB::Prod_Resource",
      "TypeUIDisplay": "Deforest_Mining",
      "Rank": 1,
@@ -19154,7 +19155,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 7,
+     "SortId": 8800007,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Desk",
      "Rank": 1,
@@ -19194,7 +19195,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 6,
+     "SortId": 8800006,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Desk",
      "Rank": 1,
@@ -19244,7 +19245,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 2,
+     "SortId": 8800002,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Desk",
      "Rank": 1,
@@ -19289,7 +19290,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 3,
+     "SortId": 8800003,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Desk",
      "Rank": 1,
@@ -19328,7 +19329,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 81,
+     "SortId": 8850081,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -19378,7 +19379,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 9,
+     "SortId": 8800009,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Desk",
      "Rank": 1,
@@ -19423,7 +19424,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 90,
+     "SortId": 8850090,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -19478,7 +19479,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 10,
+     "SortId": 8800010,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Desk",
      "Rank": 1,
@@ -19528,7 +19529,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 11,
+     "SortId": 8800011,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Desk",
      "Rank": 1,
@@ -19617,7 +19618,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 1,
+     "SortId": 8800001,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Desk",
      "Rank": 1,
@@ -19657,7 +19658,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Storage",
-     "SortId": 29,
+     "SortId": 2210029,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "StorageFurniture",
      "Rank": 1,
@@ -19703,7 +19704,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 107,
+     "SortId": 8850114,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -19747,7 +19748,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 99,
+     "SortId": 8850099,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -19791,7 +19792,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 91,
+     "SortId": 8850091,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -19841,7 +19842,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 92,
+     "SortId": 8850092,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -19885,7 +19886,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 8,
+     "SortId": 9900008,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "EfficiencEnhancement",
      "Rank": 1,
@@ -19980,7 +19981,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 125,
+     "SortId": 8850132,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -20021,7 +20022,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 85,
+     "SortId": 8850085,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -20065,7 +20066,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 116,
+     "SortId": 8850123,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -20104,7 +20105,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 117,
+     "SortId": 8850124,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -20148,7 +20149,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 118,
+     "SortId": 8850125,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -20192,7 +20193,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 119,
+     "SortId": 8850126,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -20231,7 +20232,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 120,
+     "SortId": 8850127,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -20270,7 +20271,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 108,
+     "SortId": 8850115,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -20309,7 +20310,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 109,
+     "SortId": 8850116,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -20348,7 +20349,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 110,
+     "SortId": 8850117,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -20387,7 +20388,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 111,
+     "SortId": 8850118,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -20431,7 +20432,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 112,
+     "SortId": 8850119,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -20470,7 +20471,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 113,
+     "SortId": 8850120,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -20509,7 +20510,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 114,
+     "SortId": 8850121,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -20548,7 +20549,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 115,
+     "SortId": 8850122,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -20587,7 +20588,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 7,
+     "SortId": 9900007,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "EfficiencEnhancement",
      "Rank": 1,
@@ -20637,7 +20638,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 1,
+     "SortId": 7700001,
      "TypeB": "EPalBuildObjectTypeB::Infra_Defense",
      "TypeUIDisplay": "Interception",
      "Rank": 1,
@@ -20675,7 +20676,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 2,
+     "SortId": 7700002,
      "TypeB": "EPalBuildObjectTypeB::Infra_Defense",
      "TypeUIDisplay": "Interception",
      "Rank": 1,
@@ -20713,7 +20714,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 3,
+     "SortId": 7700003,
      "TypeB": "EPalBuildObjectTypeB::Infra_Defense",
      "TypeUIDisplay": "Interception",
      "Rank": 1,
@@ -20756,7 +20757,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 4,
+     "SortId": 7700004,
      "TypeB": "EPalBuildObjectTypeB::Infra_Defense",
      "TypeUIDisplay": "Interception",
      "Rank": 1,
@@ -20799,7 +20800,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 5,
+     "SortId": 7700005,
      "TypeB": "EPalBuildObjectTypeB::Infra_Defense",
      "TypeUIDisplay": "Interception",
      "Rank": 1,
@@ -20842,7 +20843,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 12,
+     "SortId": 7700012,
      "TypeB": "EPalBuildObjectTypeB::Infra_Defense",
      "TypeUIDisplay": "Interception",
      "Rank": 1,
@@ -20924,7 +20925,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 16,
+     "SortId": 9910016,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Other",
      "Rank": 1,
@@ -20964,7 +20965,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 15,
+     "SortId": 5510015,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "WallHanging",
      "Rank": 1,
@@ -21011,7 +21012,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Light",
-     "SortId": 17,
+     "SortId": 5510017,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "WallHanging",
      "Rank": 1,
@@ -21065,7 +21066,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Product",
-     "SortId": 15,
+     "SortId": 20015,
      "TypeB": "EPalBuildObjectTypeB::Prod_Craft",
      "TypeUIDisplay": "Weapon",
      "Rank": 1,
@@ -21119,7 +21120,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 121,
+     "SortId": 8850128,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -21167,7 +21168,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 18,
+     "SortId": 9910018,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Other",
      "Rank": 1,
@@ -21215,7 +21216,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 18,
+     "SortId": 6600018,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -21256,7 +21257,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Defense",
-     "SortId": 16,
+     "SortId": 7710016,
      "TypeB": "EPalBuildObjectTypeB::Other",
      "TypeUIDisplay": "Barieer",
      "Rank": 1,
@@ -21296,7 +21297,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 10,
+     "SortId": 6600010,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -21337,7 +21338,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 6,
+     "SortId": 6600006,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -21378,7 +21379,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 7,
+     "SortId": 6600007,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -21419,7 +21420,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 3,
+     "SortId": 6600003,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -21460,7 +21461,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 122,
+     "SortId": 8850129,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -21507,7 +21508,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 5,
+     "SortId": 6600005,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -21548,7 +21549,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 4,
+     "SortId": 6600004,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -21629,7 +21630,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 14,
+     "SortId": 6600014,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -21670,7 +21671,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 11,
+     "SortId": 6600011,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -21711,7 +21712,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 12,
+     "SortId": 6600012,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -21752,7 +21753,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 1,
+     "SortId": 6600001,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -21793,7 +21794,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 9,
+     "SortId": 6600009,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -21834,7 +21835,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 13,
+     "SortId": 6600013,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -21875,7 +21876,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 17,
+     "SortId": 6600017,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -21956,7 +21957,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 19,
+     "SortId": 6600020,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -21997,7 +21998,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 8,
+     "SortId": 6600008,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -22038,7 +22039,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 15,
+     "SortId": 6600015,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -22079,7 +22080,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Foundation",
-     "SortId": 2,
+     "SortId": 6600002,
      "TypeB": "EPalBuildObjectTypeB::Found_Basic",
      "TypeUIDisplay": "Wood",
      "Rank": 1,
@@ -22173,7 +22174,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Other",
-     "SortId": 11,
+     "SortId": 9900011,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "EfficiencEnhancement",
      "Rank": 1,
@@ -22223,7 +22224,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 133,
+     "SortId": 8850151,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Ornament",
      "Rank": 1,
@@ -22265,7 +22266,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 31,
+     "SortId": 8810031,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,
@@ -22311,7 +22312,7 @@
     },
     "DT_BuildObjectDataTable": {
      "TypeA": "EPalBuildObjectTypeA::Furniture",
-     "SortId": 30,
+     "SortId": 8810030,
      "TypeB": "EPalBuildObjectTypeB::Infra_Environment",
      "TypeUIDisplay": "Chair",
      "Rank": 1,

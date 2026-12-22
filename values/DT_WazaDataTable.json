@@ -196,7 +196,7 @@
   "Strength": "Medium"
  },
  "NewRow_88": {
-  "WazaType": "Unique_BluePlatypus_Toboggan",
+  "WazaType": "SpecialCutter",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -647,7 +647,7 @@
   "Strength": "None"
  },
  "NewRow_41": {
-  "WazaType": "Unique_NaughtyCat_CatPress",
+  "WazaType": "Unique_ThunderDragonMan_ThunderSwordAttack",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -769,7 +769,7 @@
   "Strength": "Medium"
  },
  "NewRow_55": {
-  "WazaType": "Unique_SakuraSaurus_SideTackle",
+  "WazaType": "Unique_WeaselDragon_FlyingTackle",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -957,7 +957,7 @@
   "Strength": "None"
  },
  "NewRow_96": {
-  "WazaType": "Unique_SaintCentaur_OneSpearRushes",
+  "WazaType": "Unique_Yeti_Grass_GrassBall",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -1102,7 +1102,7 @@
   "Strength": "None"
  },
  "NewRow_5": {
-  "WazaType": "WindCutter",
+  "WazaType": "HealingTree",
   "Element": "Leaf",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -1130,7 +1130,7 @@
   "Strength": "None"
  },
  "NewRow_22": {
-  "WazaType": "SeedMachinegun",
+  "WazaType": "ThunderBall",
   "Element": "Leaf",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -1191,7 +1191,7 @@
   "Strength": "None"
  },
  "NewRow_9": {
-  "WazaType": "SpecialCutter",
+  "WazaType": "ThreeThunder",
   "Element": "Leaf",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -1219,7 +1219,7 @@
   "Strength": "Medium"
  },
  "NewRow_31": {
-  "WazaType": "SeedMine",
+  "WazaType": "LineThunder",
   "Element": "Leaf",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -1275,7 +1275,7 @@
   "Strength": "None"
  },
  "NewRow_54": {
-  "WazaType": "Unique_QueenBee_SpinLance",
+  "WazaType": "SpreadPulse",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -1308,7 +1308,7 @@
   "Strength": "None"
  },
  "NewRow_74": {
-  "WazaType": "GrassTornado",
+  "WazaType": "Unique_QueenBee_SpinLance",
   "Element": "Leaf",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -1369,7 +1369,7 @@
   "Strength": "None"
  },
  "NewRow_82": {
-  "WazaType": "RootAttack",
+  "WazaType": "CrossThunder",
   "Element": "Leaf",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -1402,7 +1402,7 @@
   "Strength": "Medium"
  },
  "NewRow_112": {
-  "WazaType": "SolarBeam",
+  "WazaType": "ThunderRain",
   "Element": "Leaf",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -1430,7 +1430,7 @@
   "Strength": "Strong"
  },
  "NewRow_2": {
-  "WazaType": "SnowStorm",
+  "WazaType": "MudShot",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -1486,7 +1486,7 @@
   "Strength": "None"
  },
  "NewRow_11": {
-  "WazaType": "IceMissile",
+  "WazaType": "ThrowRock",
   "Element": "Ice",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -1514,7 +1514,7 @@
   "Strength": "Weak"
  },
  "NewRow_40": {
-  "WazaType": "IceBlade",
+  "WazaType": "Unique_DrillGame_ShellAttack",
   "Element": "Ice",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -1542,7 +1542,7 @@
   "Strength": "Weak"
  },
  "NewRow_48": {
-  "WazaType": "Unique_IceDeer_IceHorn",
+  "WazaType": "Unique_RedArmorBird_TriplePeck",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -1575,7 +1575,7 @@
   "Strength": "None"
  },
  "NewRow_50": {
-  "WazaType": "BlizzardLance",
+  "WazaType": "RockLance",
   "Element": "Ice",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -1608,7 +1608,7 @@
   "Strength": "Medium"
  },
  "NewRow_66": {
-  "WazaType": "Unique_CaptainPenguin_BodySlide",
+  "WazaType": "Unique_BirdDragon_Ice_IceBreath",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -1641,7 +1641,7 @@
   "Strength": "None"
  },
  "NewRow_80": {
-  "WazaType": "FrostBreath",
+  "WazaType": "DarkPulse",
   "Element": "Ice",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -1669,7 +1669,7 @@
   "Strength": "Medium"
  },
  "NewRow_93": {
-  "WazaType": "Unique_VolcanicMonster_Ice_IceAttack",
+  "WazaType": "Unique_KingBahamut_ArmSmash",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -1702,7 +1702,7 @@
   "Strength": "None"
  },
  "NewRow_95": {
-  "WazaType": "Unique_IceHorse_IceBladeAttack",
+  "WazaType": "Unique_Deer_Ground_DirtyHorn",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -1735,7 +1735,7 @@
   "Strength": "None"
  },
  "NewRow_98": {
-  "WazaType": "IcicleThrow",
+  "WazaType": "StoneShotgun",
   "Element": "Ice",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -1880,7 +1880,7 @@
   "Strength": "Weak"
  },
  "NewRow_81": {
-  "WazaType": "Unique_Ronin_Iai",
+  "WazaType": "Unique_VolcanicMonster_Ice_IceAttack",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -2185,12 +2185,12 @@
   "SpecialAttackRateInfos": [],
   "bIsWeaponDamage": false,
   "WazaCustomExecuteConditions": [],
-  "bIsExplosionDamage": false,
+  "bIsExplosionDamage": true,
   "DisabledData": false,
   "Strength": "Strong"
  },
  "NewRow_72": {
-  "WazaType": "CrossThunder",
+  "WazaType": "Unique_ElecPanda_ElecScratch",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -2218,7 +2218,7 @@
   "Strength": "None"
  },
  "NewRow_97": {
-  "WazaType": "ThunderRain",
+  "WazaType": "LockonLaser",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -2251,7 +2251,7 @@
   "Strength": "Strong"
  },
  "NewRow_14": {
-  "WazaType": "SpreadPulse",
+  "WazaType": "IceMissile",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -2279,7 +2279,7 @@
   "Strength": "Weak"
  },
  "NewRow_20": {
-  "WazaType": "Funnel_RaijinDaughter",
+  "WazaType": "PoisonFog",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -2307,7 +2307,7 @@
   "Strength": "None"
  },
  "NewRow_16": {
-  "WazaType": "ElecWave",
+  "WazaType": "Unique_FlowerDinosaur_Electric_ThunderWhip",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -2340,7 +2340,7 @@
   "Strength": "Weak"
  },
  "NewRow_24": {
-  "WazaType": "ThunderBall",
+  "WazaType": "LightningStrike",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -2368,7 +2368,7 @@
   "Strength": "Weak"
  },
  "NewRow_37": {
-  "WazaType": "ThunderFunnel",
+  "WazaType": "Unique_ThunderDog_BiteV2",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -2396,7 +2396,7 @@
   "Strength": "Weak"
  },
  "NewRow_52": {
-  "WazaType": "LockonLaser",
+  "WazaType": "BlizzardLance",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -2424,7 +2424,7 @@
   "Strength": "Medium"
  },
  "NewRow_60": {
-  "WazaType": "Unique_ElecPanda_ElecScratch",
+  "WazaType": "IceBlade",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -2457,7 +2457,7 @@
   "Strength": "None"
  },
  "NewRow_67": {
-  "WazaType": "LineThunder",
+  "WazaType": "ThunderSpear",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -2485,7 +2485,7 @@
   "Strength": "Medium"
  },
  "NewRow_116": {
-  "WazaType": "Unique_GrassPanda_Electric_ElectricPunch",
+  "WazaType": "Unique_FeatherOstrich_Tossin",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -2518,7 +2518,7 @@
   "Strength": "None"
  },
  "NewRow_79": {
-  "WazaType": "ThreeThunder",
+  "WazaType": "Unique_Kirin_LightningTackle",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -2551,7 +2551,7 @@
   "Strength": "Medium"
  },
  "NewRow_90": {
-  "WazaType": "Unique_Kirin_LightningTackle",
+  "WazaType": "Unique_IceHorse_IceBladeAttack",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -2584,7 +2584,7 @@
   "Strength": "None"
  },
  "NewRow_92": {
-  "WazaType": "Unique_ThunderDragonMan_ThunderSwordAttack",
+  "WazaType": "Unique_WhiteTiger_IceScratch",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -2612,7 +2612,7 @@
   "Strength": "None"
  },
  "NewRow_102": {
-  "WazaType": "LightningStrike",
+  "WazaType": "SnowStorm",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -2645,7 +2645,7 @@
   "Strength": "Strong"
  },
  "NewRow_110": {
-  "WazaType": "Thunderbolt",
+  "WazaType": "Unique_ThunderDog_Bite",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -2673,7 +2673,7 @@
   "Strength": "Strong"
  },
  "NewRow_12": {
-  "WazaType": "MudShot",
+  "WazaType": "ShadowBall",
   "Element": "Earth",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -2701,7 +2701,7 @@
   "Strength": "Weak"
  },
  "NewRow_29": {
-  "WazaType": "StoneShotgun",
+  "WazaType": "Psychokinesis",
   "Element": "Earth",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -2729,7 +2729,7 @@
   "Strength": "Weak"
  },
  "NewRow_47": {
-  "WazaType": "Unique_DrillGame_ShellAttack",
+  "WazaType": "PoisonShot",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -2767,7 +2767,7 @@
   "Strength": "None"
  },
  "NewRow_33": {
-  "WazaType": "ThrowRock",
+  "WazaType": "DarkLaser",
   "Element": "Earth",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -2828,7 +2828,7 @@
   "Strength": "None"
  },
  "NewRow_73": {
-  "WazaType": "SandTornado",
+  "WazaType": "Unique_GoldenHorse_BiteV2",
   "Element": "Earth",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -2988,7 +2988,7 @@
   "Strength": "None"
  },
  "NewRow_108": {
-  "WazaType": "RockLance",
+  "WazaType": "DarkWave",
   "Element": "Earth",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3021,7 +3021,7 @@
   "Strength": "Strong"
  },
  "NewRow_13": {
-  "WazaType": "DragonCanon",
+  "WazaType": "BeamSlicer",
   "Element": "Dragon",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3049,7 +3049,7 @@
   "Strength": "Weak"
  },
  "NewRow_36": {
-  "WazaType": "DragonWave",
+  "WazaType": "DiamondFall",
   "Element": "Dragon",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3077,7 +3077,7 @@
   "Strength": "Medium"
  },
  "NewRow_57": {
-  "WazaType": "DragonBreath",
+  "WazaType": "FrostBreath",
   "Element": "Dragon",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3105,7 +3105,7 @@
   "Strength": "Medium"
  },
  "NewRow_61": {
-  "WazaType": "Unique_FairyDragon_FairyTornado",
+  "WazaType": "Commet",
   "Element": "Dragon",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -3138,7 +3138,7 @@
   "Strength": "None"
  },
  "NewRow_104": {
-  "WazaType": "Unique_JetDragon_JumpBeam",
+  "WazaType": "Unique_BlackCentaur_TwoSpearRushes",
   "Element": "Dragon",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -3166,7 +3166,7 @@
   "Strength": "None"
  },
  "NewRow_109": {
-  "WazaType": "DragonMeteor",
+  "WazaType": "Tremor",
   "Element": "Dragon",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3194,7 +3194,7 @@
   "Strength": "Strong"
  },
  "NewRow_0": {
-  "WazaType": "PoisonFog",
+  "WazaType": "RootLance",
   "Element": "Dark",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3227,7 +3227,7 @@
   "Strength": "Weak"
  },
  "NewRow_8": {
-  "WazaType": "Funnel_DreamDemon",
+  "WazaType": "DarkBall",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -3255,7 +3255,7 @@
   "Strength": "None"
  },
  "NewRow_18": {
-  "WazaType": "PoisonShot",
+  "WazaType": "Unique_BlackPuppy_BiteV2",
   "Element": "Dark",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3283,7 +3283,7 @@
   "Strength": "Weak"
  },
  "NewRow_27": {
-  "WazaType": "DarkBall",
+  "WazaType": "HolyBlast",
   "Element": "Dark",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3311,7 +3311,7 @@
   "Strength": "Weak"
  },
  "NewRow_34": {
-  "WazaType": "DarkWave",
+  "WazaType": "Unique_AmaterasuWolf_Dark_Bite",
   "Element": "Dark",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3344,7 +3344,7 @@
   "Strength": "Medium"
  },
  "NewRow_39": {
-  "WazaType": "Unique_DarkCrow_TelePoke",
+  "WazaType": "DragonWave",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -3405,7 +3405,7 @@
   "Strength": "None"
  },
  "NewRow_68": {
-  "WazaType": "GhostFlame",
+  "WazaType": "DragonMeteor",
   "Element": "Dark",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3433,7 +3433,7 @@
   "Strength": "Weak"
  },
  "NewRow_71": {
-  "WazaType": "Unique_FireKirin_Dark_DarkTossin",
+  "WazaType": "Unique_MoonQueen_MoonBlade",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -3466,7 +3466,7 @@
   "Strength": "None"
  },
  "NewRow_84": {
-  "WazaType": "ShadowBall",
+  "WazaType": "Unique_AmaterasuWolf_Dark_BiteV2",
   "Element": "Dark",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3494,7 +3494,7 @@
   "Strength": "Strong"
  },
  "NewRow_94": {
-  "WazaType": "Psychokinesis",
+  "WazaType": "Unique_BlackPuppy_Bite",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -3527,7 +3527,7 @@
   "Strength": "Strong"
  },
  "NewRow_115": {
-  "WazaType": "Unique_BlackCentaur_TwoSpearRushes",
+  "WazaType": "Unique_SaintCentaur_OneSpearRushes",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -3560,7 +3560,7 @@
   "Strength": "None"
  },
  "NewRow_106": {
-  "WazaType": "DarkLaser",
+  "WazaType": "Unique_IceHorse_Dark_DarkBladeAttack",
   "Element": "Dark",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3588,7 +3588,7 @@
   "Strength": "Strong"
  },
  "NewRow_103": {
-  "WazaType": "Unique_BlackGriffon_TackleLaser",
+  "WazaType": "Unique_Umihebi_WindingTackle",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -3616,7 +3616,7 @@
   "Strength": "None"
  },
  "NewRow_117": {
-  "WazaType": "DarkLegion",
+  "WazaType": "LineGeyser",
   "Element": "Dark",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3644,7 +3644,7 @@
   "Strength": "Strong"
  },
  "NewRow_119": {
-  "WazaType": "Unique_WeaselDragon_FlyingTackle",
+  "WazaType": "Unique_NightLady_WarpBeam",
   "Element": "Dragon",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -3677,7 +3677,7 @@
   "Strength": "None"
  },
  "NewRow_120": {
-  "WazaType": "Tremor",
+  "WazaType": "DarkArrow",
   "Element": "Earth",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3710,7 +3710,7 @@
   "Strength": "Strong"
  },
  "NewRow_121": {
-  "WazaType": "DiamondFall",
+  "WazaType": "Apocalypse",
   "Element": "Ice",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3738,7 +3738,7 @@
   "Strength": "Strong"
  },
  "NewRow_122": {
-  "WazaType": "BeamSlicer",
+  "WazaType": "StarMine",
   "Element": "Dragon",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3766,7 +3766,7 @@
   "Strength": "Strong"
  },
  "NewRow_123": {
-  "WazaType": "Unique_NightLady_WarpBeam",
+  "WazaType": "Unique_DarkAlien_JumpScractch",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -3803,7 +3803,7 @@
   "Strength": "None"
  },
  "NewRow_124": {
-  "WazaType": "Unique_NightLady_FlameNightmare",
+  "WazaType": "Unique_ThunderDragonMan_NumerousSwordAttack",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -3845,7 +3845,7 @@
   "Strength": "None"
  },
  "NewRow_125": {
-  "WazaType": "Commet",
+  "WazaType": "AirBlade",
   "Element": "Dragon",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3873,7 +3873,7 @@
   "Strength": "Medium"
  },
  "NewRow_126": {
-  "WazaType": "DarkPulse",
+  "WazaType": "ThunderStorm",
   "Element": "Dark",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3901,7 +3901,7 @@
   "Strength": "Weak"
  },
  "NewRow_127": {
-  "WazaType": "DarkCanon",
+  "WazaType": "WallSplash",
   "Element": "Dark",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3929,7 +3929,7 @@
   "Strength": "Weak"
  },
  "NewRow_128": {
-  "WazaType": "DarkArrow",
+  "WazaType": "TriSpark",
   "Element": "Dark",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3957,7 +3957,7 @@
   "Strength": "Medium"
  },
  "NewRow_130": {
-  "WazaType": "Apocalypse",
+  "WazaType": "SandTwister",
   "Element": "Dark",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -3990,7 +3990,7 @@
   "Strength": "Strong"
  },
  "NewRow_131": {
-  "WazaType": "Unique_NightLady_WarpBeam_Straight",
+  "WazaType": "Unique_SifuDog_Counter",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -4027,7 +4027,7 @@
   "Strength": "None"
  },
  "NewRow_132": {
-  "WazaType": "Unique_DarkScorpion_Pierce",
+  "WazaType": "Unique_SoldierBee_NeedleLance",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -4060,7 +4060,7 @@
   "Strength": "None"
  },
  "NewRow_133": {
-  "WazaType": "StarMine",
+  "WazaType": "IcicleLine",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -4088,7 +4088,7 @@
   "Strength": "Strong"
  },
  "NewRow_134": {
-  "WazaType": "Unique_FeatherOstrich_Tossin",
+  "WazaType": "Unique_BlackGriffon_TackleLaser2",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -4121,7 +4121,7 @@
   "Strength": "None"
  },
  "NewRow_135": {
-  "WazaType": "RootLance",
+  "WazaType": "BlastCanon",
   "Element": "Leaf",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -4154,7 +4154,7 @@
   "Strength": "Medium"
  },
  "NewRow_136": {
-  "WazaType": "Unique_ThunderDragonMan_NumerousSwordAttack",
+  "WazaType": "Unique_DarkMechaDragon_ConvergentBeam",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -4182,7 +4182,7 @@
   "Strength": "None"
  },
  "NewRow_137": {
-  "WazaType": "Unique_KingBahamut_AirCrash",
+  "WazaType": "Unique_CaptainPenguin_BodySlide",
   "Element": "Dragon",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -4219,7 +4219,7 @@
   "Strength": "None"
  },
  "NewRow_138": {
-  "WazaType": "LineGeyser",
+  "WazaType": "ChargeCanon",
   "Element": "Water",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -4247,7 +4247,7 @@
   "Strength": "Strong"
  },
  "NewRow_139": {
-  "WazaType": "ChargeCanon",
+  "WazaType": "RaidCutter",
   "Element": "Dragon",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -4275,7 +4275,7 @@
   "Strength": "None"
  },
  "NewRow_140": {
-  "WazaType": "Unique_KingBahamut_ArmSmash",
+  "WazaType": "Unique_LilyQueen_LilyHealing_Boss",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -4317,7 +4317,7 @@
   "Strength": "None"
  },
  "NewRow_141": {
-  "WazaType": "Unique_WingGolem_RoundCutter",
+  "WazaType": "Unique_LilyQueen_WindBarrier",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -4345,7 +4345,7 @@
   "Strength": "None"
  },
  "NewRow_142": {
-  "WazaType": "BlastCanon",
+  "WazaType": "IceAge",
   "Element": "Dragon",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -4373,7 +4373,7 @@
   "Strength": "None"
  },
  "NewRow_143": {
-  "WazaType": "ThreeCommet",
+  "WazaType": "IciclePierce",
   "Element": "Dragon",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -4401,7 +4401,7 @@
   "Strength": "Strong"
  },
  "NewRow_144": {
-  "WazaType": "CommetRain",
+  "WazaType": "DoubleIcicleThrow",
   "Element": "Dragon",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -4457,7 +4457,7 @@
   "Strength": "Strong"
  },
  "NewRow_146": {
-  "WazaType": "Unique_ElecPanda_GatlingAttack",
+  "WazaType": "Unique_DarkMechaDragon_FunnelLaser",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -4485,7 +4485,7 @@
   "Strength": "None"
  },
  "NewRow_147": {
-  "WazaType": "Unique_LilyQueen_LilyHealing",
+  "WazaType": "Unique_DarkMechaDragon_BeamSlash",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -4518,7 +4518,7 @@
   "Strength": "None"
  },
  "NewRow_148": {
-  "WazaType": "HolyBlast",
+  "WazaType": "CommetRain",
   "Element": "Normal",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -4546,7 +4546,7 @@
   "Strength": "Strong"
  },
  "NewRow_149": {
-  "WazaType": "Unique_DarkAlien_JumpScractch",
+  "WazaType": "Unique_MoonQueen_IceMoonBlade",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -4579,7 +4579,7 @@
   "Strength": "None"
  },
  "NewRow_150": {
-  "WazaType": "Unique_MoonQueen_MoonBeam",
+  "WazaType": "Unique_ElecPanda_GatlingAttack",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -4640,7 +4640,7 @@
   "Strength": "Medium"
  },
  "NewRow_152": {
-  "WazaType": "AirBlade",
+  "WazaType": "ThreeCommet",
   "Element": "Normal",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -4668,7 +4668,7 @@
   "Strength": "Medium"
  },
  "NewRow_153": {
-  "WazaType": "Unique_MoonQueen_MoonBlade",
+  "WazaType": "Unique_LilyQueen_LilyHealing",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -4696,7 +4696,7 @@
   "Strength": "None"
  },
  "NewRow_154": {
-  "WazaType": "Unique_SifuDog_Counter",
+  "WazaType": "Unique_DarkMechaDragon_SetFunnel",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -4724,7 +4724,7 @@
   "Strength": "None"
  },
  "NewRow_155": {
-  "WazaType": "WallSplash",
+  "WazaType": "RangeThunder",
   "Element": "Water",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -4757,7 +4757,7 @@
   "Strength": "Medium"
  },
  "NewRow_156": {
-  "WazaType": "TriSpark",
+  "WazaType": "Railbolt",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -4785,7 +4785,7 @@
   "Strength": "Medium"
  },
  "NewRow_157": {
-  "WazaType": "ThunderStorm",
+  "WazaType": "ShokeiLaser",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -4818,7 +4818,7 @@
   "Strength": "Strong"
  },
  "NewRow_158": {
-  "WazaType": "Unique_ScorpionMan_Uppercut",
+  "WazaType": "Unique_Horus_PerfectStorm",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -4879,7 +4879,7 @@
   "Strength": "Medium"
  },
  "NewRow_160": {
-  "WazaType": "SandTwister",
+  "WazaType": "BubbleShower",
   "Element": "Earth",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -4912,7 +4912,7 @@
   "Strength": "Medium"
  },
  "NewRow_161": {
-  "WazaType": "RangeThunder",
+  "WazaType": "WindEdge",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -4945,7 +4945,7 @@
   "Strength": "Strong"
  },
  "NewRow_162": {
-  "WazaType": "Railbolt",
+  "WazaType": "FlareTwister",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -4973,7 +4973,7 @@
   "Strength": "Strong"
  },
  "NewRow_163": {
-  "WazaType": "ShokeiLaser",
+  "WazaType": "TrisRing",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -5001,7 +5001,7 @@
   "Strength": "Strong"
  },
  "NewRow_164": {
-  "WazaType": "BubbleShower",
+  "WazaType": "Unique_BirdDragon_FireBreath",
   "Element": "Dark",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -5034,7 +5034,7 @@
   "Strength": "None"
  },
  "NewRow_165": {
-  "WazaType": "WaterBalloon",
+  "WazaType": "Unique_BlackMetalDragon_FirePunch",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -5062,7 +5062,7 @@
   "Strength": "Strong"
  },
  "NewRow_167": {
-  "WazaType": "IciclePierce",
+  "WazaType": "Unique_DarkScorpion_Pierce",
   "Element": "Ice",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -5090,7 +5090,7 @@
   "Strength": "Medium"
  },
  "NewRow_168": {
-  "WazaType": "DoubleIcicleThrow",
+  "WazaType": "Unique_GhostBeast_Tossin",
   "Element": "Ice",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -5118,7 +5118,7 @@
   "Strength": "Medium"
  },
  "NewRow_169": {
-  "WazaType": "IceAge",
+  "WazaType": "Unique_JetDragon_JumpBeam",
   "Element": "Ice",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -5151,7 +5151,7 @@
   "Strength": "Medium"
  },
  "NewRow_170": {
-  "WazaType": "RaidCutter",
+  "WazaType": "Unique_ThunderBird_ThunderStorm",
   "Element": "Leaf",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -5179,7 +5179,7 @@
   "Strength": "Strong"
  },
  "NewRow_171": {
-  "WazaType": "WindEdge",
+  "WazaType": "Unique_Yeti_SnowBall",
   "Element": "Leaf",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -5207,7 +5207,7 @@
   "Strength": "Strong"
  },
  "NewRow_174": {
-  "WazaType": "FlareTwister",
+  "WazaType": "Unique_NaughtyCat_CatPress",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -5240,7 +5240,7 @@
   "Strength": "None"
  },
  "NewRow_176": {
-  "WazaType": "Unique_Horus_PerfectStorm",
+  "WazaType": "Unique_PurpleSpider_SpiderRaid",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -5273,7 +5273,7 @@
   "Strength": "None"
  },
  "NewRow_177": {
-  "WazaType": "Unique_BlackGriffon_TackleLaser2",
+  "WazaType": "Unique_MysteryMask_LifeSteal",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -5301,7 +5301,7 @@
   "Strength": "None"
  },
  "NewRow_178": {
-  "WazaType": "Unique_MoonQueen_IceMoonBlade",
+  "WazaType": "Unique_GrimGirl_BrutalMachete",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -5329,7 +5329,7 @@
   "Strength": "None"
  },
  "NewRow_179": {
-  "WazaType": "IcicleLine",
+  "WazaType": "WaterBalloon",
   "Element": "Ice",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -5362,7 +5362,7 @@
   "Strength": "Medium"
  },
  "NewRow_180": {
-  "WazaType": "Unique_Manticore_InfernoStrike",
+  "WazaType": "Unique_CaptainPenguin_Black_BodySlide_Electric",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -5395,7 +5395,7 @@
   "Strength": "None"
  },
  "NewRow_181": {
-  "WazaType": "Unique_ThunderBird_ThunderStorm",
+  "WazaType": "Unique_BlackGriffon_TackleLaser",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -5428,7 +5428,7 @@
   "Strength": "None"
  },
  "NewRow_182": {
-  "WazaType": "Unique_LilyQueen_WindBarrier",
+  "WazaType": "Unique_Umihebi_Fire_FireWindingTackle",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -5456,7 +5456,7 @@
   "Strength": "None"
  },
  "NewRow_183": {
-  "WazaType": "Unique_BlackMetalDragon_FirePunch",
+  "WazaType": "Unique_Manticore_InfernoStrike",
   "Element": "Dragon",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -5489,7 +5489,7 @@
   "Strength": "None"
  },
  "NewRow_184": {
-  "WazaType": "Unique_GrassRabbitMan_GrassRoundKick",
+  "WazaType": "Unique_LeafMomonga_SomerSault",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -5522,7 +5522,7 @@
   "Strength": "None"
  },
  "NewRow_185": {
-  "WazaType": "Unique_Yeti_SnowBall",
+  "WazaType": "Unique_SakuraSaurus_SideTackle",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -5555,7 +5555,7 @@
   "Strength": "None"
  },
  "NewRow_186": {
-  "WazaType": "Unique_Umihebi_WindingTackle",
+  "WazaType": "Unique_GrassPanda_Electric_ElectricPunch",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -5588,7 +5588,7 @@
   "Strength": "None"
  },
  "NewRow_187": {
-  "WazaType": "Unique_SoldierBee_NeedleLance",
+  "WazaType": "Unique_Ronin_Iai",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -5621,7 +5621,7 @@
   "Strength": "None"
  },
  "NewRow_188": {
-  "WazaType": "Unique_RedArmorBird_TriplePeck",
+  "WazaType": "Unique_IceCrocodile_SpitAttack",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -5654,7 +5654,7 @@
   "Strength": "None"
  },
  "NewRow_189": {
-  "WazaType": "Unique_ThunderDog_InazumaShorai",
+  "WazaType": "Unique_GrassRabbitMan_GrassRoundKick",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -5687,7 +5687,7 @@
   "Strength": "None"
  },
  "NewRow_190": {
-  "WazaType": "Unique_GhostBeast_Tossin",
+  "WazaType": "Unique_ThunderDog_InazumaShorai",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -5715,7 +5715,7 @@
   "Strength": "None"
  },
  "NewRow_191": {
-  "WazaType": "Unique_BirdDragon_FireBreath",
+  "WazaType": "Unique_KingBahamut_AirCrash",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -5748,7 +5748,7 @@
   "Strength": "None"
  },
  "NewRow_192": {
-  "WazaType": "Unique_WhiteTiger_IceScratch",
+  "WazaType": "Unique_NightLady_WarpBeam_Straight",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -5781,7 +5781,7 @@
   "Strength": "None"
  },
  "NewRow_193": {
-  "WazaType": "Unique_DarkMechaDragon_SetFunnel",
+  "WazaType": "Unique_SnowTigerBeastman_TrampleSlash",
   "Element": "Dragon",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -5809,7 +5809,7 @@
   "Strength": "None"
  },
  "NewRow_194": {
-  "WazaType": "Unique_DarkMechaDragon_FunnelLaser",
+  "WazaType": "Unique_WhiteShieldDragon_ShieldTackle",
   "Element": "Dragon",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -5846,7 +5846,7 @@
   "Strength": "None"
  },
  "NewRow_195": {
-  "WazaType": "Unique_DarkMechaDragon_ConvergentBeam",
+  "WazaType": "Unique_SnowTigerBeastman_SnowImpact",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -5883,7 +5883,7 @@
   "Strength": "None"
  },
  "NewRow_196": {
-  "WazaType": "Unique_DarkMechaDragon_BeamSlash",
+  "WazaType": "Unique_NightBlueHorse_DeathStep",
   "Element": "Dragon",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -5925,7 +5925,7 @@
   "Strength": "None"
  },
  "NewRow_197": {
-  "WazaType": "Unique_DarkMechaDragon_WarpComet",
+  "WazaType": "Unique_BlueThunderHorse_FlashDash",
   "Element": "Dragon",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -5962,7 +5962,7 @@
   "Strength": "None"
  },
  "NewRow_198": {
-  "WazaType": "Unique_BirdDragon_Ice_IceBreath",
+  "WazaType": "Unique_MoonQueen_MoonBeam",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -5995,7 +5995,7 @@
   "Strength": "None"
  },
  "NewRow_199": {
-  "WazaType": "Unique_Umihebi_Fire_FireWindingTackle",
+  "WazaType": "Unique_WhiteDeer_HolyPillar",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6028,7 +6028,7 @@
   "Strength": "None"
  },
  "NewRow_200": {
-  "WazaType": "PredatorWave",
+  "WazaType": "Unique_Kirin_Ice_IceTackle",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -6061,7 +6061,7 @@
   "Strength": "Strong"
  },
  "NewRow_201": {
-  "WazaType": "PredatorBeam",
+  "WazaType": "Unique_NightBlueHorse_Neutral_AirStep",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -6089,7 +6089,7 @@
   "Strength": "Strong"
  },
  "NewRow_202": {
-  "WazaType": "PredatorLockon",
+  "WazaType": "Unique_ThunderDog_Ice_KoriShorai",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -6117,7 +6117,7 @@
   "Strength": "Strong"
  },
  "NewRow_203": {
-  "WazaType": "Unique_WhiteTiger_Ground_IronScratch",
+  "WazaType": "Unique_GhostAnglerfish_SweepBait",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6150,7 +6150,7 @@
   "Strength": "None"
  },
  "NewRow_204": {
-  "WazaType": "Unique_FengyunDeeper_Electric_ThunderTempest",
+  "WazaType": "Unique_GhostAnglerfish_Fire_SweepBait_Fire",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6183,7 +6183,7 @@
   "Strength": "None"
  },
  "NewRow_205": {
-  "WazaType": "Unique_Werewolf_Ice_SnowScratch",
+  "WazaType": "Unique_PoseidonOrca_TorrentLaser",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6216,7 +6216,7 @@
   "Strength": "None"
  },
  "NewRow_206": {
-  "WazaType": "Unique_Horus_Water_AquaStorm",
+  "WazaType": "Unique_VolcanoDragon_VolcanicLaser",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6249,7 +6249,7 @@
   "Strength": "None"
  },
  "NewRow_207": {
-  "WazaType": "Unique_AmaterasuWolf_Dark_DarkCharge",
+  "WazaType": "Unique_VolcanoDragon_MagmaSpit",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6282,7 +6282,7 @@
   "Strength": "None"
  },
  "NewRow_210": {
-  "WazaType": "RockBeat",
+  "WazaType": "Unique_ScorpionMan_Erectric_UpperThunder",
   "Element": "Earth",
   "IgnoreRandomInherit": false,
   "Category": "Melee",
@@ -6315,7 +6315,7 @@
   "Strength": "None"
  },
  "NewRow_211": {
-  "WazaType": "Unique_Yeti_Grass_GrassBall",
+  "WazaType": "Unique_ScorpionMan_Uppercut",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6343,7 +6343,7 @@
   "Strength": "None"
  },
  "NewRow_212": {
-  "WazaType": "Unique_SnowTigerBeastman_SnowImpact",
+  "WazaType": "Unique_Horus_Water_AquaStorm",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6371,7 +6371,7 @@
   "Strength": "None"
  },
  "NewRow_213": {
-  "WazaType": "Unique_PurpleSpider_SpiderRaid",
+  "WazaType": "Unique_GoldenHorse_StoneDash",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6399,7 +6399,7 @@
   "Strength": "None"
  },
  "NewRow_214": {
-  "WazaType": "Unique_SnowTigerBeastman_TrampleSlash",
+  "WazaType": "Unique_Werewolf_Ice_SnowScratch",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6432,7 +6432,7 @@
   "Strength": "None"
  },
  "NewRow_215": {
-  "WazaType": "Unique_MysteryMask_LifeSteal",
+  "WazaType": "Unique_WhiteTiger_Ground_IronScratch",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6465,7 +6465,7 @@
   "Strength": "None"
  },
  "NewRow_216": {
-  "WazaType": "Unique_GrimGirl_BrutalMachete",
+  "WazaType": "Unique_FengyunDeeper_Electric_ThunderTempest",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6493,7 +6493,7 @@
   "Strength": "None"
  },
  "NewRow_217": {
-  "WazaType": "Unique_WhiteShieldDragon_ShieldTackle",
+  "WazaType": "Unique_AmaterasuWolf_Dark_DarkCharge",
   "Element": "Dragon",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6526,7 +6526,7 @@
   "Strength": "None"
  },
  "NewRow_218": {
-  "WazaType": "Unique_BlueThunderHorse_FlashDash",
+  "WazaType": "Unique_StuffedShark_HiddenWeapon",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6559,7 +6559,7 @@
   "Strength": "None"
  },
  "NewRow_219": {
-  "WazaType": "Unique_WhiteDeer_HolyPillar",
+  "WazaType": "Unique_Plesiosaur_LongBreath",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -6592,7 +6592,7 @@
   "Strength": "None"
  },
  "NewRow_220": {
-  "WazaType": "Unique_NightBlueHorse_DeathStep",
+  "WazaType": "Unique_OctopursGirl_InkJet",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6620,7 +6620,7 @@
   "Strength": "None"
  },
  "NewRow_221": {
-  "WazaType": "Unique_GoldenHorse_StoneDash",
+  "WazaType": "Unique_TropicalOstrich_DashKick",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6653,7 +6653,7 @@
   "Strength": "None"
  },
  "NewRow_222": {
-  "WazaType": "Funnel_RaijinDaughter_Water",
+  "WazaType": "DarkLegion",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -6681,7 +6681,7 @@
   "Strength": "None"
  },
  "NewRow_223": {
-  "WazaType": "BlueThunderHorse_PartnerSkill",
+  "WazaType": "Unique_Yakushima_EyeTossin",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -6831,7 +6831,7 @@
   "Strength": "None"
  },
  "NewRow_175": {
-  "WazaType": "CrossWind",
+  "WazaType": "ElecWave",
   "Element": "Leaf",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -6859,7 +6859,7 @@
   "Strength": "None"
  },
  "NewRow_166": {
-  "WazaType": "IceWall",
+  "WazaType": "Unique_ThunderDog_Ice_Bite",
   "Element": "Ice",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -6892,7 +6892,7 @@
   "Strength": "None"
  },
  "NewRow_225": {
-  "WazaType": "Unique_OctopursGirl_InkJet",
+  "WazaType": "Unique_Sekhmet_RollingScratch",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -6925,7 +6925,7 @@
   "Strength": "None"
  },
  "NewRow_226": {
-  "WazaType": "Unique_TentacleTurtle_HydroSpin",
+  "WazaType": "CrossWind",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -6953,7 +6953,7 @@
   "Strength": "None"
  },
  "NewRow_227": {
-  "WazaType": "Unique_LeafMomonga_SomerSault",
+  "WazaType": "Unique_WingGolem_RoundCutter",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -6981,7 +6981,7 @@
   "Strength": "None"
  },
  "NewRow_228": {
-  "WazaType": "Unique_IceNarwhal_JumpingHorn",
+  "WazaType": "Unique_Gorilla_Ground_EarthPunch",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7014,7 +7014,7 @@
   "Strength": "None"
  },
  "NewRow_229": {
-  "WazaType": "Unique_GhostAnglerfish_SweepBait",
+  "WazaType": "Unique_LegendDeer_BarrierRelease_Grass",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7047,7 +7047,7 @@
   "Strength": "None"
  },
  "NewRow_230": {
-  "WazaType": "Unique_StuffedShark_HiddenWeapon",
+  "WazaType": "Unique_Sekhmet_SomersaultScratch",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7075,7 +7075,7 @@
   "Strength": "None"
  },
  "NewRow_231": {
-  "WazaType": "GravityShot",
+  "WazaType": "DragonBreath",
   "Element": "Dark",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -7103,7 +7103,7 @@
   "Strength": "None"
  },
  "NewRow_232": {
-  "WazaType": "ThunderSpear",
+  "WazaType": "IcicleThrow",
   "Element": "Electricity",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -7131,7 +7131,7 @@
   "Strength": "None"
  },
  "NewRow_233": {
-  "WazaType": "ReflectiveShuriken",
+  "WazaType": "Thunderbolt",
   "Element": "Leaf",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -7159,7 +7159,7 @@
   "Strength": "None"
  },
  "NewRow_234": {
-  "WazaType": "HealingTree",
+  "WazaType": "ThunderFunnel",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7187,7 +7187,7 @@
   "Strength": "None"
  },
  "NewRow_235": {
-  "WazaType": "Unique_IceCrocodile_SpitAttack",
+  "WazaType": "Unique_NightLady_FlameNightmare",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7215,7 +7215,7 @@
   "Strength": "None"
  },
  "NewRow_236": {
-  "WazaType": "Unique_YakushimaBoss002_PhantasmalDeathray",
+  "WazaType": "EPalWazaID::__392",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7252,7 +7252,7 @@
   "Strength": "None"
  },
  "NewRow_237": {
-  "WazaType": "Unique_YakushimaBoss002_PhantasmalEye",
+  "WazaType": "Unique_YakushimaBoss002_2_PhantasmalDeathray",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7289,7 +7289,7 @@
   "Strength": "None"
  },
  "NewRow_238": {
-  "WazaType": "Unique_YakushimaBoss002_PhantasmalBolt",
+  "WazaType": "Unique_YakushimaBoss002_2_PhantasmalSphere",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7326,7 +7326,7 @@
   "Strength": "None"
  },
  "NewRow_239": {
-  "WazaType": "Unique_YakushimaBoss002_PhantasmalSphere",
+  "WazaType": "MAX",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7363,7 +7363,7 @@
   "Strength": "None"
  },
  "NewRow_240": {
-  "WazaType": "Unique_Yakushima_EyeTossin",
+  "WazaType": "Unique_YakushimaMonster003_BatCharge",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -7391,7 +7391,7 @@
   "Strength": "None"
  },
  "NewRow_241": {
-  "WazaType": "Unique_Yakushima_SummonServant",
+  "WazaType": "Unique_YakushimaMonster002_SwordCharge",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7419,7 +7419,7 @@
   "Strength": "None"
  },
  "NewRow_242": {
-  "WazaType": "Unique_GhostAnglerfish_Fire_SweepBait_Fire",
+  "WazaType": "Unique_LegendDeer_BarrierRelease_Water",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7461,7 +7461,7 @@
   "Strength": "None"
  },
  "NewRow_243": {
-  "WazaType": "Unique_CaptainPenguin_Black_BodySlide_Electric",
+  "WazaType": "Unique_FireKirin_Dark_DarkTossin",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7494,7 +7494,7 @@
   "Strength": "None"
  },
  "NewRow_244": {
-  "WazaType": "Unique_Plesiosaur_LongBreath",
+  "WazaType": "Unique_LegendDeer_WarpPillarBurst",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7522,7 +7522,7 @@
   "Strength": "None"
  },
  "NewRow_245": {
-  "WazaType": "Unique_TropicalOstrich_DashKick",
+  "WazaType": "Unique_LegendDeer_BarrierRelease_Normal",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -7555,7 +7555,7 @@
   "Strength": "None"
  },
  "NewRow_246": {
-  "WazaType": "Unique_Yakushima_MouthTossin",
+  "WazaType": "Unique_YakushimaBoss001_Green_PhantasmalBolt",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -7583,7 +7583,7 @@
   "Strength": "None"
  },
  "NewRow_247": {
-  "WazaType": "Unique_YakushimaBoss001_Green_PhantasmalBolt",
+  "WazaType": "Unique_YakushimaBoss001_Green_2_PhantasmalSphere",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7620,7 +7620,7 @@
   "Strength": "None"
  },
  "NewRow_248": {
-  "WazaType": "Unique_YakushimaBoss001_Green_PhantasmalEye",
+  "WazaType": "Unique_YakushimaBoss001_Green_2_PhantasmalDeathray",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7657,7 +7657,7 @@
   "Strength": "None"
  },
  "NewRow_249": {
-  "WazaType": "Unique_YakushimaBoss001_Green_PhantasmalSphere",
+  "WazaType": "Unique_YakushimaBoss002_2_PhantasmalBolt",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7694,7 +7694,7 @@
   "Strength": "None"
  },
  "NewRow_250": {
-  "WazaType": "Unique_YakushimaBoss001_Green_PhantasmalDeathray",
+  "WazaType": "Unique_YakushimaBoss002_2_PhantasmalEye",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7731,7 +7731,7 @@
   "Strength": "None"
  },
  "NewRow_251": {
-  "WazaType": "Unique_PoseidonOrca_TorrentLaser",
+  "WazaType": "Unique_LegendDeer_RadiantPurge",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -7759,7 +7759,7 @@
   "Strength": "None"
  },
  "NewRow_252": {
-  "WazaType": "Unique_YakushimaMonster001_SlimePress_Normal",
+  "WazaType": "Unique_YakushimaBoss001_Green_PhantasmalEye",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -7792,7 +7792,7 @@
   "Strength": "None"
  },
  "NewRow_253": {
-  "WazaType": "Unique_YakushimaMonster001_SlimePress_Leaf",
+  "WazaType": "Unique_YakushimaBoss001_Green_PhantasmalSphere",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -7825,7 +7825,7 @@
   "Strength": "None"
  },
  "NewRow_254": {
-  "WazaType": "Unique_YakushimaMonster001_SlimePress_Water",
+  "WazaType": "Unique_YakushimaBoss001_Green_PhantasmalDeathray",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -7858,7 +7858,7 @@
   "Strength": "None"
  },
  "NewRow_255": {
-  "WazaType": "Unique_YakushimaMonster001_SlimePress_Fire",
+  "WazaType": "Unique_YakushimaBoss002_PhantasmalBolt",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -7891,7 +7891,7 @@
   "Strength": "None"
  },
  "NewRow_256": {
-  "WazaType": "Unique_YakushimaMonster001_SlimePress_Dark",
+  "WazaType": "Unique_YakushimaBoss002_PhantasmalEye",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -7924,7 +7924,7 @@
   "Strength": "None"
  },
  "NewRow_257": {
-  "WazaType": "Unique_YakushimaMonster001_SlimePress_Rainbow",
+  "WazaType": "Unique_YakushimaBoss002_PhantasmalSphere",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -7957,7 +7957,7 @@
   "Strength": "None"
  },
  "NewRow_258": {
-  "WazaType": "Unique_YakushimaBoss001_Small_DemonEyeCharge",
+  "WazaType": "Unique_YakushimaBoss002_PhantasmalDeathray",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -7990,7 +7990,7 @@
   "Strength": "None"
  },
  "NewRow_259": {
-  "WazaType": "Unique_YakushimaMonster002_SwordCharge",
+  "WazaType": "Unique_YakushimaBoss001_Green_2_PhantasmalBolt",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -8023,7 +8023,7 @@
   "Strength": "None"
  },
  "NewRow_260": {
-  "WazaType": "Unique_YakushimaMonster003_BatCharge",
+  "WazaType": "Unique_YakushimaBoss001_Green_2_PhantasmalEye",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -8056,7 +8056,7 @@
   "Strength": "None"
  },
  "NewRow_261": {
-  "WazaType": "Unique_BluePlatypus_Toboggan_Fire",
+  "WazaType": "Unique_MummyPal_MummyAttack",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -8084,7 +8084,7 @@
   "Strength": "None"
  },
  "NewRow_262": {
-  "WazaType": "PoseidonOrca_PartnerSkill",
+  "WazaType": "Unique_YakushimaMonster001_SlimePress_Leaf",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -8112,7 +8112,7 @@
   "Strength": "None"
  },
  "NewRow_263": {
-  "WazaType": "PoseidonOrca_PartnerSkill_SpearBullet",
+  "WazaType": "Unique_YakushimaMonster001_SlimePress_Normal",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -8140,7 +8140,7 @@
   "Strength": "None"
  },
  "NewRow_264": {
-  "WazaType": "Human_Rolling",
+  "WazaType": "Unique_YakushimaMonster001_SlimePress_Rainbow",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -8168,7 +8168,7 @@
   "Strength": "None"
  },
  "NewRow_265": {
-  "WazaType": "Weapon_Use",
+  "WazaType": "Unique_YakushimaBoss001_Small_DemonEyeCharge",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -8196,7 +8196,7 @@
   "Strength": "None"
  },
  "NewRow_266": {
-  "WazaType": "Unique_FlowerDinosaur_Electric_ThunderWhip",
+  "WazaType": "Unique_IceNarwhal_JumpingHorn",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -8229,7 +8229,7 @@
   "Strength": "None"
  },
  "NewRow_267": {
-  "WazaType": "Unique_KingAlpaca_Ice_IcePress",
+  "WazaType": "Unique_GoldenHorse_Bite",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -8262,7 +8262,7 @@
   "Strength": "None"
  },
  "NewRow_268": {
-  "WazaType": "Unique_Baphomet_Dark_DarkKite",
+  "WazaType": "DragonCanon",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -8295,7 +8295,7 @@
   "Strength": "None"
  },
  "NewRow_269": {
-  "WazaType": "Unique_SakuraSaurus_Water_SplashTackle",
+  "WazaType": "ReflectiveShuriken",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -8328,7 +8328,7 @@
   "Strength": "None"
  },
  "NewRow_270": {
-  "WazaType": "Unique_Deer_Ground_DirtyHorn",
+  "WazaType": "GhostFlame",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -8366,7 +8366,7 @@
   "Strength": "None"
  },
  "NewRow_271": {
-  "WazaType": "Unique_Gorilla_Ground_EarthPunch",
+  "WazaType": "GravityShot",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -8399,7 +8399,7 @@
   "Strength": "None"
  },
  "NewRow_272": {
-  "WazaType": "Unique_IceHorse_Dark_DarkBladeAttack",
+  "WazaType": "Unique_FairyDragon_FairyTornado",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -8432,7 +8432,7 @@
   "Strength": "None"
  },
  "NewRow_273": {
-  "WazaType": "Unique_YakushimaBoss002_2_PhantasmalDeathray",
+  "WazaType": "EPalWazaID::__400",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -8469,7 +8469,7 @@
   "Strength": "None"
  },
  "NewRow_274": {
-  "WazaType": "Unique_YakushimaBoss002_2_PhantasmalEye",
+  "WazaType": "EPalWazaID::__398",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -8506,7 +8506,7 @@
   "Strength": "None"
  },
  "NewRow_275": {
-  "WazaType": "Unique_YakushimaBoss002_2_PhantasmalBolt",
+  "WazaType": "EPalWazaID::__397",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -8543,7 +8543,7 @@
   "Strength": "None"
  },
  "NewRow_276": {
-  "WazaType": "Unique_YakushimaBoss002_2_PhantasmalSphere",
+  "WazaType": "EPalWazaID::__399",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -8580,7 +8580,7 @@
   "Strength": "None"
  },
  "NewRow_277": {
-  "WazaType": "Unique_YakushimaBoss001_Green_2_PhantasmalBolt",
+  "WazaType": "EPalWazaID::__393",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -8617,7 +8617,7 @@
   "Strength": "None"
  },
  "NewRow_278": {
-  "WazaType": "Unique_YakushimaBoss001_Green_2_PhantasmalEye",
+  "WazaType": "EPalWazaID::__394",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -8654,7 +8654,7 @@
   "Strength": "None"
  },
  "NewRow_279": {
-  "WazaType": "Unique_YakushimaBoss001_Green_2_PhantasmalSphere",
+  "WazaType": "EPalWazaID::__395",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -8691,7 +8691,7 @@
   "Strength": "None"
  },
  "NewRow_280": {
-  "WazaType": "Unique_YakushimaBoss001_Green_2_PhantasmalDeathray",
+  "WazaType": "EPalWazaID::__396",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -8756,7 +8756,7 @@
   "Strength": "None"
  },
  "NewRow_282": {
-  "WazaType": "Unique_ThunderDog_BiteV2",
+  "WazaType": "SandTornado",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -8789,7 +8789,7 @@
   "Strength": "None"
  },
  "NewRow_283": {
-  "WazaType": "Unique_ThunderDog_Bite",
+  "WazaType": "Unique_KingAlpaca_Ice_IcePress",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -8888,7 +8888,7 @@
   "Strength": "None"
  },
  "NewRow_286": {
-  "WazaType": "Unique_GoldenHorse_Bite",
+  "WazaType": "Unique_DarkCrow_TelePoke",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -8921,7 +8921,7 @@
   "Strength": "None"
  },
  "NewRow_287": {
-  "WazaType": "Unique_GoldenHorse_BiteV2",
+  "WazaType": "Unique_Baphomet_Dark_DarkKite",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9020,7 +9020,7 @@
   "Strength": "None"
  },
  "NewRow_290": {
-  "WazaType": "Unique_AmaterasuWolf_Dark_Bite",
+  "WazaType": "Funnel_DreamDemon",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9053,7 +9053,7 @@
   "Strength": "None"
  },
  "NewRow_291": {
-  "WazaType": "Unique_AmaterasuWolf_Dark_BiteV2",
+  "WazaType": "Funnel_RaijinDaughter",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9086,7 +9086,7 @@
   "Strength": "None"
  },
  "NewRow_292": {
-  "WazaType": "Unique_BlackPuppy_Bite",
+  "WazaType": "Funnel_RaijinDaughter_Water",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9119,7 +9119,7 @@
   "Strength": "None"
  },
  "NewRow_293": {
-  "WazaType": "Unique_BlackPuppy_BiteV2",
+  "WazaType": "StardustArrow",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9152,7 +9152,7 @@
   "Strength": "None"
  },
  "NewRow_294": {
-  "WazaType": "Unique_VolcanoDragon_VolcanicLaser",
+  "WazaType": "Unique_LegendDeer_RadiantWingRush",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -9180,7 +9180,7 @@
   "Strength": "None"
  },
  "NewRow_295": {
-  "WazaType": "Unique_VolcanoDragon_MagmaSpit",
+  "WazaType": "Unique_LegendDeer_RadiantPurge_Otomo",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -9208,7 +9208,7 @@
   "Strength": "None"
  },
  "NewRow_296": {
-  "WazaType": "Unique_Sekhmet_SomersaultScratch",
+  "WazaType": "PredatorWave",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9241,7 +9241,7 @@
   "Strength": "None"
  },
  "NewRow_297": {
-  "WazaType": "Unique_Sekhmet_RollingScratch",
+  "WazaType": "PredatorBeam",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9269,7 +9269,7 @@
   "Strength": "None"
  },
  "NewRow_298": {
-  "WazaType": "Unique_NightBlueHorse_Tossin",
+  "WazaType": "Unique_ClownRabbit_TrickShow",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9302,7 +9302,7 @@
   "Strength": "None"
  },
  "NewRow_299": {
-  "WazaType": "Unique_BlueThunderHorse_Tossin",
+  "WazaType": "Unique_CubeTurtle_CubePress",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9335,7 +9335,7 @@
   "Strength": "None"
  },
  "NewRow_300": {
-  "WazaType": "Unique_LegendDeer_WarpPillarBurst",
+  "WazaType": "PredatorLockon",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -9372,7 +9372,7 @@
   "Strength": "None"
  },
  "NewRow_301": {
-  "WazaType": "Unique_LegendDeer_RadiantWingRush",
+  "WazaType": "Unique_SamuraiDog_BiteV2",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9409,7 +9409,7 @@
   "Strength": "None"
  },
  "NewRow_302": {
-  "WazaType": "Unique_LegendDeer_BarrierRelease_Normal",
+  "WazaType": "RockBeat",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9446,7 +9446,7 @@
   "Strength": "None"
  },
  "NewRow_303": {
-  "WazaType": "Unique_LegendDeer_BarrierRelease_Grass",
+  "WazaType": "IceWall",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9483,7 +9483,7 @@
   "Strength": "None"
  },
  "NewRow_304": {
-  "WazaType": "Unique_LegendDeer_BarrierRelease_Water",
+  "WazaType": "WindBurst",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9520,7 +9520,7 @@
   "Strength": "None"
  },
  "NewRow_305": {
-  "WazaType": "Unique_LegendDeer_RadiantPurge",
+  "WazaType": "Unique_SamuraiDog_Bite",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -9585,7 +9585,7 @@
   "Strength": "None"
  },
  "NewRow_307": {
-  "WazaType": "Unique_LegendDeer_RadiantPurge_Otomo",
+  "WazaType": "Unique_NightBlueHorse_Neutral_Tossin",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -9613,7 +9613,7 @@
   "Strength": "None"
  },
  "NewRow_308": {
-  "WazaType": "Unique_MonochromeQueen_BalletJump",
+  "WazaType": "Unique_SumoDog_SumoStomp",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -9641,7 +9641,7 @@
   "Strength": "None"
  },
  "NewRow_309": {
-  "WazaType": "Unique_GrassGolem_ArmCannon",
+  "WazaType": "Unique_DomeArmorDragon_ExplosiveMissile",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -9669,7 +9669,7 @@
   "Strength": "None"
  },
  "NewRow_310": {
-  "WazaType": "Unique_GrassGolem_RocketPunch",
+  "WazaType": "Unique_GhostDragon_TailSlash",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -9809,7 +9809,7 @@
   "Strength": "None"
  },
  "NewRow_315": {
-  "WazaType": "Unique_Ronin_Iai_PartnerSkill",
+  "WazaType": "Unique_Yakushima_MouthTossin",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9837,7 +9837,7 @@
   "Strength": "None"
  },
  "NewRow_316": {
-  "WazaType": "Unique_KingWhale_WaveTackle",
+  "WazaType": "Unique_KingWhale_Breaching_P3",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9865,7 +9865,7 @@
   "Strength": "None"
  },
  "NewRow_317": {
-  "WazaType": "Unique_KingWhale_Breaching",
+  "WazaType": "Unique_KingWhale_BaseCampAttack",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9921,7 +9921,7 @@
   "Strength": "None"
  },
  "NewRow_319": {
-  "WazaType": "Unique_ScorpionMan_Erectric_UpperThunder",
+  "WazaType": "Unique_GrassGolem_ArmCannon",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9954,7 +9954,7 @@
   "Strength": "None"
  },
  "NewRow_320": {
-  "WazaType": "Unique_NightBlueHorse_Neutral_AirStep",
+  "WazaType": "Unique_MonochromeQueen_BalletJump",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -9982,7 +9982,7 @@
   "Strength": "None"
  },
  "NewRow_321": {
-  "WazaType": "Unique_NightBlueHorse_Neutral_Tossin",
+  "WazaType": "Unique_BlueThunderHorse_Tossin",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -10015,7 +10015,7 @@
   "Strength": "None"
  },
  "NewRow_322": {
-  "WazaType": "Unique_SamuraiDog_Bite",
+  "WazaType": "Unique_BluePlatypus_Toboggan_Fire",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -10048,7 +10048,7 @@
   "Strength": "None"
  },
  "NewRow_323": {
-  "WazaType": "Unique_SamuraiDog_BiteV2",
+  "WazaType": "Unique_NightBlueHorse_Tossin",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -10081,7 +10081,7 @@
   "Strength": "None"
  },
  "NewRow_324": {
-  "WazaType": "Unique_ThunderDog_Ice_KoriShorai",
+  "WazaType": "Unique_SamuraiDog_DashSlash",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -10114,7 +10114,7 @@
   "Strength": "None"
  },
  "NewRow_325": {
-  "WazaType": "Unique_Kirin_Ice_IceTackle",
+  "WazaType": "Unique_CuteMole_DiggingAttack",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -10175,7 +10175,7 @@
   "Strength": "None"
  },
  "NewRow_327": {
-  "WazaType": "Unique_ThunderDog_Ice_BiteV2",
+  "WazaType": "Unique_SnakeGirl_SnakeShot",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -10208,7 +10208,7 @@
   "Strength": "None"
  },
  "NewRow_328": {
-  "WazaType": "Unique_ThunderDog_Ice_Bite",
+  "WazaType": "Unique_GrassGolem_RocketPunch",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -10241,7 +10241,7 @@
   "Strength": "None"
  },
  "NewRow_329": {
-  "WazaType": "WindBurst",
+  "WazaType": "Unique_ThunderDog_Ice_BiteV2",
   "Element": "Leaf",
   "IgnoreRandomInherit": false,
   "Category": "Shot",
@@ -10269,7 +10269,7 @@
   "Strength": "None"
  },
  "NewRow_330": {
-  "WazaType": "Unique_CuteMole_DiggingAttack",
+  "WazaType": "Unique_ElecSnail_ShellCharge",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -10302,7 +10302,7 @@
   "Strength": "None"
  },
  "NewRow_331": {
-  "WazaType": "Unique_SamuraiDog_DashSlash",
+  "WazaType": "Unique_LotusDragon_LotusBloom",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -10335,7 +10335,7 @@
   "Strength": "None"
  },
  "NewRow_332": {
-  "WazaType": "Unique_SnakeGirl_SnakeShot",
+  "WazaType": "Unique_GhostDragon_PhosphorousBeam",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10363,7 +10363,7 @@
   "Strength": "None"
  },
  "NewRow_333": {
-  "WazaType": "Unique_MummyPal_MummyAttack",
+  "WazaType": "Unique_GrassMinotaur_BullRush",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -10391,7 +10391,7 @@
   "Strength": "None"
  },
  "NewRow_334": {
-  "WazaType": "Unique_ClownRabbit_TrickShow",
+  "WazaType": "Unique_GrassMinotaur_Ice_BullRush",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10419,7 +10419,7 @@
   "Strength": "None"
  },
  "NewRow_335": {
-  "WazaType": "Unique_ThunderDragonMan_GYM_Act",
+  "WazaType": "GrassGolem_Dark_PartnerSkill",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10452,7 +10452,7 @@
   "Strength": "None"
  },
  "NewRow_336": {
-  "WazaType": "Unique_CubeTurtle_CubePress",
+  "WazaType": "Unique_PandaGirl_RapidKick",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10485,7 +10485,7 @@
   "Strength": "None"
  },
  "NewRow_337": {
-  "WazaType": "Unique_KingWhale_SuperTidalBore",
+  "WazaType": "Unique_KingWhale_WaveTackle",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10513,7 +10513,7 @@
   "Strength": "None"
  },
  "NewRow_338": {
-  "WazaType": "GrassGolem_PartnerSkill",
+  "WazaType": "Unique_YakushimaMonster001_SlimePress_Water",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10541,7 +10541,7 @@
   "Strength": "None"
  },
  "NewRow_339": {
-  "WazaType": "Unique_SumoDog_SumoStomp",
+  "WazaType": "Unique_LanternButler_LanternFlame",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -10569,7 +10569,7 @@
   "Strength": "None"
  },
  "NewRow_340": {
-  "WazaType": "Unique_RockBeast_RockHorn",
+  "WazaType": "Unique_GrassGolem_Dark_DarkArmCannon",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10597,7 +10597,7 @@
   "Strength": "None"
  },
  "NewRow_341": {
-  "WazaType": "Unique_RockBeast_Ice_IceHorn",
+  "WazaType": "Unique_WingGolem_Fire_FlameCutter",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10625,7 +10625,7 @@
   "Strength": "None"
  },
  "NewRow_342": {
-  "WazaType": "Unique_ElecPomeranian_Bite",
+  "WazaType": "Unique_ThunderBird_Ice_SnowStrom",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -10658,7 +10658,7 @@
   "Strength": "None"
  },
  "NewRow_343": {
-  "WazaType": "Unique_ElecPomeranian_BiteV2",
+  "WazaType": "Unique_CubeTurtle_Neutral_HolyPress",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -10691,7 +10691,7 @@
   "Strength": "None"
  },
  "NewRow_344": {
-  "WazaType": "Unique_LanternButler_LanternFlame",
+  "WazaType": "Unique_WhiteDeer_Dark_DarkPillar",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10719,7 +10719,7 @@
   "Strength": "None"
  },
  "NewRow_345": {
-  "WazaType": "Unique_BlueSkyDragon_Tossin",
+  "WazaType": "Unique_VolcanoDragon_Ice_IcicleSpit",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -10747,7 +10747,7 @@
   "Strength": "None"
  },
  "NewRow_346": {
-  "WazaType": "Unique_BlueSkyDragon_SweepBreath",
+  "WazaType": "Unique_VolcanoDragon_Ice_IceLaser",
   "Element": "Dragon",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10775,7 +10775,7 @@
   "Strength": "None"
  },
  "NewRow_347": {
-  "WazaType": "Unique_BlueSkyDragon_DrainStorm",
+  "WazaType": "Unique_GrassMinotaur_BullRush_Lower",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10803,7 +10803,7 @@
   "Strength": "None"
  },
  "NewRow_348": {
-  "WazaType": "Unique_BlueSkyDragon_GYM_Act",
+  "WazaType": "Unique_Yakushima_SummonServant",
   "Element": "Water",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10831,7 +10831,7 @@
   "Strength": "None"
  },
  "NewRow_352": {
-  "WazaType": "Unique_LilyQueen_GYM_Act",
+  "WazaType": "GrassGolem_PartnerSkill",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10859,7 +10859,7 @@
   "Strength": "None"
  },
  "NewRow_354": {
-  "WazaType": "Unique_MoonQueen_GYM_Act",
+  "WazaType": "Human_Rolling",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10892,7 +10892,7 @@
   "Strength": "None"
  },
  "NewRow_356": {
-  "WazaType": "Unique_RedFlowerBird_JumpKick",
+  "WazaType": "Unique_GrassMinotaur_Ice_BullRush_Lower",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10920,7 +10920,7 @@
   "Strength": "None"
  },
  "NewRow_357": {
-  "WazaType": "Unique_WingGolem_Fire_FlameCutter",
+  "WazaType": "Unique_FlowerPrince_PoisonGasDance",
   "Element": "Fire",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10948,7 +10948,7 @@
   "Strength": "None"
  },
  "NewRow_358": {
-  "WazaType": "Unique_VolcanoDragon_Ice_IceLaser",
+  "WazaType": "Unique_WorldTreeDragon_PaldiumExplosion",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -10976,7 +10976,7 @@
   "Strength": "None"
  },
  "NewRow_359": {
-  "WazaType": "Unique_VolcanoDragon_Ice_IcicleSpit",
+  "WazaType": "Unique_WorldTreeDragon_PaldiumCannon",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11004,7 +11004,7 @@
   "Strength": "None"
  },
  "NewRow_360": {
-  "WazaType": "Unique_CubeTurtle_Neutral_HolyPress",
+  "WazaType": "Unique_WorldTreeDragon_PaldiumShot",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11037,7 +11037,7 @@
   "Strength": "None"
  },
  "NewRow_361": {
-  "WazaType": "Unique_GrassGolem_Dark_DarkArmCannon",
+  "WazaType": "Unique_Mothman_SporeScatter",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11065,7 +11065,7 @@
   "Strength": "None"
  },
  "NewRow_362": {
-  "WazaType": "Unique_WorldTreeDragon_PaldiumShot",
+  "WazaType": "Unique_LilyQueen_GYM_Act",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11093,7 +11093,7 @@
   "Strength": "None"
  },
  "NewRow_363": {
-  "WazaType": "Unique_WorldTreeDragon_PaldiumCannon",
+  "WazaType": "Unique_ThunderDragonMan_GYM_Act",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11121,12 +11121,12 @@
   "Strength": "None"
  },
  "NewRow_364": {
-  "WazaType": "Unique_WorldTreeDragon_Supernova",
+  "WazaType": "BlueThunderHorse_PartnerSkill",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
-  "Power": 1000,
-  "DisplayPower": 1000,
+  "Power": 2500,
+  "DisplayPower": 2500,
   "IsLeanBack": false,
   "CameraShake": "Waza_S",
   "IgnoreRaycast": true,
@@ -11149,7 +11149,7 @@
   "Strength": "None"
  },
  "NewRow_365": {
-  "WazaType": "Unique_WorldTreeDragon_HaloBeam",
+  "WazaType": "Unique_MoonQueen_GYM_Hard_Act",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11171,13 +11171,18 @@
   "EffectValueEx2": 0,
   "SpecialAttackRateInfos": [],
   "bIsWeaponDamage": false,
-  "WazaCustomExecuteConditions": [],
+  "WazaCustomExecuteConditions": [
+   {
+    "Type": "EPalWazaExecuteConditionType_MAX",
+    "Value": 0
+   }
+  ],
   "bIsExplosionDamage": false,
   "DisabledData": false,
   "Strength": "None"
  },
  "NewRow_366": {
-  "WazaType": "Unique_WorldTreeDragon_PaldiumRain",
+  "WazaType": "Unique_Ronin_Iai_PartnerSkill",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11199,13 +11204,18 @@
   "EffectValueEx2": 0,
   "SpecialAttackRateInfos": [],
   "bIsWeaponDamage": false,
-  "WazaCustomExecuteConditions": [],
+  "WazaCustomExecuteConditions": [
+   {
+    "Type": "EPalWazaExecuteConditionType_MAX",
+    "Value": 1
+   }
+  ],
   "bIsExplosionDamage": false,
   "DisabledData": false,
   "Strength": "None"
  },
  "NewRow_367": {
-  "WazaType": "Unique_WorldTreeDragon_LaserGliding",
+  "WazaType": "PoseidonOrca_PartnerSkill",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11233,7 +11243,7 @@
   "Strength": "None"
  },
  "NewRow_368": {
-  "WazaType": "Unique_WorldTreeDragon_HaloCutter",
+  "WazaType": "PoseidonOrca_PartnerSkill_SpearBullet",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11255,13 +11265,18 @@
   "EffectValueEx2": 0,
   "SpecialAttackRateInfos": [],
   "bIsWeaponDamage": false,
-  "WazaCustomExecuteConditions": [],
+  "WazaCustomExecuteConditions": [
+   {
+    "Type": "EPalWazaExecuteConditionType_MAX",
+    "Value": 0
+   }
+  ],
   "bIsExplosionDamage": false,
   "DisabledData": false,
   "Strength": "None"
  },
  "NewRow_369": {
-  "WazaType": "Unique_WorldTreeDragon_PaldiumExplosion",
+  "WazaType": "Unique_MoonQueen_GYM_Act",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11294,7 +11309,7 @@
   "Strength": "None"
  },
  "NewRow_370": {
-  "WazaType": "GrassGolem_Dark_PartnerSkill",
+  "WazaType": "Unique_YakushimaMonster001_SlimePress_Fire",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11322,7 +11337,7 @@
   "Strength": "None"
  },
  "NewRow_371": {
-  "WazaType": "Unique_LilyQueen_LilyHealing_Boss",
+  "WazaType": "Unique_DarkMechaDragon_WarpComet",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11355,7 +11370,7 @@
   "Strength": "None"
  },
  "NewRow_372": {
-  "WazaType": "Unique_ThunderBird_Ice_SnowStrom",
+  "WazaType": "Unique_FlowerPrince_PoisonGasTackle",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -11388,7 +11403,7 @@
   "Strength": "None"
  },
  "NewRow_373": {
-  "WazaType": "Unique_WhiteDeer_Dark_DarkPillar",
+  "WazaType": "Unique_Mothman_GiantSpore",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11421,7 +11436,7 @@
   "Strength": "None"
  },
  "NewRow_374": {
-  "WazaType": "Unique_Mothman_GiantSpore",
+  "WazaType": "Unique_WorldTreeDragon_Supernova",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11449,7 +11464,7 @@
   "Strength": "None"
  },
  "NewRow_375": {
-  "WazaType": "Unique_Mothman_SporeScatter",
+  "WazaType": "Unique_WorldTreeDragon_PaldiumRain",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11477,7 +11492,7 @@
   "Strength": "None"
  },
  "NewRow_376": {
-  "WazaType": "Unique_MoonQueen_GYM_Hard_Act",
+  "WazaType": "Weapon_Use",
   "Element": "Normal",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11510,7 +11525,7 @@
   "Strength": "None"
  },
  "NewRow_377": {
-  "WazaType": "Unique_FlowerPrince_PoisonGasTackle",
+  "WazaType": "Unique_WorldTreeDragon_LaserGliding",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -11538,7 +11553,7 @@
   "Strength": "None"
  },
  "NewRow_378": {
-  "WazaType": "Unique_FlowerPrince_PoisonGasDance",
+  "WazaType": "Unique_WorldTreeDragon_HaloCutter",
   "Element": "Dark",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11566,7 +11581,7 @@
   "Strength": "None"
  },
  "NewRow_379": {
-  "WazaType": "Unique_GrassMinotaur_BullRush",
+  "WazaType": "Unique_BlueSkyDragon_SweepBreath",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -11599,7 +11614,7 @@
   "Strength": "None"
  },
  "NewRow_380": {
-  "WazaType": "Unique_GrassMinotaur_Ice_BullRush",
+  "WazaType": "Unique_BlueSkyDragon_DrainStorm",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -11632,7 +11647,7 @@
   "Strength": "None"
  },
  "NewRow_381": {
-  "WazaType": "Unique_LotusDragon_LotusBloom",
+  "WazaType": "Unique_RockBeast_Ice_IceHorn",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -11665,7 +11680,7 @@
   "Strength": "None"
  },
  "NewRow_382": {
-  "WazaType": "Unique_GhostDragon_TailSlash",
+  "WazaType": "Unique_ElecPomeranian_BiteV2",
   "Element": "Dragon",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -11693,7 +11708,7 @@
   "Strength": "None"
  },
  "NewRow_383": {
-  "WazaType": "Unique_GhostDragon_PhosphorousBeam",
+  "WazaType": "Unique_BlueSkyDragon_Tossin",
   "Element": "Dragon",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11721,7 +11736,7 @@
   "Strength": "None"
  },
  "NewRow_384": {
-  "WazaType": "Unique_GrassMinotaur_BullRush_Lower",
+  "WazaType": "Unique_WorldTreeDragon_HaloBeam",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -11754,7 +11769,7 @@
   "Strength": "None"
  },
  "NewRow_385": {
-  "WazaType": "Unique_GrassMinotaur_Ice_BullRush_Lower",
+  "WazaType": "Unique_WorldTreeDragon_BigBang",
   "Element": "Ice",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -11787,7 +11802,7 @@
   "Strength": "None"
  },
  "NewRow_386": {
-  "WazaType": "Unique_WorldTreeDragon_BigBang",
+  "WazaType": "Unique_BlueSkyDragon_GYM_Act",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11815,7 +11830,7 @@
   "Strength": "None"
  },
  "NewRow_387": {
-  "WazaType": "Unique_DomeArmorDragon_ExplosiveMissile",
+  "WazaType": "Unique_ElecPomeranian_Bite",
   "Element": "Earth",
   "IgnoreRandomInherit": true,
   "Category": "Shot",
@@ -11843,7 +11858,7 @@
   "Strength": "None"
  },
  "NewRow_388": {
-  "WazaType": "Unique_PandaGirl_RapidKick",
+  "WazaType": "Unique_RedFlowerBird_JumpKick",
   "Element": "Leaf",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -11876,7 +11891,7 @@
   "Strength": "None"
  },
  "NewRow_389": {
-  "WazaType": "Unique_ElecSnail_ShellCharge",
+  "WazaType": "Unique_RockBeast_RockHorn",
   "Element": "Electricity",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -11904,7 +11919,7 @@
   "Strength": "None"
  },
  "NewRow_390": {
-  "WazaType": "MAX",
+  "WazaType": "Unique_YakushimaMonster001_SlimePress_Dark",
   "Element": "None",
   "IgnoreRandomInherit": true,
   "Category": "Melee",
@@ -11917,6 +11932,370 @@
   "MaxRange": 9999,
   "MaxHeightDiff": 9999,
   "CoolTime": 0,
+  "ForceRagdollSize": "None",
+  "EffectType1": "None",
+  "EffectValue1": 0,
+  "EffectValueEx1": 0,
+  "EffectType2": "None",
+  "EffectValue2": 0,
+  "EffectValueEx2": 0,
+  "SpecialAttackRateInfos": [],
+  "bIsWeaponDamage": false,
+  "WazaCustomExecuteConditions": [],
+  "bIsExplosionDamage": false,
+  "DisabledData": false,
+  "Strength": "None"
+ },
+ "NewRow_391": {
+  "WazaType": "EPalWazaID::__401",
+  "Element": "Normal",
+  "IgnoreRandomInherit": true,
+  "Category": "Melee",
+  "Power": 100,
+  "DisplayPower": 100,
+  "IsLeanBack": false,
+  "CameraShake": "Waza_M",
+  "IgnoreRaycast": true,
+  "MinRange": 0,
+  "MaxRange": 250,
+  "MaxHeightDiff": 250,
+  "CoolTime": 2,
+  "ForceRagdollSize": "None",
+  "EffectType1": "None",
+  "EffectValue1": 0,
+  "EffectValueEx1": 0,
+  "EffectType2": "None",
+  "EffectValue2": 0,
+  "EffectValueEx2": 0,
+  "SpecialAttackRateInfos": [],
+  "bIsWeaponDamage": false,
+  "WazaCustomExecuteConditions": [],
+  "bIsExplosionDamage": false,
+  "DisabledData": false,
+  "Strength": "None"
+ },
+ "NewRow_392": {
+  "WazaType": "Unique_KingWhale_Breaching",
+  "Element": "Water",
+  "IgnoreRandomInherit": true,
+  "Category": "Shot",
+  "Power": 9999,
+  "DisplayPower": 9999,
+  "IsLeanBack": false,
+  "CameraShake": "None",
+  "IgnoreRaycast": true,
+  "MinRange": 0,
+  "MaxRange": 9999,
+  "MaxHeightDiff": 9999,
+  "CoolTime": 30,
+  "ForceRagdollSize": "None",
+  "EffectType1": "Wetness",
+  "EffectValue1": 100,
+  "EffectValueEx1": 0,
+  "EffectType2": "None",
+  "EffectValue2": 0,
+  "EffectValueEx2": 0,
+  "SpecialAttackRateInfos": [],
+  "bIsWeaponDamage": false,
+  "WazaCustomExecuteConditions": [],
+  "bIsExplosionDamage": false,
+  "DisabledData": false,
+  "Strength": "None"
+ },
+ "NewRow_393": {
+  "WazaType": "SolarBeam",
+  "Element": "Water",
+  "IgnoreRandomInherit": true,
+  "Category": "Shot",
+  "Power": 600,
+  "DisplayPower": 600,
+  "IsLeanBack": false,
+  "CameraShake": "Waza_M",
+  "IgnoreRaycast": true,
+  "MinRange": 0,
+  "MaxRange": 6000,
+  "MaxHeightDiff": 3000,
+  "CoolTime": 24,
+  "ForceRagdollSize": "None",
+  "EffectType1": "Wetness",
+  "EffectValue1": 100,
+  "EffectValueEx1": 0,
+  "EffectType2": "None",
+  "EffectValue2": 0,
+  "EffectValueEx2": 0,
+  "SpecialAttackRateInfos": [],
+  "bIsWeaponDamage": false,
+  "WazaCustomExecuteConditions": [],
+  "bIsExplosionDamage": false,
+  "DisabledData": false,
+  "Strength": "None"
+ },
+ "NewRow_394": {
+  "WazaType": "Unique_SakuraSaurus_Water_SplashTackle",
+  "Element": "Water",
+  "IgnoreRandomInherit": true,
+  "Category": "Shot",
+  "Power": 240,
+  "DisplayPower": 240,
+  "IsLeanBack": false,
+  "CameraShake": "Waza_M",
+  "IgnoreRaycast": true,
+  "MinRange": 0,
+  "MaxRange": 6000,
+  "MaxHeightDiff": 15000,
+  "CoolTime": 12,
+  "ForceRagdollSize": "None",
+  "EffectType1": "Wetness",
+  "EffectValue1": 100,
+  "EffectValueEx1": 0,
+  "EffectType2": "None",
+  "EffectValue2": 0,
+  "EffectValueEx2": 0,
+  "SpecialAttackRateInfos": [],
+  "bIsWeaponDamage": false,
+  "WazaCustomExecuteConditions": [],
+  "bIsExplosionDamage": false,
+  "DisabledData": false,
+  "Strength": "None"
+ },
+ "NewRow_395": {
+  "WazaType": "SeedMachinegun",
+  "Element": "Water",
+  "IgnoreRandomInherit": true,
+  "Category": "Shot",
+  "Power": 960,
+  "DisplayPower": 960,
+  "IsLeanBack": false,
+  "CameraShake": "Waza_L",
+  "IgnoreRaycast": true,
+  "MinRange": 0,
+  "MaxRange": 6000,
+  "MaxHeightDiff": 15000,
+  "CoolTime": 40,
+  "ForceRagdollSize": "None",
+  "EffectType1": "Wetness",
+  "EffectValue1": 100,
+  "EffectValueEx1": 0,
+  "EffectType2": "None",
+  "EffectValue2": 0,
+  "EffectValueEx2": 0,
+  "SpecialAttackRateInfos": [],
+  "bIsWeaponDamage": false,
+  "WazaCustomExecuteConditions": [],
+  "bIsExplosionDamage": false,
+  "DisabledData": false,
+  "Strength": "None"
+ },
+ "NewRow_396": {
+  "WazaType": "WindCutter",
+  "Element": "Water",
+  "IgnoreRandomInherit": true,
+  "Category": "Shot",
+  "Power": 360,
+  "DisplayPower": 360,
+  "IsLeanBack": false,
+  "CameraShake": "Waza_M",
+  "IgnoreRaycast": true,
+  "MinRange": 0,
+  "MaxRange": 6000,
+  "MaxHeightDiff": 5000,
+  "CoolTime": 16,
+  "ForceRagdollSize": "None",
+  "EffectType1": "Wetness",
+  "EffectValue1": 100,
+  "EffectValueEx1": 0,
+  "EffectType2": "None",
+  "EffectValue2": 0,
+  "EffectValueEx2": 0,
+  "SpecialAttackRateInfos": [],
+  "bIsWeaponDamage": false,
+  "WazaCustomExecuteConditions": [],
+  "bIsExplosionDamage": false,
+  "DisabledData": false,
+  "Strength": "None"
+ },
+ "NewRow_397": {
+  "WazaType": "GrassTornado",
+  "Element": "Water",
+  "IgnoreRandomInherit": true,
+  "Category": "Melee",
+  "Power": 240,
+  "DisplayPower": 240,
+  "IsLeanBack": false,
+  "CameraShake": "Waza_M",
+  "IgnoreRaycast": true,
+  "MinRange": 0,
+  "MaxRange": 5000,
+  "MaxHeightDiff": 15000,
+  "CoolTime": 12,
+  "ForceRagdollSize": "None",
+  "EffectType1": "Wetness",
+  "EffectValue1": 100,
+  "EffectValueEx1": 0,
+  "EffectType2": "None",
+  "EffectValue2": 0,
+  "EffectValueEx2": 0,
+  "SpecialAttackRateInfos": [],
+  "bIsWeaponDamage": false,
+  "WazaCustomExecuteConditions": [],
+  "bIsExplosionDamage": false,
+  "DisabledData": false,
+  "Strength": "None"
+ },
+ "NewRow_398": {
+  "WazaType": "SeedMine",
+  "Element": "Water",
+  "IgnoreRandomInherit": true,
+  "Category": "Melee",
+  "Power": 480,
+  "DisplayPower": 480,
+  "IsLeanBack": false,
+  "CameraShake": "Waza_L",
+  "IgnoreRaycast": true,
+  "MinRange": 0,
+  "MaxRange": 5000,
+  "MaxHeightDiff": 3000,
+  "CoolTime": 20,
+  "ForceRagdollSize": "None",
+  "EffectType1": "Wetness",
+  "EffectValue1": 100,
+  "EffectValueEx1": 0,
+  "EffectType2": "None",
+  "EffectValue2": 0,
+  "EffectValueEx2": 0,
+  "SpecialAttackRateInfos": [],
+  "bIsWeaponDamage": false,
+  "WazaCustomExecuteConditions": [],
+  "bIsExplosionDamage": false,
+  "DisabledData": false,
+  "Strength": "None"
+ },
+ "NewRow_399": {
+  "WazaType": "RootAttack",
+  "Element": "Water",
+  "IgnoreRandomInherit": true,
+  "Category": "Melee",
+  "Power": 840,
+  "DisplayPower": 840,
+  "IsLeanBack": false,
+  "CameraShake": "Waza_L",
+  "IgnoreRaycast": true,
+  "MinRange": 0,
+  "MaxRange": 6000,
+  "MaxHeightDiff": 8000,
+  "CoolTime": 30,
+  "ForceRagdollSize": "None",
+  "EffectType1": "Wetness",
+  "EffectValue1": 100,
+  "EffectValueEx1": 0,
+  "EffectType2": "None",
+  "EffectValue2": 0,
+  "EffectValueEx2": 0,
+  "SpecialAttackRateInfos": [],
+  "bIsWeaponDamage": false,
+  "WazaCustomExecuteConditions": [],
+  "bIsExplosionDamage": false,
+  "DisabledData": false,
+  "Strength": "None"
+ },
+ "NewRow_400": {
+  "WazaType": "EPalWazaID::__403",
+  "Element": "Leaf",
+  "IgnoreRandomInherit": true,
+  "Category": "Melee",
+  "Power": 100,
+  "DisplayPower": 100,
+  "IsLeanBack": false,
+  "CameraShake": "Waza_M",
+  "IgnoreRaycast": true,
+  "MinRange": 100,
+  "MaxRange": 250,
+  "MaxHeightDiff": 250,
+  "CoolTime": 5,
+  "ForceRagdollSize": "None",
+  "EffectType1": "None",
+  "EffectValue1": 0,
+  "EffectValueEx1": 0,
+  "EffectType2": "None",
+  "EffectValue2": 0,
+  "EffectValueEx2": 0,
+  "SpecialAttackRateInfos": [],
+  "bIsWeaponDamage": false,
+  "WazaCustomExecuteConditions": [],
+  "bIsExplosionDamage": false,
+  "DisabledData": false,
+  "Strength": "None"
+ },
+ "NewRow_401": {
+  "WazaType": "EPalWazaID::__404",
+  "Element": "Dark",
+  "IgnoreRandomInherit": true,
+  "Category": "Melee",
+  "Power": 100,
+  "DisplayPower": 100,
+  "IsLeanBack": false,
+  "CameraShake": "Waza_M",
+  "IgnoreRaycast": true,
+  "MinRange": 100,
+  "MaxRange": 250,
+  "MaxHeightDiff": 250,
+  "CoolTime": 5,
+  "ForceRagdollSize": "None",
+  "EffectType1": "None",
+  "EffectValue1": 0,
+  "EffectValueEx1": 0,
+  "EffectType2": "None",
+  "EffectValue2": 0,
+  "EffectValueEx2": 0,
+  "SpecialAttackRateInfos": [],
+  "bIsWeaponDamage": false,
+  "WazaCustomExecuteConditions": [],
+  "bIsExplosionDamage": false,
+  "DisabledData": false,
+  "Strength": "None"
+ },
+ "NewRow_402": {
+  "WazaType": "EPalWazaID::__405",
+  "Element": "Ice",
+  "IgnoreRandomInherit": true,
+  "Category": "Melee",
+  "Power": 100,
+  "DisplayPower": 100,
+  "IsLeanBack": false,
+  "CameraShake": "Waza_M",
+  "IgnoreRaycast": true,
+  "MinRange": 100,
+  "MaxRange": 250,
+  "MaxHeightDiff": 250,
+  "CoolTime": 5,
+  "ForceRagdollSize": "None",
+  "EffectType1": "None",
+  "EffectValue1": 0,
+  "EffectValueEx1": 0,
+  "EffectType2": "None",
+  "EffectValue2": 0,
+  "EffectValueEx2": 0,
+  "SpecialAttackRateInfos": [],
+  "bIsWeaponDamage": false,
+  "WazaCustomExecuteConditions": [],
+  "bIsExplosionDamage": false,
+  "DisabledData": false,
+  "Strength": "None"
+ },
+ "NewRow_403": {
+  "WazaType": "EPalWazaID::__406",
+  "Element": "Water",
+  "IgnoreRandomInherit": true,
+  "Category": "Melee",
+  "Power": 100,
+  "DisplayPower": 100,
+  "IsLeanBack": false,
+  "CameraShake": "Waza_M",
+  "IgnoreRaycast": true,
+  "MinRange": 100,
+  "MaxRange": 250,
+  "MaxHeightDiff": 250,
+  "CoolTime": 5,
   "ForceRagdollSize": "None",
   "EffectType1": "None",
   "EffectValue1": 0,

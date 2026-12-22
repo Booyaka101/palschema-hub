@@ -2020,5 +2020,77 @@
  },
  "Police_Rifle_Crime_Lv5": {
   "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Police_icon_normal.T_Police_icon_normal"
+ },
+ "SorajimaTowerGuide": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Male_SorajimaPeople01_icon_normal.T_Male_SorajimaPeople01_icon_normal"
+ },
+ "WildlifeSanctuary_guide": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Male_Soldier02_icon_normal.T_Male_Soldier02_icon_normal"
+ },
+ "Male_DarkTrader01_02": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Male_DarkTrader01_icon_normal.T_Male_DarkTrader01_icon_normal"
+ },
+ "Male_DarkTrader01_03": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Male_DarkTrader01_icon_normal.T_Male_DarkTrader01_icon_normal"
+ },
+ "Male_DarkTrader01_04": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Male_DarkTrader01_icon_normal.T_Male_DarkTrader01_icon_normal"
+ },
+ "ForestBoss": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Human_ForestBoss_icon_normal.T_Human_ForestBoss_icon_normal"
+ },
+ "ElectricBoss": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Human_ElectricBoss_icon_normal.T_Human_ElectricBoss_icon_normal"
+ },
+ "DesertBoss": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Human_DesertBoss_icon_normal.T_Human_DesertBoss_icon_normal"
+ },
+ "SnowBoss": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Human_SnowBoss_icon_normal.T_Human_SnowBoss_icon_normal"
+ },
+ "SakurajimaBoss": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Human_SakurajimaBoss_icon_normal.T_Human_SakurajimaBoss_icon_normal"
+ },
+ "VikingBoss": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Human_VikingBoss_icon_normal.T_Human_VikingBoss_icon_normal"
+ },
+ "SorajimaBoss": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Human_SorajimaBoss_icon_normal.T_Human_SorajimaBoss_icon_normal"
+ },
+ "NPC_Dungeon_Shop": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_SalesPerson_icon_normal.T_SalesPerson_icon_normal"
+ },
+ "GYM_LilyQueen_Otomo": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Human_GYM_LilyQueen_otomo_icon_normal.T_Human_GYM_LilyQueen_otomo_icon_normal"
+ },
+ "GYM_ThunderDragonMan_Otomo": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Human_GYM_ThunderDragonMan_otomo_icon_normal.T_Human_GYM_ThunderDragonMan_otomo_icon_normal"
+ },
+ "GYM_Horus_Otomo": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Human_GYM_Horus_otomo_icon_normal.T_Human_GYM_Horus_otomo_icon_normal"
+ },
+ "GYM_BlackGriffon_Otomo": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Human_GYM_BlackGriffon_otomo_icon_normal.T_Human_GYM_BlackGriffon_otomo_icon_normal"
+ },
+ "GYM_MoonQueen_Otomo": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Human_GYM_MoonQueen_otomo_icon_normal.T_Human_GYM_MoonQueen_otomo_icon_normal"
+ },
+ "GYM_SnowTigerBeastman_Otomo": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Human_GYM_SnowTigerBeastman_otomo_icon_normal.T_Human_GYM_SnowTigerBeastman_otomo_icon_normal"
+ },
+ "GYM_BlueSkyDragon_Otomo": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Human_GYM_BlueSkyDragon_otomo_icon_normal.T_Human_GYM_BlueSkyDragon_otomo_icon_normal"
+ },
+ "PlantSlime_Flower": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_PlantSlime_Flower_icon_normal.T_PlantSlime_Flower_icon_normal"
+ },
+ "ChickenPal_Gold": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_ChickenPal_Gold_icon_normal.T_ChickenPal_Gold_icon_normal"
+ },
+ "SkinChangeGuide": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Female_Ranger01_v05_icon_normal.T_Female_Ranger01_v05_icon_normal"
+ },
+ "Police_Invader_Rifle_Quest_DesertBoss": {
+  "Icon": "/Game/Pal/Texture/PalIcon/Normal/T_Police_icon_normal.T_Police_icon_normal"
  }
 }

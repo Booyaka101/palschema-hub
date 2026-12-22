@@ -1,31 +1,33 @@
 {
  "$comment": "Current row VALUES for every registry table, read from the game's own cooked DataTables by scripts/extract-tables.mjs. Derived data only (numbers and identifiers); no game asset is redistributed. Field names and types are the published schemas in schemas/v1.0.",
- "gameVersion": "1.0.5",
+ "gameVersion": "1.1.1",
  "usmapVersion": 4,
  "pakVersion": 11,
- "generatedAt": "2026-09-22",
+ "generatedAt": "2026-12-22",
  "source": {
-  "pakSize": 39254065482,
-  "pakMtime": "2026-09-15T13:02:49.743Z",
-  "steamBuildId": "25246127",
+  "pakSize": 41640263853,
+  "pakMtime": "2026-12-22T14:59:05.784Z",
+  "steamBuildId": "27405241",
   "steamStateFlags": "4"
  },
  "unsupported": {
   "DT_TechnologyIconData": "row struct FPalTechnologyIconData is absent from the mappings file",
   "DT_TechnologyRecipeUnlock": "row layout does not match the mapped struct (4 unaccounted bytes before the first value)",
-  "DT_MapObjectAssignData": "row layout does not match the mapped struct"
+  "DT_MapObjectAssignData": "row layout does not match the mapped struct",
+  "DT_PalDropItem": "Palworld 1.1.1 inserted fields mid-struct in PalDropItemDatabaseRow beyond the 1.0 Mappings.usmap (awaiting 1.1.1 usmap or SDK regeneration)",
+  "DT_PassiveSkill_Main": "Palworld 1.1.1 expanded PalPassiveSkillDatabaseRow from 38 to 40 properties with mid-struct insertions before SortKeyJP (awaiting 1.1.1 usmap or SDK regeneration)"
  },
  "tables": [
   {
    "table": "DT_BuildObjectDataTable",
    "rowStruct": "PalBuildObjectData",
-   "rows": 498,
+   "rows": 564,
    "assetPath": "Pal/Content/Pal/DataTable/MapObject/Building/DT_BuildObjectDataTable.uasset"
   },
   {
    "table": "DT_BuildObjectIconDataTable",
    "rowStruct": "PalBuildObjectIconData",
-   "rows": 562,
+   "rows": 630,
    "assetPath": "Pal/Content/Pal/DataTable/MapObject/Building/DT_BuildObjectIconDataTable.uasset"
   },
   {
@@ -43,31 +45,31 @@
   {
    "table": "DT_FieldLotteryNameDataTable",
    "rowStruct": "FPalFieldLotteryName",
-   "rows": 511,
+   "rows": 522,
    "assetPath": "Pal/Content/Pal/DataTable/Common/DT_FieldLotteryNameDataTable.uasset"
   },
   {
    "table": "DT_ItemDataTable",
    "rowStruct": "PalStaticItemDataStruct",
-   "rows": 2466,
+   "rows": 2489,
    "assetPath": "Pal/Content/Pal/DataTable/Item/DT_ItemDataTable.uasset"
   },
   {
    "table": "DT_ItemIconDataTable",
    "rowStruct": "PalEditorItemIconTableRow",
-   "rows": 1207,
+   "rows": 1220,
    "assetPath": "Pal/Content/Pal/DataTable/Item/DT_ItemIconDataTable.uasset"
   },
   {
    "table": "DT_ItemLotteryDataTable",
    "rowStruct": "PalItemLotteryData",
-   "rows": 8782,
+   "rows": 8825,
    "assetPath": "Pal/Content/Pal/DataTable/Item/DT_ItemLotteryDataTable.uasset"
   },
   {
    "table": "DT_ItemRecipeDataTable",
    "rowStruct": "PalItemRecipe",
-   "rows": 1414,
+   "rows": 1436,
    "assetPath": "Pal/Content/Pal/DataTable/Item/DT_ItemRecipeDataTable.uasset"
   },
   {
@@ -79,19 +81,19 @@
   {
    "table": "DT_MapObjectItemProductDataTable",
    "rowStruct": "PalMapObjectItemProductData",
-   "rows": 16,
+   "rows": 17,
    "assetPath": "Pal/Content/Pal/DataTable/MapObject/DT_MapObjectItemProductDataTable.uasset"
   },
   {
    "table": "DT_MapObjectMasterDataTable",
    "rowStruct": "PalMapObjectMasterData",
-   "rows": 1034,
+   "rows": 1103,
    "assetPath": "Pal/Content/Pal/DataTable/MapObject/DT_MapObjectMasterDataTable.uasset"
   },
   {
    "table": "DT_PalBPClass",
    "rowStruct": "PalBPClassDataRow",
-   "rows": 940,
+   "rows": 958,
    "assetPath": "Pal/Content/Pal/DataTable/Character/DT_PalBPClass.uasset"
   },
   {
@@ -103,20 +105,14 @@
   {
    "table": "DT_PalCharacterIconDataTable",
    "rowStruct": "PalCharacterIconDataRow",
-   "rows": 674,
+   "rows": 698,
    "assetPath": "Pal/Content/Pal/DataTable/Character/DT_PalCharacterIconDataTable.uasset"
   },
   {
    "table": "DT_PalCombiUnique",
    "rowStruct": "PalCombiUniqueDatabaseRow",
-   "rows": 258,
+   "rows": 266,
    "assetPath": "Pal/Content/Pal/DataTable/Character/DT_PalCombiUnique.uasset"
-  },
-  {
-   "table": "DT_PalDropItem",
-   "rowStruct": "PalDropItemDatabaseRow",
-   "rows": 1029,
-   "assetPath": "Pal/Content/Pal/DataTable/Character/DT_PalDropItem.uasset"
   },
   {
    "table": "DT_PalExpTable",
@@ -127,22 +123,96 @@
   {
    "table": "DT_PalHumanParameter",
    "rowStruct": "PalCharacterParameterDatabaseRow",
-   "rows": 433,
+   "rows": 440,
    "unmappedTrailingProperty": {
     "index": 90,
-    "rows": 0
+    "size": 1,
+    "rows": 2,
+    "provisional": true,
+    "authoritative": false,
+    "reconciliationStatus": "unreconciled-binary-inference",
+    "candidateTypes": [
+     "BoolProperty",
+     "ByteProperty",
+     "EnumProperty(uint8)"
+    ]
    },
+   "provisionalInferredSlots": [
+    {
+     "index": 90,
+     "provisional": true,
+     "authoritative": false,
+     "reconciliationStatus": "unreconciled-binary-inference",
+     "requiresReconciliationWith": "UE4SS 4.0.0 reflection headers or updated Mappings.usmap",
+     "caveat": "Unversioned UE5 serialization drops field names and may merge bitfields or padding ambiguously; inferred binary slots are provisional until reconciled against UE4SS 4.0.0 reflection headers or an updated Mappings.usmap.",
+     "encoding": "fixed",
+     "byteSize": 1,
+     "presentInHeaderRows": 440,
+     "nonZeroRows": 2,
+     "totalRows": 440,
+     "candidateTypes": [
+      "BoolProperty",
+      "ByteProperty",
+      "EnumProperty(uint8)"
+     ],
+     "sampleHex": [
+      "01"
+     ],
+     "sampleRowKeys": [
+      "SecurityDrone",
+      "SecurityDrone_Field"
+     ]
+    }
+   ],
    "assetPath": "Pal/Content/Pal/DataTable/Character/DT_PalHumanParameter.uasset"
   },
   {
    "table": "DT_PalMonsterParameter",
    "rowStruct": "PalCharacterParameterDatabaseRow",
-   "rows": 753,
+   "rows": 773,
    "unmappedTrailingProperty": {
     "index": 90,
     "size": 1,
-    "rows": 103
+    "rows": 109,
+    "provisional": true,
+    "authoritative": false,
+    "reconciliationStatus": "unreconciled-binary-inference",
+    "candidateTypes": [
+     "BoolProperty",
+     "ByteProperty",
+     "EnumProperty(uint8)"
+    ]
    },
+   "provisionalInferredSlots": [
+    {
+     "index": 90,
+     "provisional": true,
+     "authoritative": false,
+     "reconciliationStatus": "unreconciled-binary-inference",
+     "requiresReconciliationWith": "UE4SS 4.0.0 reflection headers or updated Mappings.usmap",
+     "caveat": "Unversioned UE5 serialization drops field names and may merge bitfields or padding ambiguously; inferred binary slots are provisional until reconciled against UE4SS 4.0.0 reflection headers or an updated Mappings.usmap.",
+     "encoding": "fixed",
+     "byteSize": 1,
+     "presentInHeaderRows": 773,
+     "nonZeroRows": 109,
+     "totalRows": 773,
+     "candidateTypes": [
+      "BoolProperty",
+      "ByteProperty",
+      "EnumProperty(uint8)"
+     ],
+     "sampleHex": [
+      "01"
+     ],
+     "sampleRowKeys": [
+      "RAID_NightLady",
+      "RAID_NightLady_Dark",
+      "RAID_NightLady_Dark_2",
+      "RAID_KingBahamut_Dragon",
+      "RAID_KingBahamut_Dragon_2"
+     ]
+    }
+   ],
    "assetPath": "Pal/Content/Pal/DataTable/Character/DT_PalMonsterParameter.uasset"
   },
   {
@@ -158,12 +228,6 @@
    "assetPath": "Pal/Content/Pal/DataTable/Character/DT_PalSizeParameter.uasset"
   },
   {
-   "table": "DT_PassiveSkill_Main",
-   "rowStruct": "PalPassiveSkillDatabaseRow",
-   "rows": 1905,
-   "assetPath": "Pal/Content/Pal/DataTable/PassiveSkill/DT_PassiveSkill_Main.uasset"
-  },
-  {
    "table": "DT_StatusEffectFood",
    "rowStruct": "PalStatusEffectFoodDataRow",
    "rows": 54,
@@ -172,25 +236,25 @@
   {
    "table": "DT_UniqueNPC",
    "rowStruct": "PalUniqueNPCDatabaseRow",
-   "rows": 216,
+   "rows": 218,
    "assetPath": "Pal/Content/Pal/DataTable/Character/DT_UniqueNPC.uasset"
   },
   {
    "table": "DT_WazaDataTable",
    "rowStruct": "PalWazaDatabaseRaw",
-   "rows": 385,
+   "rows": 398,
    "assetPath": "Pal/Content/Pal/DataTable/Waza/DT_WazaDataTable.uasset"
   },
   {
    "table": "DT_WazaMasterLevel",
    "rowStruct": "PalWazaMasterLevelDataRow",
-   "rows": 5772,
+   "rows": 5962,
    "assetPath": "Pal/Content/Pal/DataTable/Waza/DT_WazaMasterLevel.uasset"
   },
   {
    "table": "DT_WazaMasterTamago",
    "rowStruct": "PalWazaMasterTamagoDataRow",
-   "rows": 7111,
+   "rows": 7120,
    "assetPath": "Pal/Content/Pal/DataTable/Waza/DT_WazaMasterTamago.uasset"
   }
  ]

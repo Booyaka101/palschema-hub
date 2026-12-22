@@ -1804,5 +1804,61 @@
   "ParentTribeB": "Mothman",
   "ParentGenderB": "None",
   "ChildCharacterID": "Mothman"
+ },
+ "260": {
+  "ParentTribeA": "ThunderBird",
+  "ParentGenderA": "None",
+  "ParentTribeB": "GrassPanda",
+  "ParentGenderB": "None",
+  "ChildCharacterID": "ElecPanda"
+ },
+ "261": {
+  "ParentTribeA": "FlowerDoll",
+  "ParentGenderA": "None",
+  "ParentTribeB": "LeafPrincess",
+  "ParentGenderB": "None",
+  "ChildCharacterID": "LilyQueen"
+ },
+ "262": {
+  "ParentTribeA": "RedArmorBird",
+  "ParentGenderA": "None",
+  "ParentTribeB": "SnowPeafowl",
+  "ParentGenderB": "None",
+  "ChildCharacterID": "Horus"
+ },
+ "263": {
+  "ParentTribeA": "SkyDragon",
+  "ParentGenderA": "None",
+  "ParentTribeB": "BlueThunderHorse",
+  "ParentGenderB": "None",
+  "ChildCharacterID": "ThunderDragonMan"
+ },
+ "264": {
+  "ParentTribeA": "GhostBeast",
+  "ParentGenderA": "None",
+  "ParentTribeB": "WhiteShieldDragon",
+  "ParentGenderB": "None",
+  "ChildCharacterID": "BlackGriffon"
+ },
+ "265": {
+  "ParentTribeA": "MoonChild",
+  "ParentGenderA": "None",
+  "ParentTribeB": "GrimGirl",
+  "ParentGenderB": "None",
+  "ChildCharacterID": "MoonQueen"
+ },
+ "266": {
+  "ParentTribeA": "SleeveRabbit",
+  "ParentGenderA": "None",
+  "ParentTribeB": "WhiteTiger",
+  "ParentGenderB": "None",
+  "ChildCharacterID": "SnowTigerBeastman"
+ },
+ "267": {
+  "ParentTribeA": "LotusDragon",
+  "ParentGenderA": "None",
+  "ParentTribeB": "GhostDragon",
+  "ParentGenderB": "None",
+  "ChildCharacterID": "BlueSkyDragon"
  }
 }

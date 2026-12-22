@@ -17,6 +17,7 @@
     "buildings": "node scripts/build-buildings.mjs",
     "check:buildings": "node scripts/check-buildings.mjs",
     "extract": "node scripts/extract-tables.mjs",
+    "sync:pak": "node scripts/sync-from-pak.mjs",
     "check:values": "node scripts/check-values.mjs",
     "snapshot": "node scripts/snapshot-structs.mjs",
     "snapshot:all": "node scripts/snapshot-structs.mjs all",
