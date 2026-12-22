@@ -1,0 +1,52 @@
+{
+  "title": "palschema-hub",
+  "repo_slug": "palschema-hub",
+  "category": "SCHEMA REGISTRY / CLI",
+  "meta_right": "v0.15.0 · NODE 18+ · MIT",
+  "tagline": "Community schema registry, value browser, and validator CLI for Palworld PalSchema and Workshop mods.",
+  "schematic": "game",
+  "status": "ok",
+  "metrics": [
+    ["SCHEMAS", "31 tables + Workshop"],
+    ["ROW VALUES", "41,402 rows (28 DT)"],
+    ["PALSCHEMA", "0.6.72 / UE4SS 4.0.0"],
+    ["PALWORLD", "1.0.5 (12 SDK pins)"]
+  ],
+  "buttons": [
+    {"label": "OPEN BROWSER", "primary": true},
+    {"label": "QUICK START"},
+    {"label": "RELEASE v0.15.0"}
+  ],
+  "pipeline": [
+    {"title": "Game + SDK", "lines": ["PalworldModdingKit", "paldex + cooked pak"]},
+    {"title": "Derive", "lines": ["derive + augment", "SDK + loader overlay"]},
+    {"title": "Schemas", "lines": ["31 DataTables + item", "Info.json contract"], "accent": true},
+    {"title": "Validate", "lines": ["palschema-validate", "ajv + --migrate CLI"]},
+    {"title": "Publish", "lines": ["GitHub Pages browser", "npm + Nexus archive"]}
+  ],
+  "telemetry_chart": {
+    "subtitle": "PALWORLD 1.0.5 / REGISTRY COVERAGE",
+    "rows": [
+      {"label": "Extracted table values", "pct": 0.903, "value": "28 / 31 tables (41,402)", "tone": "forest"},
+      {"label": "DT_ItemDataTable rows", "pct": 0.991, "value": "2,445 / 2,466 cooked", "tone": "accent"},
+      {"label": "Real Nexus mod tests", "pct": 0.75, "value": "3/4 clean, 1 stale key", "tone": "forest"},
+      {"label": "SDK version snapshots", "pct": 1.0, "value": "12 pinned (0.3.1-1.0)", "tone": "neutral"}
+    ]
+  },
+  "demo": {
+    "title": "palschema-hub · bash",
+    "lines": [
+      {"kind": "cmd", "text": "npx palschema-validate --palschema-version 0.6.3 pals/mynewpal.json"},
+      {"kind": "accent", "text": "WARN pals/mynewpal.json:MyNewPal \"RanchActionData\" requires PalSchema >= 0.6.4"},
+      {"kind": "dim", "text": "  (targeted 0.6.3; Okaetsu/PalSchema#143)"},
+      {"kind": "cmd", "text": "npx palschema-validate --migrate 0.7.2..1.0 ./mods/"},
+      {"kind": "out", "text": "  x DT_PalMonsterParameter > OverridePartnerSkillTextID: removed in 1.0 (was FName)"},
+      {"kind": "cmd", "text": "npx palschema-validate check-package ./examples/official-mod"},
+      {"kind": "ok", "text": "official package OK: 2 rules validated (0 errors, 0 warnings)"}
+    ]
+  },
+  "telemetry": {
+    "github_release": true,
+    "npm": "palschema-validate"
+  }
+}
