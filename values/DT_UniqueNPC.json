@@ -3238,5 +3238,35 @@
   "Clothes": "Mobu_A",
   "Scale": "M",
   "Level": 1
+ },
+ "SorajimaBoss": {
+  "CharacterID": "SorajimaBoss",
+  "NameTextID": "NAME_SorajimaBoss",
+  "OneTalkDTName": "",
+  "TalkBPClass": "",
+  "IsTransientTalkCount": true,
+  "Gender": "Female",
+  "SkinColor": "Light",
+  "Face": "Mobu_A",
+  "HairStyle": "Mobu_B",
+  "HairColor": "Gold",
+  "Clothes": "Mobu_A",
+  "Scale": "M",
+  "Level": 1
+ },
+ "U_SkinChangeGuide": {
+  "CharacterID": "SkinChangeGuide",
+  "NameTextID": "NAME_SkinChangeGuide",
+  "OneTalkDTName": "",
+  "TalkBPClass": "",
+  "IsTransientTalkCount": true,
+  "Gender": "Female",
+  "SkinColor": "Light",
+  "Face": "Mobu_A",
+  "HairStyle": "Mobu_A",
+  "HairColor": "Gold",
+  "Clothes": "Mobu_A",
+  "Scale": "M",
+  "Level": 1
  }
 }

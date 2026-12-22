@@ -19,19 +19,19 @@
       <img alt="Quick Start" src=".github/assets/btn-2-light.svg" height="34" />
     </picture>
   </a>&nbsp;
-  <a href="https://github.com/Booyaka101/palschema-hub/releases/tag/v0.15.0">
+  <a href="https://github.com/Booyaka101/palschema-hub/releases/tag/v0.16.0">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/btn-3-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset=".github/assets/btn-3-light.svg" />
-      <img alt="Release v0.15.0" src=".github/assets/btn-3-light.svg" height="34" />
+      <img alt="Release v0.16.0" src=".github/assets/btn-3-light.svg" height="34" />
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="registry 0.15.0" src="https://img.shields.io/badge/registry-0.15.0-c24d2c?style=flat-square&amp;labelColor=181816" /></a>
+  <a href="CHANGELOG.md"><img alt="registry 0.16.0" src="https://img.shields.io/badge/registry-0.16.0-c24d2c?style=flat-square&amp;labelColor=181816" /></a>
   <a href="https://github.com/Booyaka101/palschema-hub/actions/workflows/self-test.yml"><img alt="CI self-test" src="https://github.com/Booyaka101/palschema-hub/actions/workflows/self-test.yml/badge.svg?style=flat-square&amp;labelColor=181816" /></a>
-  <a href="https://github.com/Okaetsu/PalSchema/releases/tag/0.6.72"><img alt="PalSchema 0.6.72" src="https://img.shields.io/badge/PalSchema-0.6.72-1f6f4a?style=flat-square&amp;labelColor=181816" /></a>
+  <a href="https://github.com/Okaetsu/PalSchema/releases/tag/0.6.73"><img alt="PalSchema 0.6.73" src="https://img.shields.io/badge/PalSchema-0.6.73-1f6f4a?style=flat-square&amp;labelColor=181816" /></a>
   <a href="https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0"><img alt="UE4SS 4.0.0" src="https://img.shields.io/badge/UE4SS-4.0.0-1f6f4a?style=flat-square&amp;labelColor=181816" /></a>
   <a href="LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-5c5a54?style=flat-square&amp;labelColor=181816" /></a>
 </p>
@@ -40,7 +40,7 @@
   <a href="#quick-start">Quick Start</a>&nbsp;&middot;&nbsp;<a href="#pipeline">Pipeline</a>&nbsp;&middot;&nbsp;<a href="#compatibility--version-diff">Compatibility</a>&nbsp;&middot;&nbsp;<a href="#telemetry">Telemetry</a>&nbsp;&middot;&nbsp;<a href="#reference">Reference</a>&nbsp;&middot;&nbsp;<a href="#live-deployments">Deployments</a>
 </p>
 
-A public **schema registry, browser, and validator CLI** for [Palworld](https://store.steampowered.com/app/1623730/Palworld/) **[PalSchema](https://github.com/Okaetsu/PalSchema)** mods and official Workshop packages. PalSchema lets modders patch Palworld's DataTables with JSON, yet there has been no browsable list of what fields each table actually has ([PalSchema issue #53](https://github.com/Okaetsu/PalSchema/issues/53), open since Aug 2025). `palschema-hub` ships 31 SDK-verified DataTable JSON Schemas, the `Info.json` Workshop contract, 41,402 extracted game rows across 28 tables, a zero-build GitHub Pages browser, and the [`palschema-validate`](https://www.npmjs.com/package/palschema-validate) CLI.
+A public **schema registry, browser, and validator CLI** for [Palworld](https://store.steampowered.com/app/1623730/Palworld/) **[PalSchema](https://github.com/Okaetsu/PalSchema)** mods and official Workshop packages. PalSchema lets modders patch Palworld's DataTables with JSON, yet there has been no browsable list of what fields each table actually has ([PalSchema issue #53](https://github.com/Okaetsu/PalSchema/issues/53), open since Aug 2025). `palschema-hub` ships 31 SDK-verified DataTable JSON Schemas, the `Info.json` Workshop contract, 39,075 extracted Palworld 1.1.1 game rows across 26 tables, a zero-build GitHub Pages browser, and the [`palschema-validate`](https://www.npmjs.com/package/palschema-validate) CLI.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/demo-dark.svg" />
@@ -97,7 +97,7 @@ Requirements: Node.js >= 18 (uses global `fetch`). Verified on Node 22.
 - **`/schemas/v1.0/*.schema.json`**: 31 per-table JSON Schemas, one per moddable DataTable, plus `PalStaticItemData.schema.json`.
 - **`/schemas/index.json`**: machine-readable table-name to schema-path listing.
 - **`/schemas/info-json.schema.json`**: JSON Schema for an **official Workshop package's** `Info.json` (Palworld's first-party mod system, alongside the UE4SS-era PalSchema format).
-- **`/values/<Table>.json`**: the **current row values** for 28 of those tables (41,402 rows), read out of the game's own cooked DataTables. Browse them at [`values.html`](https://booyaka101.github.io/palschema-hub/values.html).
+- **`/values/<Table>.json`**: the **current row values** for 26 of those tables (39,075 rows, Palworld 1.1.1), read out of the game's own cooked DataTables. Browse them at [`values.html`](https://booyaka101.github.io/palschema-hub/values.html). `DT_PalDropItem` and `DT_PassiveSkill_Main` gained mid-struct fields in 1.1.1 and are listed in `values/index.json` `unsupported` until a 1.1.1 `Mappings.usmap` or SDK regeneration lands.
 - **`/index.html`**: zero-build, searchable schema browser hosted on GitHub Pages.
 - **`/cli/`**: `palschema-validate` (alias `palsc`), an ajv-powered CLI that validates mod JSON/JSONC and official Workshop packages locally or in CI.
 - **`/.github/workflows/palschema-ci.yml.example`**: drop-in CI workflow template for mod repos.
@@ -110,9 +110,9 @@ Requirements: Node.js >= 18 (uses global `fetch`). Verified on Node 22.
 
 ## Compatibility & Version Diff
 
-[![Palworld 1.0.5](https://img.shields.io/badge/Palworld-1.0.5-c24d2c)](versions.json)
+[![Palworld 1.1.1](https://img.shields.io/badge/Palworld-1.1.1-c24d2c)](versions.json)
 
-**Compatible with PalSchema 0.6.72 + the [UE4SS build it requires](https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0) (UE4SS 4.0.0, tag `palworld-4.0.0`, released December 3 2026).** SDK head pinned at `SDK e663245` (`localcc/PalworldModdingKit`).
+**Compatible with PalSchema 0.6.73 + the [UE4SS build it requires](https://github.com/Okaetsu/RE-UE4SS/releases/tag/palworld-4.0.0) (UE4SS 4.0.0, tag `palworld-4.0.0`, released December 3 2026).** SDK head pinned at `SDK e663245` (`localcc/PalworldModdingKit`).
 
 Every Palworld patch can add, remove, or rename DataTable row-struct fields. Below is a verified `0.7.2..1.0` delta on `PalCharacterParameterDatabaseRow` (shared by `DT_PalMonsterParameter` and `DT_PalHumanParameter`):
 
@@ -152,13 +152,13 @@ Every Palworld patch can add, remove, or rename DataTable row-struct fields. Bel
 ## Reference
 
 <details>
-<summary><strong>PalSchema 0.6.1 to 0.6.72 compatibility details</strong></summary>
+<summary><strong>PalSchema 0.6.1 to 0.6.73 compatibility details</strong></summary>
 
-No DataTable field, path, or row-validation behavior changed in 0.6.1 -> 0.6.72 (checked against the diffs, not just the release notes). What did change:
+No DataTable field, path, or row-validation behavior changed in 0.6.1 -> 0.6.73 (checked against the diffs, not just the release notes). What did change:
 
 - **0.6.4** lets new pals carry ranch suitability through `RanchActionData` in pals JSON ([#143](https://github.com/Okaetsu/PalSchema/pull/143)), a key that exists only in PalSchema's loader, never on a UE row struct. This registry tracks it (and every other loader-implemented key) in [`structs/loader-overlay.json`](structs/loader-overlay.json), read off the loader source with per-entry provenance.
 - **0.6.5** rewrote the constraints in PalSchema's own `assets/schemas/items.schema.json` ([#145](https://github.com/Okaetsu/PalSchema/pull/145)). Those are now **ported into this registry's item-loader schema** (see [`structs/upstream-constraints.json`](structs/upstream-constraints.json)), so the validator catches bad icon paths, out-of-range values, and missing new-item fields it used to wave through.
-- **0.6.6, 0.6.7, 0.6.71, and 0.6.72** touch nothing this registry derives from: 0.6.6 is only the UE4SS bump to `2281fa31`, 0.6.7 fixes an `FSoftObjectPtr` crash in the appearance loader ([#149](https://github.com/Okaetsu/PalSchema/pull/149)), 0.6.71 is a signature refresh (`include/SDK/PalSignatures.h`, two lines) on the same UE4SS build, and 0.6.72 bumps the `deps/RE-UE4SS` submodule to UE4SS `4.0.0` alongside `version.h`. The upstream `0.6.4...0.6.72` compare leaves `assets/schemas/items.schema.json` at blob `b41a965` for all five tags, and adds no loader key to any of `PalItemModLoader`, `PalMonsterModLoader`, or `PalHumanModLoader`.
+- **0.6.6, 0.6.7, 0.6.71, 0.6.72, and 0.6.73** touch nothing this registry derives from: 0.6.6 is only the UE4SS bump to `2281fa31`, 0.6.7 fixes an `FSoftObjectPtr` crash in the appearance loader ([#149](https://github.com/Okaetsu/PalSchema/pull/149)), 0.6.71 is a signature refresh (`include/SDK/PalSignatures.h`, two lines) on the same UE4SS build, 0.6.72 bumps the `deps/RE-UE4SS` submodule to UE4SS `4.0.0` alongside `version.h`, and 0.6.73 refreshes signatures for patch 1.1 on the same UE4SS `4.0.0` build (`deps/RE-UE4SS` and `version.h` only). The upstream `0.6.4...0.6.73` compare leaves `assets/schemas/items.schema.json` at blob `b41a965` across all tags, and adds no loader key to any of `PalItemModLoader`, `PalMonsterModLoader`, or `PalHumanModLoader`.
 - **0.6.3** fixed `.jsonc` schema application ([#139](https://github.com/Okaetsu/PalSchema/pull/139)) and added unknown-property warnings to the item loader ([#138](https://github.com/Okaetsu/PalSchema/pull/138)), the same warn-don't-reject semantics `palschema-validate` adopted in 0.4.0.
 
 Validated against real published PalSchema mods; see [`tests/real-mods/SOURCES.md`](tests/real-mods/SOURCES.md).
@@ -230,7 +230,7 @@ WARN pals/mynewpal.json:MyNewPal "RanchActionData" requires PalSchema >= 0.6.4 w
 | flag | meaning |
 |---|---|
 | `--version <v>` | Palworld version to validate against (default: the newest the registry knows) |
-| `--palschema-version <v>` | PalSchema release to target (e.g. `0.6.72`); flags newer loader keys and prints the required UE4SS build. Unknown values fail loudly |
+| `--palschema-version <v>` | PalSchema release to target (e.g. `0.6.73`); flags newer loader keys and prints the required UE4SS build. Unknown values fail loudly |
 | `--check-ue4ss` | show the recorded PalSchema-to-UE4SS compatibility matrix (or check one release with `--palschema-version`) and exit |
 | `--migrate <a>..<b>` | scan mods for fields removed/retyped between two game versions (e.g. `0.7.2..1.0`), mutually exclusive with `--version` |
 | `--registry <r>` | schema source: a base URL, **or** a local repo-root path (`.`). Default: `https://raw.githubusercontent.com/<owner>/palschema-hub/main` |
@@ -295,7 +295,7 @@ The hub includes a [package checker page](https://booyaka101.github.io/palschema
 
 ### Every table's values, from the game itself
 
-[`values.html`](https://booyaka101.github.io/palschema-hub/values.html) browses the **current row values for 28 of the 31 registry tables (41,402 rows)**: pals, passives, waza, recipes, drops, lotteries, and the rest, each row with a paste-ready raw-table patch. `values/<Table>.json` is the same data as plain JSON, and `values/index.json` lists what shipped, the row struct each table uses, and which three tables do not extract yet (with the reason).
+[`values.html`](https://booyaka101.github.io/palschema-hub/values.html) browses the **current row values for 26 of the 31 registry tables (39,075 rows, Palworld 1.1.1)**: pals, waza, recipes, items, lotteries, and the rest, each row with a paste-ready raw-table patch. `values/<Table>.json` is the same data as plain JSON, and `values/index.json` lists what shipped, the row struct each table uses, and which five tables do not extract yet (with the reason, including the 1.1.1 mid-struct shifts on `DT_PalDropItem` and `DT_PassiveSkill_Main`).
 
 This is read out of the game's own cooked DataTables by `scripts/extract-tables.mjs` (`npm run extract`), not scraped: `Pal-Windows.pak` (pak v11) -> full directory index -> the file's own block table -> Oodle -> the package name table -> unversioned properties, resolved through a `.usmap` mappings file. Palworld statically links Oodle and ships no redistributable `oo2core`, so decompression goes through `tools/ooz-decompress`, a small Rust helper built on the pure-Rust `oozextract` crate. **You only need any of that to re-extract**: the registry ships the JSON, and the CLI never touches it.
 
@@ -303,7 +303,7 @@ This is read out of the game's own cooked DataTables by `scripts/extract-tables.
 
 ### Item asset reference (values, not just schemas)
 
-[`items.html`](https://booyaka101.github.io/palschema-hub/items.html) is a searchable per-item **value** reference for `DT_ItemDataTable` (**2,445 rows, current-game Palworld 1.0.4, 2026-09-07**): row name -> `ItemActorClass` / `ItemStaticClass` / `ItemDynamicClass` / visual fields, plus stats (`SortId`, `Rarity`, `Durability`, Defense/Health) and the full row JSON to copy as a base for variants. Motivated by [PalSchema #53](https://github.com/Okaetsu/PalSchema/issues/53): cloning an equipment row without its `ItemActorClass` silently loses the model in-game (the game ships variants by pointing at another item's actor, e.g. LightzHelmet -> `"IronHelmet"`). Machine-readable: [`items.json`](https://booyaka101.github.io/palschema-hub/items.json).
+[`items.html`](https://booyaka101.github.io/palschema-hub/items.html) is a searchable per-item **value** reference for `DT_ItemDataTable` (**2,496 rows, Palworld 1.1.1, 2026-12-22**; base from paldb.cc v1.0.5 with changed fields and 51 new rows synced from the 1.1.1 cooked pak, Steam build `27405241`, via `scripts/sync-from-pak.mjs`): row name -> `ItemActorClass` / `ItemStaticClass` / `ItemDynamicClass` / visual fields, plus stats (`SortId`, `Rarity`, `Durability`, Defense/Health) and the full row JSON to copy as a base for variants. Motivated by [PalSchema #53](https://github.com/Okaetsu/PalSchema/issues/53): cloning an equipment row without its `ItemActorClass` silently loses the model in-game (the game ships variants by pointing at another item's actor, e.g. LightzHelmet -> `"IronHelmet"`). Machine-readable: [`items.json`](https://booyaka101.github.io/palschema-hub/items.json).
 
 Until 0.4.0 the values came from the public paldex FModel dump, frozen at Jan-2024 (947 rows, with the dead field `SortID`, which the current game renamed to `SortId`). Now `scripts/build-items.mjs` scrapes **[paldb.cc](https://paldb.cc/en/Items_Table)** (robots.txt `Allow: /`; 2,466 listed rows at 1.0.4), one cached page per item, one row per rarity variant. The scrape reads paldb's version footer and refuses to write if it disagrees with the build the script claims to capture, and the page cache is keyed by game version. **Merge rule:** fields paldb.cc doesn't render (`VisualBlueprintClassSoft`, `DropItemType`, `GrantEffect*`, `TechnologyTreeLock`, ...) are filled from the old paldex file where the row existed in Jan-2024; **paldb wins every conflict**; the per-row split is recorded in `fieldSources`; rows only in the old file are kept (marked by `fieldSources[row].paldb = []`). A few TEST/untranslated rows have no paldb page and are absent (~20 of 2,466, reported by the build).
 
@@ -311,7 +311,7 @@ Gate: `npm run check:items` validates every row against `schemas/v1.0/DT_ItemDat
 
 ### Building reference (two tables, one row name)
 
-[`buildings.html`](https://booyaka101.github.io/palschema-hub/buildings.html) is the same idea for buildings (**483 rows, current-game Palworld 1.0.4**) and untangles the common trap (issue #21): a building spans **two DataTables sharing one row name**. The Egg Incubator is `HatchingPalEgg` in `DT_MapObjectMasterDataTable` (world-object side: `Hp`, `Defense`, `DeteriorationDamage`, ...) **and** in `DT_BuildObjectDataTable` (build side: `TypeA`/`TypeB`, `Rank`, `SortId`, `BuildExpRate`, ...), while the unlocking `DT_TechnologyRecipeUnlock` row prefixes it (`Special_HatchingPalEgg`, with `UnlockBuildObjects: ["HatchingPalEgg"]`). Each building page shows both rows, materials mapped back to item Codes, and copy/paste JSON for a raw-table mod.
+[`buildings.html`](https://booyaka101.github.io/palschema-hub/buildings.html) is the same idea for buildings (**483 rows, Palworld 1.1.1**; base from paldb.cc v1.0.5 with changed DataTable fields synced from the 1.1.1 cooked pak, Steam build `27405241`, via `scripts/sync-from-pak.mjs`) and untangles the common trap (issue #21): a building spans **two DataTables sharing one row name**. The Egg Incubator is `HatchingPalEgg` in `DT_MapObjectMasterDataTable` (world-object side: `Hp`, `Defense`, `DeteriorationDamage`, ...) **and** in `DT_BuildObjectDataTable` (build side: `TypeA`/`TypeB`, `Rank`, `SortId`, `BuildExpRate`, ...), while the unlocking `DT_TechnologyRecipeUnlock` row prefixes it (`Special_HatchingPalEgg`, with `UnlockBuildObjects: ["HatchingPalEgg"]`). Each building page shows both rows, the materials mapped back to item Codes, and copy/paste JSON for a raw-table mod.
 
 `scripts/build-buildings.mjs` scrapes paldb.cc's ten construction category pages, routes every field to the table whose schema declares it (the two schemas share no field name), and refuses to write when paldb's version footer disagrees with the target build. Fields paldb doesn't render (`BlueprintClassName`, `RequiredBuildWorkAmount`, raw `Material1..4` columns) are absent, not zero. Gate: `npm run check:buildings`, run by `npm test`. Because those category indexes cover a shifting subset (the 1.0.4 crawl stopped listing 16 buildings including `HatchingPalEgg` even though `DT_BuildObjectDataTable` is byte-identical across 1.0.3 and 1.0.4), anything carried by the previous file is queued by display name and re-read from its own page; `_provenance.carriedForwardRows` counts them.
 
@@ -423,7 +423,7 @@ index.html                     schema browser (vanilla HTML/CSS/JS, no build ste
 package.html                   mod package checker (official/UE4SS badge; loads examples/)
 items.html + items.json        per-item value reference for DT_ItemDataTable (asset reuse)
 buildings.html + buildings.json building reference (DT_MapObjectMasterDataTable + DT_BuildObjectDataTable)
-values.html + values/*.json    current row values for 28 tables, read from the game's DataTables
+values.html + values/*.json    current row values for 26 tables (39,075 rows, Palworld 1.1.1)
 tools/ooz-decompress/          Rust helper: Oodle decompression for the extractor (build on demand)
 diff.html                      version-diff viewer (what changed between game versions)
 versions.json                  Palworld version -> pinned SDK commit (plus aliases + sdkHead)
@@ -463,7 +463,7 @@ nexus/                         offline archive published on Nexus Mods (zip rebu
 - **Schema browser:** https://booyaka101.github.io/palschema-hub/ (GitHub Pages, deploy gated on acceptance tests)
 - **Item asset reference:** https://booyaka101.github.io/palschema-hub/items.html (`DT_ItemDataTable` values)
 - **Building reference:** https://booyaka101.github.io/palschema-hub/buildings.html (world + build table pairs)
-- **Table values:** https://booyaka101.github.io/palschema-hub/values.html (41,402 rows across 28 tables)
+- **Table values:** https://booyaka101.github.io/palschema-hub/values.html (39,075 rows across 26 tables, Palworld 1.1.1)
 - **Version diff:** https://booyaka101.github.io/palschema-hub/diff.html (row-struct changes between game versions)
 - **Package checker:** https://booyaka101.github.io/palschema-hub/package.html (official Workshop / UE4SS badge)
 - **CLI on npm:** [`palschema-validate`](https://www.npmjs.com/package/palschema-validate) (`npx palschema-validate --version 1.0 <files>`)

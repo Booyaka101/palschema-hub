@@ -1684,5 +1684,209 @@
  },
  "OilPump02": {
   "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_OilPump02.T_icon_buildObject_OilPump02"
+ },
+ "Wood_DiagonalFence": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Wood_DiagonalFence.T_icon_buildObject_Wood_DiagonalFence"
+ },
+ "Stone_DiagonalFence": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Stone_DiagonalFence.T_icon_buildObject_Stone_DiagonalFence"
+ },
+ "Iron_DiagonalFence": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Iron_DiagonalFence.T_icon_buildObject_Iron_DiagonalFence"
+ },
+ "Glass_DiagonalFence": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Glass_DiagonalFence.T_icon_buildObject_Glass_DiagonalFence"
+ },
+ "JapaneseStyle_DiagonalFence": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_JapaneseStyle_DiagonalFence.T_icon_buildObject_JapaneseStyle_DiagonalFence"
+ },
+ "SF_DiagonalFence": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_SF_DiagonalFence.T_icon_buildObject_SF_DiagonalFence"
+ },
+ "Ancient_DiagonalFence": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Ancient_DiagonalFence.T_icon_buildObject_Ancient_DiagonalFence"
+ },
+ "ManganesePit_2": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_ManganesePit_2.T_icon_buildObject_ManganesePit_2"
+ },
+ "WeaponDisplay_Floor": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_WeaponDisplay_Floor.T_icon_buildObject_WeaponDisplay_Floor"
+ },
+ "WeaponDisplay_Wall": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_WeaponDisplay_Wall.T_icon_buildObject_WeaponDisplay_Wall"
+ },
+ "ExpeditionAncient": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_ExpeditionAncient.T_icon_buildObject_ExpeditionAncient"
+ },
+ "WoodenBoat01": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_WoodenBoat01.T_icon_buildObject_WoodenBoat01"
+ },
+ "WhaleShrineReplica": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_WhaleShrineReplica.T_icon_buildObject_WhaleShrineReplica"
+ },
+ "JapaneseUmbrella": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_JapaneseUmbrella.T_icon_buildObject_JapaneseUmbrella"
+ },
+ "GangTent": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_GangTent.T_icon_buildObject_GangTent"
+ },
+ "BlueprintDecoration": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_BlueprintDecoration.T_icon_buildObject_BlueprintDecoration"
+ },
+ "YakushimaKnightStatue": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_YakushimaKnightStatue.T_icon_buildObject_YakushimaKnightStatue"
+ },
+ "WellDecoration": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_WellDecoration.T_icon_buildObject_WellDecoration"
+ },
+ "CannonDecoration": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_CannonDecoration.T_icon_buildObject_CannonDecoration"
+ },
+ "GoldBars": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_GoldBars.T_icon_buildObject_GoldBars"
+ },
+ "OpenTent": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_OpenTent.T_icon_buildObject_OpenTent"
+ },
+ "CartDecoration": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_CartDecoration.T_icon_buildObject_CartDecoration"
+ },
+ "EagleStatueReplica": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_EagleStatueReplica.T_icon_buildObject_EagleStatueReplica"
+ },
+ "GasTankDecoration": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_GasTankDecoration.T_icon_buildObject_GasTankDecoration"
+ },
+ "ToriiDecoration": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_ToriiDecoration.T_icon_buildObject_ToriiDecoration"
+ },
+ "YakushimaTree01": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_YakushimaTree01.T_icon_buildObject_YakushimaTree01"
+ },
+ "YakushimaTree02": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_YakushimaTree02.T_icon_buildObject_YakushimaTree02"
+ },
+ "YakushimaTree03": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_YakushimaTree03.T_icon_buildObject_YakushimaTree03"
+ },
+ "YakushimaMushroom": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_YakushimaMushroom.T_icon_buildObject_YakushimaMushroom"
+ },
+ "Furniture_PalSphere": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalSphere.T_icon_buildObject_Furniture_PalSphere"
+ },
+ "Furniture_PalSphere_Giga": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalSphere_Giga.T_icon_buildObject_Furniture_PalSphere_Giga"
+ },
+ "Furniture_PalSphere_Mega": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalSphere_Mega.T_icon_buildObject_Furniture_PalSphere_Mega"
+ },
+ "Furniture_PalSphere_Tera": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalSphere_Tera.T_icon_buildObject_Furniture_PalSphere_Tera"
+ },
+ "Furniture_PalSphere_Master": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalSphere_Master.T_icon_buildObject_Furniture_PalSphere_Master"
+ },
+ "Furniture_PalSphere_Legend": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalSphere_Legend.T_icon_buildObject_Furniture_PalSphere_Legend"
+ },
+ "Furniture_PalSphere_Ultimate": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalSphere_Ultimate.T_icon_buildObject_Furniture_PalSphere_Ultimate"
+ },
+ "Furniture_PalSphere_Exotic": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalSphere_Exotic.T_icon_buildObject_Furniture_PalSphere_Exotic"
+ },
+ "Furniture_PalSphere_Ancient1": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalSphere_Ancient1.T_icon_buildObject_Furniture_PalSphere_Ancient1"
+ },
+ "Furniture_PalSphere_Ancient2": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalSphere_Ancient2.T_icon_buildObject_Furniture_PalSphere_Ancient2"
+ },
+ "Furniture_PalEgg": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalEgg.T_icon_buildObject_Furniture_PalEgg"
+ },
+ "Furniture_PalEgg_Fire": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalEgg_Fire.T_icon_buildObject_Furniture_PalEgg_Fire"
+ },
+ "Furniture_PalEgg_Water": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalEgg_Water.T_icon_buildObject_Furniture_PalEgg_Water"
+ },
+ "Furniture_PalEgg_Electricity": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalEgg_Electricity.T_icon_buildObject_Furniture_PalEgg_Electricity"
+ },
+ "Furniture_PalEgg_Leaf": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalEgg_Leaf.T_icon_buildObject_Furniture_PalEgg_Leaf"
+ },
+ "Furniture_PalEgg_Dark": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalEgg_Dark.T_icon_buildObject_Furniture_PalEgg_Dark"
+ },
+ "Furniture_PalEgg_Dragon": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalEgg_Dragon.T_icon_buildObject_Furniture_PalEgg_Dragon"
+ },
+ "Furniture_PalEgg_Earth": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalEgg_Earth.T_icon_buildObject_Furniture_PalEgg_Earth"
+ },
+ "Furniture_PalEgg_Ice": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalEgg_Ice.T_icon_buildObject_Furniture_PalEgg_Ice"
+ },
+ "Furniture_PalEgg_Mutation": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalEgg_Mutation.T_icon_buildObject_Furniture_PalEgg_Mutation"
+ },
+ "Furniture_PalEgg_SpecialMutation": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalEgg_SpecialMutation.T_icon_buildObject_Furniture_PalEgg_SpecialMutation"
+ },
+ "Furniture_PalEgg_WorldTree": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalEgg_WorldTree.T_icon_buildObject_Furniture_PalEgg_WorldTree"
+ },
+ "Furniture_PalEgg_WorldTreeDragon": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_Furniture_PalEgg_WorldTreeDragon.T_icon_buildObject_Furniture_PalEgg_WorldTreeDragon"
+ },
+ "YakushimaPainting_Heart": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_YakushimaPainting_Heart.T_icon_buildObject_YakushimaPainting_Heart"
+ },
+ "YakushimaPainting_Cthulhu": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_YakushimaPainting_Cthulhu.T_icon_buildObject_YakushimaPainting_Cthulhu"
+ },
+ "YakushimaPainting_DesertLandscape": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_YakushimaPainting_DesertLandscape.T_icon_buildObject_YakushimaPainting_DesertLandscape"
+ },
+ "YakushimaPainting_DesertVillage": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_YakushimaPainting_DesertVillage.T_icon_buildObject_YakushimaPainting_DesertVillage"
+ },
+ "YakushimaPainting_Tree": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_YakushimaPainting_Tree.T_icon_buildObject_YakushimaPainting_Tree"
+ },
+ "YakushimaPainting_Slime": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_YakushimaPainting_Slime.T_icon_buildObject_YakushimaPainting_Slime"
+ },
+ "YakushimaSunflower": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_YakushimaSunflower.T_icon_buildObject_YakushimaSunflower"
+ },
+ "WorldTreeCurvedLamp": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_WorldTreeCurvedLamp.T_icon_buildObject_WorldTreeCurvedLamp"
+ },
+ "WorldTreeHangingLamp": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_WorldTreeHangingLamp.T_icon_buildObject_WorldTreeHangingLamp"
+ },
+ "WorldTreeLamppost": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_WorldTreeLamppost.T_icon_buildObject_WorldTreeLamppost"
+ },
+ "KingWhaleStatue": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_KingWhaleStatue.T_icon_buildObject_KingWhaleStatue"
+ },
+ "IceHorse_DarkStatue": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_IceHorse_DarkStatue.T_icon_buildObject_IceHorse_DarkStatue"
+ },
+ "SaintCentaurStatue": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_SaintCentaurStatue.T_icon_buildObject_SaintCentaurStatue"
+ },
+ "BlackCentaurStatue": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_BlackCentaurStatue.T_icon_buildObject_BlackCentaurStatue"
+ },
+ "PoseidonOrcaStatue": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_PoseidonOrcaStatue.T_icon_buildObject_PoseidonOrcaStatue"
+ },
+ "WorldTreeDragonStatue": {
+  "SoftIcon": "/Game/Pal/Texture/BuildObject/PNG/T_icon_buildObject_WorldTreeDragonStatue.T_icon_buildObject_WorldTreeDragonStatue"
  }
 }

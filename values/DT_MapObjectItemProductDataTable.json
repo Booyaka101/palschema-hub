@@ -78,5 +78,10 @@
   "Product_Id": "ManganeseOre",
   "RequiredWorkAmount": 20000,
   "AutoWorkAmountBySec": 0
+ },
+ "ManganesePit_2": {
+  "Product_Id": "ManganeseOre",
+  "RequiredWorkAmount": 20000,
+  "AutoWorkAmountBySec": 0
  }
 }

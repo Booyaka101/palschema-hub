@@ -3619,5 +3619,44 @@
  },
  "BossDefeatReward_DomeArmorDragon": {
   "Icon": "/Game/Others/InventoryItemIcon/Texture/T_icon_item_BossDefeatReward_DomeArmorDragon.T_icon_item_BossDefeatReward_DomeArmorDragon"
+ },
+ "Player_Outfit_GrassBoss001": {
+  "Icon": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Armor_Player_Outfit_GrassBoss001.T_itemicon_Armor_Player_Outfit_GrassBoss001"
+ },
+ "Player_Outfit_ForestBoss001": {
+  "Icon": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Armor_Player_Outfit_ForestBoss001.T_itemicon_Armor_Player_Outfit_ForestBoss001"
+ },
+ "Player_Outfit_ElectricBoss001": {
+  "Icon": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Armor_Player_Outfit_ElectricBoss001.T_itemicon_Armor_Player_Outfit_ElectricBoss001"
+ },
+ "Player_Outfit_DesertBoss001": {
+  "Icon": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Armor_Player_Outfit_DesertBoss001.T_itemicon_Armor_Player_Outfit_DesertBoss001"
+ },
+ "Player_Outfit_SnowBoss001": {
+  "Icon": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Armor_Player_Outfit_SnowBoss001.T_itemicon_Armor_Player_Outfit_SnowBoss001"
+ },
+ "Player_Outfit_SakurajimaBoss001": {
+  "Icon": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Armor_Player_Outfit_SakurajimaBoss001.T_itemicon_Armor_Player_Outfit_SakurajimaBoss001"
+ },
+ "Player_Outfit_VikingBoss001": {
+  "Icon": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Armor_Player_Outfit_VikingBoss001.T_itemicon_Armor_Player_Outfit_VikingBoss001"
+ },
+ "Player_Outfit_SorajimaBoss001": {
+  "Icon": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Armor_Player_Outfit_SorajimaBoss001.T_itemicon_Armor_Player_Outfit_SorajimaBoss001"
+ },
+ "Player_Outfit_WorldTreeBoss001": {
+  "Icon": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Armor_Player_Outfit_WorldTreeBoss001.T_itemicon_Armor_Player_Outfit_WorldTreeBoss001"
+ },
+ "Egg_Gold": {
+  "Icon": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Egg_Gold.T_itemicon_Material_Egg_Gold"
+ },
+ "PalEgg_SpecialMutationPal": {
+  "Icon": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalEgg_SpecialMutationPal.T_itemicon_Material_PalEgg_SpecialMutationPal"
+ },
+ "PalEgg_WorldTreeDragon_01": {
+  "Icon": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_PalEgg_WorldTreeDragon_01.T_itemicon_Material_PalEgg_WorldTreeDragon_01"
+ },
+ "Cloth2": {
+  "Icon": "/Game/Others/InventoryItemIcon/Texture/T_itemicon_Material_Cloth2.T_itemicon_Material_Cloth2"
  }
 }

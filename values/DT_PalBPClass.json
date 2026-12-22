@@ -2818,5 +2818,59 @@
  },
  "NPC_Male_DarkTrader_04": {
   "BPClass": "/Game/Pal/Blueprint/Character/NPC/Fat/BP_NPC_DarkTrader_04.BP_NPC_DarkTrader_04_C"
+ },
+ "BOSS_WorldTreeDragon_otomo": {
+  "BPClass": "/Game/Pal/Blueprint/Character/Monster/PalActorBP/WorldTreeDragon/BP_WorldTreeDragon_BOSS_otomo.BP_WorldTreeDragon_BOSS_otomo_C"
+ },
+ "NPC_SorajimaBoss": {
+  "BPClass": "/Game/Pal/Blueprint/Character/NPC/Normal/BP_NPC_SorajimaBoss.BP_NPC_SorajimaBoss_C"
+ },
+ "BOSS_KingWhale_2": {
+  "BPClass": "/Game/Pal/Blueprint/Character/Monster/PalActorBP/KingWhale/BP_KingWhale_BOSS_Hard.BP_KingWhale_BOSS_Hard_C"
+ },
+ "GYM_WorldTreeDragon_3": {
+  "BPClass": "/Game/Pal/Blueprint/Character/Monster/PalActorBP/WorldTreeDragon/BP_WorldTreeDragon_GYM_Ultra.BP_WorldTreeDragon_GYM_Ultra_C"
+ },
+ "ChickenPal_Gold": {
+  "BPClass": "/Game/Pal/Blueprint/Character/Monster/PalActorBP/ChickenPal/BP_ChickenPal_Gold.BP_ChickenPal_Gold_C"
+ },
+ "BOSS_ChickenPal_Gold": {
+  "BPClass": "/Game/Pal/Blueprint/Character/Monster/PalActorBP/ChickenPal/BP_ChickenPal_Gold_BOSS.BP_ChickenPal_Gold_BOSS_C"
+ },
+ "NPC_ForestBoss_Quest_Ally": {
+  "BPClass": "/Game/Pal/Blueprint/Character/NPC/Normal/BP_NPC_ForestBoss_Quest_Ally.BP_NPC_ForestBoss_Quest_Ally_C"
+ },
+ "PREDATOR_KingBahamut_Quest_ElectricBoss": {
+  "BPClass": "/Game/Pal/Blueprint/Quest/ElectricBoss/NPC/BP_KingBahamut_BOSS_Predator_Quest_ElectricBoss.BP_KingBahamut_BOSS_Predator_Quest_ElectricBoss_C"
+ },
+ "NPC_VikingBoss_Quest_Ally": {
+  "BPClass": "/Game/Pal/Blueprint/Quest/VikingBoss/NPC/BP_NPC_VikingBoss_Quest_Ally.BP_NPC_VikingBoss_Quest_Ally_C"
+ },
+ "PREDATOR_Garm_Quest_VikingBoss_Capture01": {
+  "BPClass": "/Game/Pal/Blueprint/Quest/VikingBoss/NPC/BP_PREDATOR_Garm_Quest_VikingBoss_Capture01.BP_PREDATOR_Garm_Quest_VikingBoss_Capture01_C"
+ },
+ "PREDATOR_WhiteTiger_Ground_Quest_VikingBoss_Capture02": {
+  "BPClass": "/Game/Pal/Blueprint/Quest/VikingBoss/NPC/BP_PREDATOR_WhiteTiger_Ground_Quest_VikingBoss_Capture02.BP_PREDATOR_WhiteTiger_Ground_Quest_VikingBoss_Capture02_C"
+ },
+ "PREDATOR_ScorpionMan_Quest_VikingBoss_Capture03": {
+  "BPClass": "/Game/Pal/Blueprint/Quest/VikingBoss/NPC/BP_PREDATOR_ScorpionMan_Quest_VikingBoss_Capture03.BP_PREDATOR_ScorpionMan_Quest_VikingBoss_Capture03_C"
+ },
+ "PREDATOR_Garm_Quest_VikingBoss_Rejoin": {
+  "BPClass": "/Game/Pal/Blueprint/Quest/VikingBoss/NPC/BP_PREDATOR_Garm_Quest_VikingBoss_Rejoin.BP_PREDATOR_Garm_Quest_VikingBoss_Rejoin_C"
+ },
+ "PREDATOR_Garm_Quest_VikingBoss_RejoinAwaken": {
+  "BPClass": "/Game/Pal/Blueprint/Quest/VikingBoss/NPC/BP_PREDATOR_Garm_Quest_VikingBoss_RejoinAwaken.BP_PREDATOR_Garm_Quest_VikingBoss_RejoinAwaken_C"
+ },
+ "NPC_DesertBoss_Quest_Ally": {
+  "BPClass": "/Game/Pal/Blueprint/Quest/DesertBoss/NPC/BP_NPC_DesertBoss_Quest_Ally.BP_NPC_DesertBoss_Quest_Ally_C"
+ },
+ "Horus_Quest_DesertBoss_Ally": {
+  "BPClass": "/Game/Pal/Blueprint/Quest/DesertBoss/NPC/BP_Horus_Quest_DesertBoss_Ally.BP_Horus_Quest_DesertBoss_Ally_C"
+ },
+ "NPC_Police_Rifle_Quest_DesertBoss": {
+  "BPClass": "/Game/Pal/Blueprint/Quest/DesertBoss/NPC/BP_NPC_Police_Rifle_Quest_DesertBoss.BP_NPC_Police_Rifle_Quest_DesertBoss_C"
+ },
+ "ThunderDragonMan_Quest_ElectricBoss": {
+  "BPClass": "/Game/Pal/Blueprint/Quest/ElectricBoss/NPC/BP_ThunderDragonMan_Quest_ElectricBoss.BP_ThunderDragonMan_Quest_ElectricBoss_C"
  }
 }
