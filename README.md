@@ -40,7 +40,11 @@
   <a href="#quick-start">Quick Start</a>&nbsp;&middot;&nbsp;<a href="#pipeline">Pipeline</a>&nbsp;&middot;&nbsp;<a href="#compatibility--version-diff">Compatibility</a>&nbsp;&middot;&nbsp;<a href="#telemetry">Telemetry</a>&nbsp;&middot;&nbsp;<a href="#reference">Reference</a>&nbsp;&middot;&nbsp;<a href="#live-deployments">Deployments</a>
 </p>
 
-A public **schema registry, browser, and validator CLI** for [Palworld](https://store.steampowered.com/app/1623730/Palworld/) **[PalSchema](https://github.com/Okaetsu/PalSchema)** mods and official Workshop packages. PalSchema lets modders patch Palworld's DataTables with JSON, yet there has been no browsable list of what fields each table actually has ([PalSchema issue #53](https://github.com/Okaetsu/PalSchema/issues/53), open since Aug 2025). `palschema-hub` ships 31 SDK-verified DataTable JSON Schemas, the `Info.json` Workshop contract, 39,075 extracted Palworld 1.1.1 game rows across 26 tables, a zero-build GitHub Pages browser, and the [`palschema-validate`](https://www.npmjs.com/package/palschema-validate) CLI.
+**Palworld raw-table schema registry, browser, and validator CLI** for [PalSchema](https://github.com/Okaetsu/PalSchema) mods and official [Palworld](https://store.steampowered.com/app/1623730/Palworld/) Workshop packages. PalSchema lets modders patch Palworld DataTables with JSON, yet there has been no browsable list of what fields each table has ([PalSchema issue #53](https://github.com/Okaetsu/PalSchema/issues/53), open since Aug 2025). `palschema-hub` ships 31 SDK-verified DataTable JSON Schemas, the `Info.json` Workshop contract, 39,075 extracted Palworld 1.1.1 rows across 26 tables, a static GitHub Pages browser, and the [`palschema-validate`](https://www.npmjs.com/package/palschema-validate) CLI (`0.9.0`, MIT).
+
+- **Versions:** Palworld `1.1.1`, PalSchema `0.6.73`, UE4SS `4.0.0` (registry `v0.16.0`, SDK head `e663245`).
+- **CLI quickstart:** `npx palschema-validate ./mods/` (Node.js >= 18; official Workshop packages: `npx palschema-validate check-package ./MyMod`).
+- **Downloads & browser:** [GitHub Pages browser](https://booyaka101.github.io/palschema-hub/) | [Nexus Mods (offline archive)](https://www.nexusmods.com/palworld/mods/4084)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/demo-dark.svg" />
