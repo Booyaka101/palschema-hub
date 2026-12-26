@@ -347,6 +347,13 @@ Two traps: `SlotNo` must be a slot the matching `DT_FieldLotteryNameDataTable` r
 
 Provenance: read off `PalMapObjectRecyclerParameterComponent.h` and `PalRecyclerRelicItemSetting.h` in [`localcc/PalworldModdingKit@62fad41`](https://github.com/localcc/PalworldModdingKit). The **structure** is verified; the recycler's own vanilla rows are not in the value set, so dump both tables in FModel and filter on `FieldName` before picking slot numbers or weights.
 
+### Passive skill internal names (`Rare` = Lucky)
+
+In `DT_PassiveSkill_Main` (last committed extraction at `v0.15.0:values/DT_PassiveSkill_Main.json`), the row key `"Rare"` is the **Lucky** passive skill (`Rank: 4`, `LotteryWeight: 100`, `ShotAttack +15`, `Defense +15`, `CraftSpeed +20`, `AddRarePal: true`, `AddPal: false`, `InvokeAlways: true`), not a rarity tier.
+Its matching skill-implant consumable in `values/DT_ItemDataTable.json` and `items.json` is `"PalPassiveSkillChange_Consumable_Rare"` (`TypeB: "EPalItemTypeB::ConsumePassiveSkillChange"`, `Rarity: 4`).
+Do not confuse passive skill row keys with `DT_ItemDataTable`'s numeric `Rarity` field (`0..4 = Common, Uncommon, Rare, Epic, Legendary` in `schemas/v1.0/PalStaticItemData.schema.json`).
+Note: `DT_PassiveSkill_Main` is currently listed under `values/index.json` `unsupported` for Palworld 1.1.1 pending an updated `Mappings.usmap` or SDK regeneration.
+
 </details>
 
 <details>
